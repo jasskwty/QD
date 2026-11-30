@@ -107,9 +107,71 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mixed{border-color:var(--acc);color:var(--acc);background:var(--soft)}
 .q .tag{background:var(--acc)}
 .top h2{color:var(--acc)}
+
+/* site shell */
+header.site{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px))}
+header.site .logo{all:unset;cursor:pointer;font-weight:900;font-size:1.25rem;white-space:nowrap}header.site .logo b{background:var(--yel);color:#111;border-radius:8px;padding:0 6px;margin-right:4px}
+.mn{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}.mn::-webkit-scrollbar{display:none}
+.mn button{border:0;background:none;color:var(--ink);font-weight:700;font-size:.95rem;padding:7px 11px;border-radius:99px;white-space:nowrap}
+.mn button.on{background:var(--acc);color:#fff}.mn button:hover:not(.on){background:var(--soft)}
+.top{top:58px}
+.hero2{background:var(--yel);color:#111;border-radius:26px;padding:26px 24px;position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:280px}
+.hero2>div{flex:1;position:relative;z-index:1}.hero2 small{font-weight:800;opacity:.7}
+.hero2 h1{margin:6px 0;font-size:clamp(2rem,6.5vw,3.2rem);font-weight:900;line-height:1.15}.hero2 p{margin:0 0 16px;font-size:1.05rem;line-height:1.8;max-width:520px}
+.hero2 .eleven{position:absolute;left:150px;bottom:-40px;font-size:11rem;font-weight:900;opacity:.08;line-height:1}
+.cta{display:flex;gap:10px;flex-wrap:wrap}.cta .big{background:#111;color:#fff}.ghost{font-size:1.05rem;font-weight:800;padding:13px 18px;border-radius:14px;border:2px solid #111;background:transparent;color:#111}
+.dna{width:130px;flex:none;position:relative;z-index:1}.dna g{transform-origin:80px 0;transform-box:view-box;animation:twist 2.6s ease-in-out infinite}
+@keyframes twist{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stats div{border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stats b{display:block;font-size:1.6rem;font-weight:900;color:var(--acc)}.stats span{color:var(--dim);font-size:.9rem}
+h2.sec{font-size:1.35rem;font-weight:900;margin:28px 0 12px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tool{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s;background:var(--card)}
+.tool:hover{transform:translateY(-4px);border-color:var(--acc)}.tool:focus-visible{outline:3px solid var(--acc)}
+.tool span{font-size:2rem}.tool b{font-size:1.1rem}.tool small{color:var(--dim);line-height:1.6}
+.lc .n{font-size:1.7rem;background:var(--soft)!important}
+.hot{display:inline-block;font-style:normal;font-size:.78rem;font-weight:800;background:#FEE2E2;color:#B91C1C;border-radius:99px;padding:0 9px;margin-bottom:2px}
+.foot{color:var(--dim);text-align:center;font-size:.85rem;margin-top:30px}
+.tryit{align-self:flex-start;font-size:1.05rem;font-weight:800;padding:11px 18px;border-radius:14px;border:2px dashed var(--acc);background:var(--soft);color:var(--acc)}
+/* lab */
+.labhd h1{margin:6px 0 0;font-size:clamp(1.7rem,5vw,2.3rem);font-weight:900}.labhd p{margin:4px 0 12px;color:var(--dim)}
+.tabs,.modes{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs button,.modes button{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;padding:9px 14px;border-radius:12px;font-size:.98rem}
+.tabs button.on,.modes button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.labbox{border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:10px;display:flex;flex-direction:column;gap:12px}
+.modes button{font-size:.9rem;padding:7px 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row label{font-weight:800}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.92rem}.chip.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg));color:var(--acc)}
+select{font-family:inherit;font-size:1.05rem;font-weight:800;padding:8px 12px;border-radius:12px;border:1.5px solid var(--acc);background:var(--bg);color:var(--ink);direction:ltr}
+.par .x{font-size:1.4rem;font-weight:900;color:var(--acc)}
+.pun{display:grid;gap:6px;direction:ltr;max-width:560px;width:100%;margin:0 auto}
+.pun .c{border-radius:12px;display:grid;place-items:center;padding:10px 4px;font-weight:900;font-size:clamp(.85rem,3.2vw,1.2rem);text-align:center;line-height:1.3}
+.pun .h{background:none}.pun .g{color:var(--acc)}
+.pun .v{background:var(--soft);border:1.5px solid var(--line);animation:pop .4s ease both}.pun .v small{display:block;font-weight:600;font-size:.72rem;color:var(--dim);direction:rtl}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.res>div{background:var(--soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.res b{color:var(--acc)}.res i{font-style:normal;font-weight:900}.res em{font-style:normal;font-weight:900;margin-top:4px}
+.lead{margin:0;font-weight:600;font-size:1.05rem}
+.stoma,.leafx{width:100%;max-width:420px;margin:0 auto;display:block}.stoma path,.stoma ellipse{transition:d .3s,rx .3s,ry .3s}
+.rg{display:flex;flex-direction:column;gap:6px;font-weight:700}.rg input{width:100%;accent-color:var(--acc);height:28px}
+.state{font-weight:900;font-size:1.15rem;padding:12px 14px;border-radius:14px;text-align:center}.state.ok{background:color-mix(in srgb,var(--ok) 15%,var(--bg));color:var(--ok)}.state.bad{background:color-mix(in srgb,var(--bad) 13%,var(--bg));color:var(--bad)}.state.mid{background:color-mix(in srgb,var(--acc) 13%,var(--bg));color:var(--acc)}
+.bars{display:grid;gap:10px}.bars div{display:grid;gap:4px}.bars span{font-weight:700;font-size:.95rem}.bars i{display:block;height:22px;border-radius:8px;transition:width .25s;min-width:4px}
+.ly{cursor:pointer;transition:opacity .2s}.ly:hover{opacity:.75}.ly.sel{stroke:var(--acc);stroke-width:3;filter:drop-shadow(0 0 6px var(--acc))}
+.info{background:var(--soft);border-radius:14px;padding:12px 14px;line-height:1.9;min-height:70px}.info b{color:var(--acc);font-size:1.1rem}
+/* cards */
+.cnt{color:var(--dim);font-weight:700;margin-inline-start:auto}
+.flip{perspective:1200px;cursor:pointer;margin:12px 0;user-select:none}.fi{position:relative;min-height:280px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
+.fr{background:var(--yel);color:#111}.fr small{font-weight:800;opacity:.65}.fr b{font-size:clamp(1.3rem,4.5vw,1.8rem);font-weight:900;line-height:1.5}.fr em{font-style:normal;opacity:.6;font-size:.9rem}
+.bk{background:var(--acc);color:#fff;transform:rotateY(180deg)}.bk b{font-size:clamp(1.05rem,3.6vw,1.35rem);line-height:1.9;font-weight:700}
+.cbtn{justify-content:space-between}.cbtn span{font-weight:800;color:var(--dim)}.okbtn,.nobtn{flex:1;max-width:200px;font-size:1.05rem;font-weight:800;padding:13px;border-radius:14px;border:0}
+.okbtn{background:var(--ok);color:#fff}.nobtn{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+@media (max-width:560px){.dna{width:70px;position:absolute;left:8px;top:14px;opacity:.5}.hero2{min-height:0}.hero2 .eleven{left:10px}.mn button{padding:6px 9px;font-size:.88rem}header.site .logo{font-size:1.05rem}.stats b{font-size:1.25rem}}
 </style>
 
-</head><body><div class="wrap" id="app"></div>
+</head><body><header class="site" id="hdr"></header>
+<div class="wrap" id="app"></div>
 <div class="nav" id="nav" hidden></div>
 
 <script>
@@ -407,15 +469,6 @@ window.__L=L;window.__plain=plain;
 /* ---------- views ---------- */
 const app=$('#app'),nav=$('#nav');
 const setH=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
-function home(){stopSay();nav.hidden=true;setH('');
- const done=i=>{const p=store['p'+i]||0;return Math.round(p*100)};
- app.innerHTML=`<div class="hero"><span class="eleven">11</span><small>الأحياء · الحادي عشر علمي · الفترة الأولى</small><h1>نخلّص المادة في يومين</h1>
- <p>كل درس: صورة تتحرك، شرح بسيط كأنك صغير، جملة الكتاب اللي تنحفظ، زر 🔊 يشرح لك بصوت، وسؤال سريع. وبآخر كل درس اختبار من بنك الأسئلة.</p></div>
- <div class="plan"><div><b>اليوم الأول</b><span>الدروس ١ إلى ٤ (تركيب النبات + البناء الضوئي)</span></div><div><b>اليوم الثاني</b><span>الدروس ٥ إلى ٧ (الوراثة كاملة) + الاختبار الشامل</span></div></div>
- <div class="grid">${L.map((l,i)=>`<button class="lc" style="--c:var(--acc)" data-i="${i}"><span class="n">${i+1}</span><span style="flex:1;min-width:0"><b>${l.t}</b><small>${l.s} · ${l.slides.length} شرائح · ${l.quiz.length} سؤال${store['s'+i]!=null?` · آخر درجة ${store['s'+i]}%`:''}</small><span class="bar" style="--p:${done(i)}%"><i></i></span></span></button>`).join('')}</div>
- <button class="mixed" id="mix">اختبار شامل لكل المادة (أسئلة عشوائية)</button>`;
- app.querySelectorAll('.lc').forEach(b=>b.onclick=()=>lesson(+b.dataset.i,0));
- $('#mix').onclick=()=>quiz(-1);}
 function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){quiz(i);return;}
  setH('l'+(i+1));store['p'+i]=Math.max(store['p'+i]||0,(k+1)/(l.slides.length+1));save();
  const s=l.slides[k];
@@ -424,15 +477,122 @@ function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){quiz(i);retur
  ${s.b?`<div class="book"><small>${s.bt||'التعريف (احفظه)'}</small><span>${s.b}</span></div>`:''}
  ${s.k?`<ul class="keys">${s.k.map((x,j)=>`<li style="animation-delay:${.15+j*.18}s">${x}</li>`).join('')}</ul>`:''}
  ${s.tip?`<div class="tip">${s.tip}</div>`:''}
+ ${s.lab?`<button class="tryit" id="ty">🧪 جرّبها بنفسك في المختبر ←</button>`:''}
  ${s.q?`<div class="check"><p>سؤال سريع: ${s.q.q}</p><div class="opts">${s.q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" id="cw"></div></div>`:''}</div>`;
- $('#hm').onclick=home;
+ $('#hm').onclick=home;markNav('lessons');if(s.lab)$('#ty').onclick=()=>lab(s.lab);
  if(s.q)app.querySelectorAll('.check .opt').forEach(b=>b.onclick=()=>{const all=app.querySelectorAll('.check .opt');if(all[0].disabled)return;all.forEach(x=>x.disabled=true);const j=+b.dataset.j;all[s.q.a].classList.add('ok');if(j!==s.q.a)b.classList.add('no');$('#cw').textContent=j===s.q.a?'صح! كمّل 👏':'الصح باللون الأخضر، ارجع اقرا الشرح فوق.';});
  nav.hidden=false;nav.innerHTML=`<button id="pv">السابق</button><button class="spk" id="sp">🔊 اسمع</button><span>${k+1} / ${l.slides.length}</span><button class="go" id="nx">${k===l.slides.length-1?'الاختبار':'التالي'}</button>`;
  $('#pv').onclick=()=>k>0?lesson(i,k-1):home();$('#nx').onclick=()=>lesson(i,k+1);
  $('#sp').onclick=e=>play(`a/l${i}s${k}.mp3`,e.currentTarget);
  window.scrollTo(0,0);}
+/* ---------- site shell: home, lab, flashcards ---------- */
+const ICON=['🍃','🌱','☀️','🔄','🫛','🧑‍🤝‍🧑','🧬'];
+const HOT={4:'🔥 الأهم',5:'🔥 الأهم',0:'⭐ مهم',1:'⭐ مهم'};
+const LABS=[['punnett','🧮','مربع بانت','اختار الآباء وشوف العيال والنسب'],['stoma','🚪','الثغر','عبّ الخليتين الحارستين ماء وشوف الباب'],['comp','⚖️','نقطة التعويض','زيد الضوء وشوف النبتة تكسب ولا تخسر'],['leaf','🔬','داخل الورقة','اضغط على أي طبقة وتعرف وظيفتها']];
+L[0].slides[5].lab='stoma';L[0].slides[4].lab='leaf';L[3].slides[2].lab='comp';L[4].slides[4].lab='punnett';L[4].slides[5].lab='punnett';L[5].slides[0].lab='punnett';L[5].slides[1].lab='punnett';L[6].slides[5].lab='punnett';
+const hdr=$('#hdr');
+hdr.innerHTML=`<button class="logo" data-go="">🧬 أحياء<b>11</b></button><nav class="mn"><button data-go="">الرئيسية</button><button data-go="lessons">الدروس</button><button data-go="lab">المختبر</button><button data-go="cards">البطاقات</button><button data-go="all">اختبار شامل</button></nav>`;
+hdr.onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;go(b.dataset.go);};
+function go(h){if(h==='')home();else if(h==='lessons'){home();setTimeout(()=>{const s=$('#units');s&&s.scrollIntoView({behavior:'smooth'})},50);}else if(h==='lab')lab('punnett');else if(h==='cards')cards();else if(h==='all')quiz(-1);}
+function markNav(k){hdr.querySelectorAll('.mn button').forEach(b=>b.classList.toggle('on',b.dataset.go===k));}
+const dna=`<svg class="dna" viewBox="0 0 160 300" aria-hidden="true">${Array.from({length:14},(_,i)=>`<g style="animation-delay:${-i*.18}s"><line x1="30" y1="${12+i*20}" x2="130" y2="${12+i*20}" stroke="#111" stroke-opacity=".25" stroke-width="3"/><circle cx="30" cy="${12+i*20}" r="8" fill="#1E6FE0"/><circle cx="130" cy="${12+i*20}" r="8" fill="#16A34A"/></g>`).join('')}</svg>`;
+function home(){stopSay();nav.hidden=true;setH('');markNav('');
+ const done=i=>Math.round((store['p'+i]||0)*100);
+ const fin=L.filter((_,i)=>store['p'+i]>=1).length;
+ const sc=L.map((_,i)=>store['s'+i]).filter(x=>x!=null);const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':'—';
+ const known=Object.keys(store.c||{}).length;
+ const next=L.findIndex((_,i)=>!(store['p'+i]>=1));const ni=next<0?0:next;
+ const card=(l,i)=>`<button class="lc" data-i="${i}"><span class="n">${ICON[i]}</span><span style="flex:1;min-width:0">${HOT[i]?`<em class="hot">${HOT[i]}</em>`:''}<b>${i+1}. ${l.t}</b><small>${l.s} · ${l.slides.length} شرائح · ${l.quiz.length} سؤال${store['s'+i]!=null?` · آخر درجة ${store['s'+i]}%`:''}</small><span class="bar" style="--p:${done(i)}%"><i></i></span></span></button>`;
+ app.innerHTML=`<section class="hero2"><div><small>الأحياء · الحادي عشر علمي · الفترة الأولى</small><h1>الأحياء بطريقة<br>تفهمها وتحبها</h1><p>شروحات بالصوت ورسومات تتحرك، مختبر تجرب فيه بإيدك، بطاقات حفظ، واختبارات من بنك الأسئلة.</p>
+ <div class="cta"><button class="big" id="cont">${fin?'كمّل من الدرس '+(ni+1):'ابدأ الدرس الأول'} ←</button><button class="ghost" data-lab="punnett">🧪 المختبر التفاعلي</button></div></div>${dna}<span class="eleven">11</span></section>
+ <div class="stats"><div><b>${fin}/${L.length}</b><span>دروس خلصتها</span></div><div><b>${avg}</b><span>معدل درجاتك</span></div><div><b>${known}</b><span>بطاقة حفظتها</span></div></div>
+ <h2 class="sec">🧪 المختبر التفاعلي</h2><div class="tools">${LABS.map(t=>`<button class="tool" data-lab="${t[0]}"><span>${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}<button class="tool" id="fc"><span>🃏</span><b>بطاقات الحفظ</b><small>تعاريف وعلّل، اقلب البطاقة واختبر نفسك</small></button></div>
+ <div id="units"><h2 class="sec">🌿 الوحدة الأولى: علم النبات</h2><div class="grid">${L.slice(0,4).map((l,i)=>card(l,i)).join('')}</div>
+ <h2 class="sec">🧬 الوحدة الثانية: علم الوراثة</h2><div class="grid">${L.slice(4).map((l,i)=>card(l,i+4)).join('')}</div></div>
+ <h2 class="sec">📅 خطة اليومين</h2><div class="plan"><div><b>اليوم الأول</b><span>الدروس ١ إلى ٤ (تركيب النبات + البناء الضوئي) + المختبر: الثغر، الورقة، نقطة التعويض</span></div><div><b>اليوم الثاني</b><span>الدروس ٥ إلى ٧ (الوراثة) + مربع بانت + البطاقات + الاختبار الشامل</span></div></div>
+ <button class="mixed" id="mix">🎯 اختبار شامل لكل المادة (30 سؤال عشوائي)</button>
+ <footer class="foot">الترتيب «الأهم» مبني على تكرار الدروس في اختبارات الفارسي السابقة · مذاكرة الأحياء ١١</footer>`;
+ app.querySelectorAll('.lc').forEach(b=>b.onclick=()=>lesson(+b.dataset.i,0));
+ app.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>lab(b.dataset.lab));
+ $('#fc').onclick=()=>cards();$('#mix').onclick=()=>quiz(-1);$('#cont').onclick=()=>lesson(ni,0);
+ window.scrollTo(0,0);}
+
+/* ---------- lab ---------- */
+function gcdA(a){const g=(x,y)=>y?g(y,x%y):x;return a.reduce((x,y)=>g(x,y));}
+const TR={T:['طويل','قصير','طول الساق'],Y:['أصفر','أخضر','لون البذرة'],R:['أملس','مجعد','شكل البذرة'],P:['بنفسجي','أبيض','لون الزهرة']};
+function gam(g){const p=[];for(let i=0;i<g.length;i+=2)p.push([g[i],g[i+1]]);return p.reduce((acc,pair)=>acc.flatMap(a=>pair.map(x=>a+x)),['']);}
+function sortG(g){let s='';for(let i=0;i<g.length;i+=2){const U=c=>c===c.toUpperCase();const a=[g[i],g[i+1]].sort((x,y)=>U(x)===U(y)?(x<y?-1:x>y?1:0):(U(x)?-1:1));s+=a.join('');}return s;}
+function cross(a,b){const ga=gam(a),gb=gam(b);const cells=ga.map(x=>gb.map(y=>{let z='';for(let i=0;i<x.length;i++)z+=x[i]+y[i];return sortG(z);}));return {ga,gb,cells};}
+function pheno(g,mode){if(mode==='inc'){return {RR:'أحمر',RW:'وردي',WW:'أبيض'}[g];}let o=[];for(let i=0;i<g.length;i+=2){const t=TR[g[i].toUpperCase()];o.push(g[i]===g[i].toUpperCase()||g[i+1]===g[i+1].toUpperCase()?t[0]:t[1]);}return o.join(' ');}
+function ratio(list){const m=new Map();list.forEach(x=>m.set(x,(m.get(x)||0)+1));const e=[...m.entries()];const g=gcdA(e.map(x=>x[1]));return e.map(([k,v])=>[k,v/g,v]);}
+function lab(t){stopSay();nav.hidden=true;setH('lab-'+t);markNav('lab');
+ app.innerHTML=`<div class="labhd"><h1>🧪 المختبر التفاعلي</h1><p>جرّب بإيدك، وكل تغيير تشوف نتيجته على طول.</p></div><div class="tabs">${LABS.map(x=>`<button data-t="${x[0]}" class="${x[0]===t?'on':''}">${x[1]} ${x[2]}</button>`).join('')}</div><div id="lb" class="labbox"></div>`;
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>lab(b.dataset.t));
+ ({punnett:labP,stoma:labS,comp:labC,leaf:labLeaf})[t]($('#lb'));window.scrollTo(0,0);}
+function labP(el){
+ const MODES={mono:['صفة وحدة (مندل)',['TT','Tt','tt'],'Tt','Tt'],di:['صفتين (التوزيع المستقل)',['YYRR','YyRr','YYRr','YyRR','Yyrr','yyRr','YYrr','yyRR','yyrr'],'YyRr','YyRr'],inc:['سيادة غير تامة (حنك السبع)',['RR','RW','WW'],'RW','RW'],sex:['مرتبطة بالجنس (عمى الألوان)',null,'XᶜX','XY']};
+ let mode='mono',A='Tt',B='Tt',tr='T';
+ const draw=()=>{const m=MODES[mode];let opA,opB;
+  if(mode==='sex'){opA=['XX','XᶜX','XᶜXᶜ'];opB=['XY','XᶜY'];}else if(mode==='mono'){opA=opB=[tr+tr,tr+tr.toLowerCase(),tr.toLowerCase()+tr.toLowerCase()];}else opA=opB=m[1];
+  let ga,gb,cells,res,explain='';
+  if(mode==='sex'){const sp=g=>g.match(/Xᶜ|X|Y/g);ga=sp(A);gb=sp(B);cells=ga.map(x=>gb.map(y=>y==='Y'?x+'Y':[x,y].sort((a,b)=>a==='Xᶜ'&&b!=='Xᶜ'?-1:b==='Xᶜ'&&a!=='Xᶜ'?1:0).join('')));
+   const ph=g=>g.includes('Y')?(g.startsWith('Xᶜ')?'ولد مصاب':'ولد سليم'):(g==='XᶜXᶜ'?'بنت مصابة':g.includes('Xᶜ')?'بنت حاملة':'بنت سليمة');
+   res=ratio(cells.flat().map(ph));explain='الأم تعطي X دايماً، والأب يعطي X للبنت و Y للولد.';}
+  else{const r=cross(A,B);ga=r.ga;gb=r.gb;cells=r.cells;res=ratio(cells.flat().map(g=>pheno(g,mode)));
+   if(mode==='inc')explain='ولا لون يغطي الثاني، فالهجين RW يطلع وردي (لون وسط).';else explain='الحرف الكبير سائد: يكفي وجوده مرة وحدة عشان تبين الصفة.';}
+  const gen=mode==='sex'?null:ratio(cells.flat());
+  const sel=(id,ops,v)=>`<select id="${id}">${ops.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+  const n=gb.length;
+  el.innerHTML=`<div class="modes">${Object.entries(MODES).map(([k,v])=>`<button data-m="${k}" class="${k===mode?'on':''}">${v[0]}</button>`).join('')}</div>
+  ${mode==='mono'?`<div class="row"><label>الصفة:</label>${Object.entries(TR).map(([k,v])=>`<button class="chip ${k===tr?'on':''}" data-tr="${k}">${v[2]} (${k}=${v[0]})</button>`).join('')}</div>`:''}
+  <div class="row par"><label>${mode==='sex'?'الأم':'الأب الأول'}</label>${sel('pa',opA,A)}<span class="x">×</span><label>${mode==='sex'?'الأب':'الأب الثاني'}</label>${sel('pb',opB,B)}</div>
+  <div class="pun" style="grid-template-columns:repeat(${n+1},minmax(0,1fr))"><div class="c h"></div>${gb.map(g=>`<div class="c h g">${g}</div>`).join('')}${ga.map((g,i)=>`<div class="c h g">${g}</div>${cells[i].map((c,j)=>`<div class="c v" style="animation-delay:${(i*n+j)*.04}s">${c}<small>${mode==='sex'?'':pheno(c,mode)}</small></div>`).join('')}`).join('')}</div>
+  <div class="res"><div><b>التركيب الظاهري</b>${res.map(r=>`<span>${r[0]}: <i>${r[1]}</i></span>`).join('')}<em>النسبة <span dir="ltr">${res.map(r=>r[1]).join(' : ')}</span></em></div>
+  ${gen?`<div><b>التركيب الجيني</b>${gen.map(r=>`<span dir="ltr">${r[0]}: <i>${r[1]}</i></span>`).join('')}<em>النسبة <span dir="ltr">${gen.map(r=>r[1]).join(' : ')}</span></em></div>`:''}</div><p class="why">💡 ${explain}</p>`;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;const m=MODES[mode];A=m[2];B=m[3];tr='T';draw();});
+  el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{tr=b.dataset.tr;A=tr+tr.toLowerCase();B=A;draw();});
+  $('#pa').onchange=e=>{A=e.target.value;draw();};$('#pb').onchange=e=>{B=e.target.value;draw();};};
+ draw();}
+function labS(el){let w=80;const F=[['🔥','حرارة عالية جداً'],['🏜️','جو جاف'],['💨','رياح سريعة'],['☀️','إضاءة شديدة']];let on=new Set();
+ const draw=()=>{const eff=Math.max(0,w-on.size*25);const b=eff/100;const open=eff>45;
+  el.innerHTML=`<p class="lead">حرّك المؤشر: كم ماء داخل الخليتين الحارستين؟ وجرّب العوامل الخارجية.</p>
+  <svg viewBox="0 0 400 260" class="stoma"><path d="M200 30 C${130-40*b} 30 ${130-40*b} 230 200 230 C${175-25*b} 190 ${175-25*b} 70 200 30Z" fill="#22A35A"/><path d="M200 30 C${270+40*b} 30 ${270+40*b} 230 200 230 C${225+25*b} 190 ${225+25*b} 70 200 30Z" fill="#22A35A"/>
+  <ellipse cx="200" cy="130" rx="${Math.max(1,30*b-6)}" ry="${Math.max(2,80*b)}" fill="var(--soft)"/>${Array.from({length:Math.round(eff/12)},(_,i)=>`<circle cx="${i%2?250+(i%3)*8:150-(i%3)*8}" cy="${60+i*16}" r="5" fill="#1E6FE0"/>`).join('')}</svg>
+  <label class="rg">💧 الماء بالخليتين: <b>${w}%</b><input type="range" min="0" max="100" value="${w}" id="wr"></label>
+  <div class="row">${F.map((f,i)=>`<button class="chip ${on.has(i)?'on':''}" data-f="${i}">${f[0]} ${f[1]}</button>`).join('')}</div>
+  <div class="state ${open?'ok':'bad'}">${open?'🟢 الثغر مفتوح':'🔴 الثغر مسكّر'}</div>
+  <p class="why">${open?'الماء دخل الخليتين ← زاد <b>ضغط الامتلاء</b> ← الجدر الرقيقة اندفعت بعيد وتقوست ← شدت الجدر السميكة ← الثغر انفتح.':'الماء طلع ← قل <b>ضغط الامتلاء</b> ← الخليتين انكمشن وقربن من بعض ← الثغر تسكّر'+(on.size?' (النبتة تحافظ على ماءها لأن الظروف قاسية).':'.')}</p>`;
+  $('#wr').oninput=e=>{w=+e.target.value;draw();};el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;on.has(i)?on.delete(i):on.add(i);draw();});};draw();}
+function labC(el){let li=50,pt='mid';const P={shade:['🌿 نبات ظل',20],mid:['🍇 عنب / لبلاب',40],sun:['🎋 قصب السكر',65]};
+ const draw=()=>{const c=P[pt][1];const prod=li,diff=prod-c;const st=Math.abs(diff)<=3?['⚖️ عند نقطة التعويض: ما تكسب ولا تخسر طاقة','mid']:diff>0?['📈 تكسب طاقة: السكر الناتج أكثر من المستهلك','ok']:['📉 تخسر طاقة: تستهلك سكر أكثر مما تنتج','bad'];
+  el.innerHTML=`<p class="lead">نقطة التعويض: كمية الضوء اللي تخلي السكر الناتج = السكر المستهلك. كل نبات له نقطته.</p>
+  <div class="row">${Object.entries(P).map(([k,v])=>`<button class="chip ${k===pt?'on':''}" data-p="${k}">${v[0]}</button>`).join('')}</div>
+  <div class="bars"><div><span>سكر ينصنع (بناء ضوئي)</span><i style="width:${prod}%;background:#16A34A"></i></div><div><span>سكر ينصرف (تنفس)</span><i style="width:${c}%;background:#DC2626"></i></div></div>
+  <label class="rg">☀️ كمية الضوء: <b>${li}%</b><input type="range" min="0" max="100" value="${li}" id="lr"></label>
+  <div class="state ${st[1]}">${st[0]}</div><p class="why">قصب السكر يحتاج ضوء وايد لأن نقطة تعويضه عالية، ونبات الظل يكفيه ضوء قليل. لو انقطعت الأشجار اللي فوق نباتات الظل، تنمو أسرع.</p>`;
+  $('#lr').oninput=e=>{li=+e.target.value;draw();};el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pt=b.dataset.p;draw();});};draw();}
+function labLeaf(el){const Ls=[['cut','كيوتيكل','طبقة شمعية مع البشرة تمنع تسرب الماء لخارج الورقة.','#F5C542',20,10],['up','البشرة العليا','غطاء يحمي الورقة.','#A7E3B5',30,20],['pal','النسيج العمادي','خلايا مستطيلة متراصة تحت البشرة العليا، فيها بلاستيدات وايد للبناء الضوئي.','#22A35A',50,70],['spo','النسيج الإسفنجي','خلايا متباعدة بينها فراغات هوائية لتبادل الغازات.','#5CC27E',120,60],['low','البشرة السفلى','فيها الثغور.','#A7E3B5',180,20],['sto','الثغر والخليتين الحارستين','فتحة تسمح بخروج الماء وتبادل الغازات، والخليتين الحارستين يتحكمن بفتحها وغلقها.','#0E6B36',200,24]];
+ el.innerHTML=`<p class="lead">اضغط على أي طبقة 👇</p><svg viewBox="0 0 400 240" class="leafx">${Ls.map(l=>l[0]==='sto'?`<g data-l="sto" class="ly"><ellipse cx="190" cy="190" rx="9" ry="11" fill="${l[3]}"/><ellipse cx="212" cy="190" rx="9" ry="11" fill="${l[3]}"/><rect x="175" y="176" width="52" height="30" fill="transparent"/></g>`:l[0]==='pal'?`<g data-l="pal" class="ly">${Array.from({length:12},(_,i)=>`<rect x="${12+i*31.5}" y="52" width="26" height="64" rx="9" fill="${l[3]}"/>`).join('')}</g>`:l[0]==='spo'?`<g data-l="spo" class="ly"><rect x="10" y="118" width="380" height="60" fill="transparent"/>${Array.from({length:15},(_,i)=>`<circle cx="${22+i*25}" cy="${134+(i%2)*28}" r="12" fill="${l[3]}"/>`).join('')}</g>`:`<rect data-l="${l[0]}" class="ly" x="10" y="${l[4]}" width="380" height="${l[5]}" fill="${l[3]}"/>`).join('')}</svg><div class="info" id="li">👆 اختار طبقة</div>`;
+ el.querySelectorAll('[data-l]').forEach(g=>g.onclick=()=>{const l=Ls.find(x=>x[0]===g.dataset.l);el.querySelectorAll('.ly').forEach(x=>x.classList.toggle('sel',x===g));$('#li').innerHTML=`<b>${l[1]}</b><br>${l[2]}`;});}
+
+/* ---------- flashcards ---------- */
+function deck(){const D=[];L.forEach((l,li)=>l.slides.forEach(s=>{if(s.b)s.b.split(/\.\s(?=[^.]{2,40}:)/).forEach(p=>{const m=/^([^:]{2,45}):\s*(.+)$/.exec(plain(p).trim());if(m)D.push({li,f:m[1],a:m[2].replace(/\.$/,'')});});
+ (s.k||[]).forEach(k=>{const t=plain(k);const m=/^علّل:\s*(.+?[؟?])\s*(.+)$/.exec(t);if(m)D.push({li,f:'علّل: '+m[1],a:m[2]});});}));return D;}
+function cards(){stopSay();nav.hidden=true;setH('cards');markNav('cards');store.c=store.c||{};
+ const all=deck();let f=-1,only=false,idx=0,list=[];
+ const build=()=>{list=shuffle(all.filter(c=>(f<0||c.li===f)&&(!only||!store.c[c.f])));idx=0;draw();};
+ const draw=()=>{const c=list[idx];const k=Object.keys(store.c).length;
+  app.innerHTML=`<div class="labhd"><h1>🃏 بطاقات الحفظ</h1><p>${all.length} بطاقة: تعاريف وعلّل. اضغط على البطاقة تنقلب.</p></div>
+  <div class="row"><select id="cf"><option value="-1">كل الدروس</option>${L.map((l,i)=>`<option value="${i}"${i===f?' selected':''}>${i+1}. ${l.t}</option>`).join('')}</select><button class="chip ${only?'on':''}" id="on">بس اللي ما حفظتها</button><span class="cnt">حفظت ${k} من ${all.length}</span></div>
+  ${c?`<div class="flip" id="fl"><div class="fi"><div class="fr"><small>${L[c.li].t}</small><b>${c.f}</b><em>اضغط عشان تشوف الجواب</em></div><div class="bk"><b>${c.a}</b></div></div></div>
+  <div class="row cbtn"><button class="nobtn" id="no">🔁 ما عرفتها</button><span>${idx+1} / ${list.length}</span><button class="okbtn" id="ok">✅ عرفتها</button></div>`:`<div class="state ok">🎉 خلصت كل البطاقات هني!</div><button class="big" id="rs">عيد من جديد</button>`}`;
+  $('#cf').onchange=e=>{f=+e.target.value;build();};$('#on').onclick=()=>{only=!only;build();};
+  if(c){$('#fl').onclick=()=>$('#fl').classList.toggle('on');$('#ok').onclick=()=>{store.c[c.f]=1;save();idx++;draw();};$('#no').onclick=()=>{delete store.c[c.f];save();list.push(c);idx++;draw();};}
+  else $('#rs').onclick=()=>{only=false;build();};};
+ build();window.scrollTo(0,0);}
+
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a;}
-function quiz(i){stopSay();setH(i<0?'all':'q'+(i+1));
+function quiz(i){stopSay();markNav(i<0?'all':'lessons');setH(i<0?'all':'q'+(i+1));
  const Q=i<0?shuffle(L.flatMap((l,li)=>l.quiz.map((q,qi)=>({...q,li,qi})))).slice(0,30):shuffle(L[i].quiz.map((q,qi)=>({...q,li:i,qi})));
  let n=0,sc=0;const title=i<0?'الاختبار الشامل':'اختبار: '+L[i].t;
  function draw(){if(n>=Q.length){const p=Math.round(sc/Q.length*100);if(i>=0){store['s'+i]=p;store['p'+i]=1;save();}
@@ -455,7 +615,7 @@ function quiz(i){stopSay();setH(i<0?'all':'q'+(i+1));
   window.scrollTo(0,0);}
  draw();}
 function route(){const h=location.hash.slice(1);let m;
- if((m=/^l(\d)$/.exec(h))&&L[m[1]-1])lesson(m[1]-1,0);else if((m=/^q(\d)$/.exec(h))&&L[m[1]-1])quiz(m[1]-1);else if(h==='all')quiz(-1);else home();}
+ if((m=/^l(\d)$/.exec(h))&&L[m[1]-1])lesson(m[1]-1,0);else if((m=/^q(\d)$/.exec(h))&&L[m[1]-1])quiz(m[1]-1);else if(h==='all')quiz(-1);else if((m=/^lab-(\w+)$/.exec(h))&&LABS.some(x=>x[0]===m[1]))lab(m[1]);else if(h==='lab')lab('punnett');else if(h==='cards')cards();else home();}
 document.addEventListener('keydown',e=>{if(nav.hidden)return;if(e.key==='ArrowLeft'){const b=$('#nx')||$('#nq');b&&b.click();}if(e.key==='ArrowRight'){const b=$('#pv');b&&b.click();}});
 addEventListener('hashchange',route);
 route();
