@@ -1,0 +1,464 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مذاكرة الأحياء</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout: study notes app styled like a printed summary: white pages, blue headings and term pills; study app — home grid of lesson cards, then a full-screen lesson deck (visual + simple explanation + book wording + listen), quiz at the end */
+:root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#111111;--dim:#8A8A8A;--line:#E3E6EC;--acc:#1E6FE0;--acc2:#1E6FE0;--soft:#F3F6FB;--ok:#16A34A;--bad:#DC2626;--book:#1E6FE0;--yel:#FFC21A;--head:#3C4A5C;
+--f:"Rubik","Segoe UI",Tahoma,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F141B;--card:#161D27;--ink:#F1F4F8;--dim:#9AA6B5;--line:#283444;--acc:#5B9BFF;--acc2:#5B9BFF;--soft:#1B2532;--ok:#4ADE80;--bad:#F87171;--book:#5B9BFF;--yel:#FFC21A;--head:#2B3747;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F141B;--card:#161D27;--ink:#F1F4F8;--dim:#9AA6B5;--line:#283444;--acc:#5B9BFF;--acc2:#5B9BFF;--soft:#1B2532;--ok:#4ADE80;--bad:#F87171;--book:#5B9BFF;--yel:#FFC21A;--head:#2B3747;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);direction:rtl}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-block:20px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* home */
+.hero{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.hero small{color:var(--acc);font-weight:800;font-size:.95rem}
+.hero h1{margin:0;font-size:clamp(2rem,6vw,3rem);font-weight:900;line-height:1.2}
+.hero p{margin:0;color:var(--dim);font-size:1.05rem;line-height:1.8}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 20px}
+.plan div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.plan b{display:block;color:var(--acc);font-size:1.05rem}.plan span{color:var(--dim);font-size:.95rem;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lc{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;transition:transform .2s,box-shadow .2s}
+.lc:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(120,60,10,.12)}
+.lc:focus-visible{outline:3px solid var(--acc2)}
+.lc .n{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:1.5rem;color:#fff;background:var(--c)}
+.lc b{display:block;font-size:1.15rem;line-height:1.4}.lc small{color:var(--dim);font-size:.9rem}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);width:var(--p,0%)}
+.mixed{margin-top:16px;width:100%;font-size:1.1rem;font-weight:800;padding:14px;border-radius:16px;border:2px dashed var(--acc);background:var(--soft);color:var(--acc)}
+/* lesson */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.top .home{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700}
+.top h2{margin:0;font-size:1.1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.slide{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.slide h3{margin:0;font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:900;line-height:1.3}
+.vis{background:var(--soft);border-radius:18px;padding:12px;display:grid;place-items:center;min-height:120px;overflow:hidden}
+.vis svg{width:100%;max-width:640px;height:auto;display:block}
+.vis svg text{font-family:var(--f);font-weight:700;fill:var(--ink)}
+.ex{font-size:clamp(1.1rem,3vw,1.3rem);line-height:2;margin:0}
+.ex b{color:var(--acc)}
+.book{border-right:5px solid var(--book);background:color-mix(in srgb,var(--book) 8%,var(--card));border-radius:12px;padding:10px 14px;font-size:1.05rem;line-height:1.9}
+.book small{display:block;color:var(--book);font-weight:800;font-size:.85rem}
+.keys{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.keys li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:1.05rem;line-height:1.8;opacity:0;transform:translateX(-10px);animation:kin .4s ease forwards}
+@keyframes kin{to{opacity:1;transform:none}}
+.keys li b{color:var(--acc2)}
+.tip{background:#FEF3C7;color:#78350F;border-radius:12px;padding:10px 14px;font-size:1.02rem;line-height:1.8}
+:root[data-theme="dark"] .tip{background:#3B2A0A;color:#FDE68A}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tip{background:#3B2A0A;color:#FDE68A}}
+.check{border:2px solid var(--acc2);border-radius:16px;padding:12px 14px}
+.check p{margin:0 0 8px;font-weight:800;font-size:1.1rem}
+.opts{display:grid;gap:8px}
+.opt{text-align:right;font-size:1.05rem;font-weight:700;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.why{font-size:1rem;line-height:1.8;color:var(--dim);margin-top:6px}
+.nav{position:fixed;inset:auto 0 0 0;z-index:6;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);
+ padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;gap:8px;justify-content:center;align-items:center}
+.nav button{font-size:1.05rem;font-weight:800;padding:11px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nav .go{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav .spk{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.nav .spk.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.6}}
+.nav span{color:var(--dim);font-weight:700;min-width:58px;text-align:center}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q .tag{align-self:flex-start;font-size:.85rem;font-weight:800;color:#fff;background:var(--acc2);border-radius:99px;padding:2px 12px}
+.q h3{margin:0;font-size:1.3rem;line-height:1.7}
+.reveal{background:var(--soft);border-radius:12px;padding:12px;line-height:1.9;font-size:1.08rem}
+.self{display:flex;gap:8px}.self button{flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:1rem;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.score{text-align:center;padding:30px 10px}.score b{display:block;font-size:3.2rem;color:var(--acc);font-weight:900}
+.score p{color:var(--dim);font-size:1.1rem}
+.big{font-size:1.15rem;font-weight:800;padding:14px 20px;border-radius:14px;border:0;background:var(--acc);color:#fff}
+/* svg anims */
+.spin{transform-origin:center;transform-box:fill-box;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.fall{animation:fall 2.4s ease-in infinite}@keyframes fall{0%{transform:translateY(-30px);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.drift{animation:drift 4s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(18px)}}
+.glow{animation:glow 1.6s ease-in-out infinite alternate}@keyframes glow{to{opacity:.35}}
+.slideD{animation:slideD 3s ease-in-out infinite}@keyframes slideD{0%,15%{transform:translate(0,0)}85%,100%{transform:translate(-70px,45px)}}
+.sink{animation:sink 3.5s ease-in-out infinite alternate}@keyframes sink{to{transform:translateY(26px)}}
+.rise{animation:rise 3.5s ease-in-out infinite alternate}@keyframes rise{to{transform:translateY(-26px)}}
+@media (max-width:560px){.plan{grid-template-columns:1fr}.slide{padding:14px}.nav button{padding:10px 13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.keys li{opacity:1;transform:none}}
+
+.slide{border:0;border-radius:0;box-shadow:none;padding:6px 2px;gap:16px}
+.slide h3{color:var(--acc);font-weight:800}
+.crumb{color:var(--dim);font-weight:700;font-size:.95rem;margin-bottom:-10px}
+.book{border:0;background:none;padding:0;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.book small{display:inline-block;flex:none;background:var(--acc);color:#fff;border-radius:99px;padding:4px 16px;font-size:1rem;font-weight:800}
+.book span{flex:1;min-width:220px;font-weight:600}
+.keys li{background:none;border:0;border-radius:0;padding:2px 22px 2px 0;position:relative}
+.keys li::before{content:"";position:absolute;right:4px;top:.85em;width:7px;height:7px;background:var(--ink)}
+.keys li b{color:var(--ink);font-weight:800}
+.ex b{color:var(--ink);font-weight:800}
+.vis{background:var(--soft);border-radius:14px}
+.tip{background:#FFF6D6;color:#5C4400}
+.check{border-color:var(--acc)}
+.nav .spk{background:var(--yel);border-color:var(--yel);color:#111}
+.nav .go{background:var(--acc);border-color:var(--acc)}
+.hero{background:var(--yel);color:#111;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero small{color:#111;opacity:.7}.hero p{color:#2a2a2a}
+.hero .eleven{position:absolute;left:18px;bottom:-30px;font-size:9rem;font-weight:900;color:#111;opacity:.12;line-height:1}
+.lc{border-radius:16px}.lc .n{background:var(--acc)}.bar i{background:var(--acc)}
+.mixed{border-color:var(--acc);color:var(--acc);background:var(--soft)}
+.q .tag{background:var(--acc)}
+.top h2{color:var(--acc)}
+</style>
+
+</head><body><div class="wrap" id="app"></div>
+<div class="nav" id="nav" hidden></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('bio11')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('bio11',JSON.stringify(store))}catch(e){}};
+
+/* ---------- visuals ---------- */
+const T=(x,y,s,t,a='middle',c)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="${a}"${c?` style="fill:${c}"`:''}>${t}</text>`;
+const V={
+leaf:`<svg viewBox="0 0 600 230">
+<g><path d="M150 40 C230 60 240 150 150 190 C60 150 70 60 150 40Z" fill="#22A35A"/><path d="M150 45 L150 190" stroke="#0E6B36" stroke-width="4"/>${[70,100,130,160].map(y=>`<path d="M150 ${y} L${y<150?195:190} ${y-18} M150 ${y} L${y<150?105:110} ${y-18}" stroke="#0E6B36" stroke-width="2.5"/>`).join('')}<path d="M150 190 L150 222" stroke="#7A5A2A" stroke-width="7"/>
+${T(250,60,16,'النصل','end')}<line x1="246" y1="55" x2="205" y2="75" stroke="#1E6FE0" stroke-width="2"/>
+${T(250,120,16,'العرق الأوسط','end')}<line x1="246" y1="115" x2="156" y2="115" stroke="#1E6FE0" stroke-width="2"/>
+${T(250,212,16,'العنق','end')}<line x1="246" y1="207" x2="158" y2="207" stroke="#1E6FE0" stroke-width="2"/>${T(150,20,16,'ورقة بسيطة: نصل واحد','middle','#1E6FE0')}</g>
+<g class="glow"><path d="M470 210 L470 120" stroke="#7A5A2A" stroke-width="6"/>${[-60,-30,0,30,60].map(a=>`<g transform="rotate(${a} 470 120)"><path d="M470 120 C490 95 490 55 470 35 C450 55 450 95 470 120Z" fill="#22A35A"/></g>`).join('')}</g>${T(470,20,16,'مركبة راحية: وريقات من نقطة','middle','#1E6FE0')}</svg>`,
+leafx:`<svg viewBox="0 0 600 260"><rect x="60" y="20" width="360" height="8" fill="#F5C542"/><rect x="60" y="28" width="360" height="18" fill="#A7E3B5"/>
+${Array.from({length:12},(_,i)=>`<rect x="${64+i*30}" y="48" width="24" height="62" rx="9" fill="#22A35A"/>`).join('')}
+${Array.from({length:14},(_,i)=>`<circle cx="${75+i*25}" cy="${130+(i%2)*28}" r="12" fill="#5CC27E"/>`).join('')}
+<rect x="60" y="182" width="360" height="18" fill="#A7E3B5"/><rect x="225" y="182" width="30" height="18" fill="var(--soft)"/><ellipse cx="230" cy="191" rx="8" ry="10" fill="#0E6B36"/><ellipse cx="250" cy="191" rx="8" ry="10" fill="#0E6B36"/>
+<circle class="rise" cx="240" cy="230" r="5" fill="#1E6FE0"/>
+${[[24,'كيوتيكل (شمع)'],[37,'البشرة العليا'],[80,'النسيج العمادي'],[145,'الإسفنجي + فراغات هوا'],[191,'البشرة السفلى']].map(([y,t])=>`${T(440,y+6,15,t,'end')}<line x1="425" y1="${y}" x2="438" y2="${y}" stroke="#1E6FE0" stroke-width="2"/>`).join('')}
+${T(240,250,15,'ثغر: يطلع منه الماء ويتبادل الغازات','middle','#1E6FE0')}</svg>`,
+stoma:`<svg viewBox="0 0 600 220"><g>${T(150,24,18,'ماء داخل = ثغر مفتوح','middle','#1E6FE0')}
+<path d="M150 60 C95 60 95 180 150 180 C125 150 125 90 150 60Z" fill="#22A35A"/><path d="M150 60 C205 60 205 180 150 180 C175 150 175 90 150 60Z" fill="#22A35A"/>
+<ellipse cx="150" cy="120" rx="16" ry="48" fill="var(--soft)"/>${[100,130].map(y=>`<circle class="fall" cx="${y===100?108:192}" cy="${y}" r="6" fill="#1E6FE0"/>`).join('')}</g>
+<g>${T(450,24,18,'ماء طالع = ثغر مسكّر','middle','#DC2626')}
+<path d="M450 65 C410 65 410 175 450 175 C445 150 445 90 450 65Z" fill="#7FBF8F"/><path d="M450 65 C490 65 490 175 450 175 C455 150 455 90 450 65Z" fill="#7FBF8F"/></g>
+${T(300,212,15,'الخليتين الحارستين: تنتفخ ← تتقوّس ← الفتحة تنفتح','middle')}</svg>`,
+stem:`<svg viewBox="0 0 600 260"><path d="M300 250 L300 20" stroke="#5B8C2A" stroke-width="12"/>
+${[60,130,200].map((y,i)=>`<ellipse cx="300" cy="${y}" rx="14" ry="6" fill="#3F6B1A"/><path d="M300 ${y} C${i%2?250:350} ${y-20} ${i%2?210:390} ${y-10} ${i%2?190:410} ${y+5} C${i%2?230:370} ${y+8} ${i%2?270:330} ${y+6} 300 ${y}Z" fill="#22A35A"/><circle class="glow" cx="${i%2?312:288}" cy="${y-10}" r="6" fill="#F59E0B"/>`).join('')}
+${T(420,64,14,'عُقدة: مكان اتصال الورقة','end')}<line x1="416" y1="60" x2="318" y2="60" stroke="#1E6FE0" stroke-width="2"/>
+${T(420,170,14,'سُلامية (عقلة): بين عقدتين','end')}<line x1="416" y1="165" x2="310" y2="165" stroke="#1E6FE0" stroke-width="2"/>
+${T(120,120,16,'برعم: يصير ورقة','middle')}${T(120,142,16,'أو فرع أو زهرة','middle')}<line x1="175" y1="125" x2="280" y2="122" stroke="#F59E0B" stroke-width="2"/></svg>`,
+bundles:`<svg viewBox="0 0 600 230"><circle cx="150" cy="110" r="85" fill="#D9F2DF" stroke="#22A35A" stroke-width="4"/>
+${[[110,70],[170,60],[190,110],[130,120],[100,150],[160,160],[200,150],[150,90],[120,95],[175,135]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1E6FE0"/>`).join('')}${T(150,220,17,'أحادية الفلقة: حزم مبعثرة','middle','#1E6FE0')}
+<circle cx="450" cy="110" r="85" fill="#D9F2DF" stroke="#22A35A" stroke-width="4"/><circle cx="450" cy="110" r="30" fill="#F3EBD3"/>${T(450,115,13,'نخاع')}
+<g class="spin">${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5;return `<circle cx="${450+55*Math.cos(a)}" cy="${110+55*Math.sin(a)}" r="10" fill="#1E6FE0"/>`}).join('')}</g>${T(450,220,17,'ثنائية الفلقة: حلقة حول النخاع','middle','#1E6FE0')}</svg>`,
+root:`<svg viewBox="0 0 600 240"><rect x="0" y="40" width="600" height="200" fill="#E9D9BC"/>
+<path d="M150 40 L150 225" stroke="#B4772E" stroke-width="16" stroke-linecap="round"/>${[80,120,160].map(y=>`<path d="M150 ${y} l-45 25 M150 ${y} l45 25" stroke="#B4772E" stroke-width="4"/>`).join('')}${T(150,28,17,'وتدي: ثنائية الفلقة (جزر، فول)','middle','#1E6FE0')}
+${Array.from({length:11},(_,i)=>`<path d="M450 40 q${(i-5)*14} 40 ${(i-5)*22} ${60+(i%3)*14}" stroke="#B4772E" stroke-width="3" fill="none"/>`).join('')}${T(450,28,17,'ليفي: أحادية الفلقة (قمح، ذرة)','middle','#1E6FE0')}
+${T(450,150,14,'قريب من السطح ويفترش مساحة كبيرة','middle')}${T(150,236,14,'يتعمق بالتربة','middle')}</svg>`,
+roothair:`<svg viewBox="0 0 600 200"><path d="M40 100 L470 100" stroke="#B4772E" stroke-width="34" stroke-linecap="round"/><path d="M470 83 C530 85 540 115 470 117Z" fill="#7A4A1A"/>
+${Array.from({length:12},(_,i)=>`<path d="M${150+i*22} 84 l${i%2?6:-6} -45 M${150+i*22} 116 l${i%2?-6:6} 45" stroke="#B4772E" stroke-width="2.5"/>`).join('')}
+${Array.from({length:5},(_,i)=>`<circle class="drift" cx="${170+i*55}" cy="${i%2?25:175}" r="5" fill="#1E6FE0"/>`).join('')}
+${T(270,195,15,'شعيرات جذرية: تكبّر مساحة الامتصاص','middle','#1E6FE0')}${T(510,140,14,'قلنسوة: حماية')}${T(90,140,14,'بشرة')}</svg>`,
+flower:`<svg viewBox="0 0 600 200">${[['🌼','زهرة','حبوب لقاح + بويضات'],['🐝','تلقيح','انتقال حبوب اللقاح'],['🧬','إخصاب','اتحاد الذكري مع البيضة'],['🌰','بذرة','جنين + غذاء مدخر'],['🍎','ثمرة','تحمي البذور وتنشرها']].map((x,i)=>`<g class="${i===1?'drift':''}"><text x="${530-i*115}" y="80" font-size="48" text-anchor="middle">${x[0]}</text></g>${T(530-i*115,125,17,x[1],'middle','#1E6FE0')}${T(530-i*115,150,12.5,x[2],'middle')}${i<4?`<text x="${472-i*115}" y="75" font-size="26" text-anchor="middle" style="fill:#F59E0B">←</text>`:''}`).join('')}</svg>`,
+chloro:`<svg viewBox="0 0 600 240"><ellipse cx="300" cy="120" rx="250" ry="95" fill="#CFEFD8" stroke="#22A35A" stroke-width="6"/><ellipse cx="300" cy="120" rx="238" ry="84" fill="none" stroke="#22A35A" stroke-width="2"/>
+${[160,260,360,440].map((x,i)=>`<g class="${i%2?'rise':'sink'}" style="animation-duration:${3+i}s">${[0,1,2,3,4].map(j=>`<rect x="${x-22}" y="${78+j*13+(i%2)*20}" width="44" height="10" rx="5" fill="#16803D"/>`).join('')}</g>`).join('')}
+<line x1="182" y1="${110}" x2="238" y2="${130}" stroke="#16803D" stroke-width="3"/><line x1="282" y1="130" x2="338" y2="115" stroke="#16803D" stroke-width="3"/>
+${T(300,30,16,'غشاء مزدوج','middle','#1E6FE0')}${T(160,190,15,'جرانم (كومة)','middle')}${T(360,190,15,'ثايلاكويد = قرص واحد','middle')}${T(300,226,15,'الستروما (الحشوة): سائل جيلاتيني فيه نشا ودهون','middle','#1E6FE0')}</svg>`,
+spectrum:`<svg viewBox="0 0 600 220">${[['#7C3AED',150,'بنفسجي'],['#2563EB',170,'أزرق'],['#16A34A',25,'أخضر'],['#EAB308',40,'أصفر'],['#DC2626',140,'أحمر']].map((c,i)=>`<rect x="${60+i*105}" y="${180-c[1]}" width="70" height="${c[1]}" rx="8" fill="${c[0]}" class="${i===2?'glow':''}"/>${T(95+i*105,205,15,c[2])}`).join('')}
+${T(300,22,16,'كم يمتص الكلوروفيل من كل لون','middle','#1E6FE0')}${T(275,130,13,'ينعكس','middle')}</svg>`,
+light:`<svg viewBox="0 0 600 250"><rect x="20" y="20" width="560" height="60" fill="#E9F7EE"/>${T(300,45,14,'الستروما')}<rect x="20" y="80" width="560" height="50" fill="#9AD8AE"/>${T(300,150,12,'↑ غشاء الثايلاكويد')}<rect x="20" y="130" width="560" height="90" fill="#FFF4D6"/>${T(300,240,14,'داخل الثايلاكويد (يتجمع +H)')}
+${[[150,'نظام ضوئي 2'],[300,'سلسلة نقل'],[430,'نظام ضوئي 1'],[530,'إنزيم ATP']].map(([x,t])=>`<rect x="${x-45}" y="78" width="90" height="54" rx="12" fill="#16803D"/>${T(x,110,12.5,t,'middle','#fff')}`).join('')}
+<text x="150" y="70" font-size="26" text-anchor="middle" class="fall">☀️</text><text x="430" y="70" font-size="26" text-anchor="middle" class="fall">☀️</text>
+${T(150,175,14,'H₂O ← O₂ + H⁺ + e⁻')}<circle class="drift" cx="215" cy="105" r="7" fill="#F59E0B"/><circle class="drift" cx="355" cy="105" r="7" fill="#F59E0B"/>
+${T(430,40,13,'NADP ← NADPH')}${T(530,40,13,'ADP+P ← ATP')}<path class="rise" d="M530 190 L530 150" stroke="#DC2626" stroke-width="4"/>${T(530,205,12.5,'H⁺ يطلع')}</svg>`,
+calvin:`<svg viewBox="0 0 600 250"><circle cx="300" cy="125" r="80" fill="none" stroke="#22A35A" stroke-width="14" stroke-dasharray="30 14" class="spin"/>${T(300,120,17,'دورة كالفن','middle','#1E6FE0')}${T(300,145,13,'في الستروما')}
+${T(110,50,16,'6 CO₂ يدخل')}<line x1="150" y1="60" x2="230" y2="80" stroke="#1E6FE0" stroke-width="3"/>
+${T(500,50,16,'ATP + NADPH')}${T(500,72,13,'من التفاعلات الضوئية')}<line x1="460" y1="80" x2="375" y2="95" stroke="#F59E0B" stroke-width="3"/>
+${T(500,210,16,'سكر جلوكوز 🍬','middle','#16803D')}<line x1="450" y1="200" x2="370" y2="170" stroke="#16803D" stroke-width="3"/>
+${T(110,210,14,'مركب خماسي الكربون')}${T(110,230,14,'يرجع يبدي الدورة')}</svg>`,
+comp:`<svg viewBox="0 0 600 230"><line x1="60" y1="200" x2="560" y2="200" stroke="var(--ink)" stroke-width="2"/><line x1="60" y1="200" x2="60" y2="20" stroke="var(--ink)" stroke-width="2"/>
+<path d="M60 190 C200 150 330 60 550 40" stroke="#16A34A" stroke-width="5" fill="none"/><line x1="60" y1="120" x2="560" y2="120" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 8"/>
+<circle class="glow" cx="262" cy="120" r="10" fill="#1E6FE0"/>${T(262,100,15,'نقطة التعويض','middle','#1E6FE0')}
+${T(470,30,14,'سكر ينصنع','middle','#16A34A')}${T(470,140,14,'سكر ينصرف','middle','#DC2626')}${T(420,90,14,'فوقها: النبتة تكسب طاقة')}${T(150,170,14,'تحتها: تخسر طاقة')}${T(310,222,14,'كمية الضوء ←')}</svg>`,
+exp:`<svg viewBox="0 0 600 220"><g>${T(150,24,16,'فان هلمونت 1630 🌳','middle','#1E6FE0')}<rect x="95" y="140" width="110" height="60" rx="8" fill="#B4772E"/><path d="M150 140 L150 70" stroke="#7A5A2A" stroke-width="8"/><circle cx="150" cy="60" r="34" fill="#22A35A"/><text x="215" y="80" font-size="26" class="fall">💧</text>${T(150,216,13,'قال: الشجرة كبرت من الماء بس')}</g>
+<g>${T(450,24,16,'سنبيير 1782','middle','#1E6FE0')}<rect x="400" y="60" width="100" height="130" rx="10" fill="#DBEAFE" stroke="#1E6FE0" stroke-width="2"/><path d="M430 170 C440 120 460 120 470 170" fill="#22A35A"/>${[0,1,2].map(i=>`<circle class="rise" cx="${435+i*15}" cy="${110-i*10}" r="5" fill="#fff" stroke="#1E6FE0"/>`).join('')}${T(450,216,13,'بيكربونات = CO₂ ← طلع أكسجين')}</g></svg>`,
+mendel:`<svg viewBox="0 0 600 250">${T(60,45,16,'الآباء','end','#1E6FE0')}${T(60,135,16,'F1','end','#1E6FE0')}${T(60,220,16,'F2','end','#1E6FE0')}
+${[[230,'طويل TT'],[390,'قصير tt']].map(([x,t],i)=>`<path d="M${x} 60 L${x} ${i?40:15}" stroke="#16803D" stroke-width="7"/>${T(x+40,52,14,t)}`).join('')}${T(310,45,22,'×')}
+${[200,260,320,380].map(x=>`<path d="M${x} 150 L${x} 105" stroke="#16803D" stroke-width="7"/>`).join('')}${T(480,135,14,'كلهم طوال Tt')}
+${[180,240,300].map(x=>`<path class="rise" d="M${x} 240 L${x} 195" stroke="#16803D" stroke-width="7"/>`).join('')}<path d="M360 240 L360 222" stroke="#16803D" stroke-width="7"/>${T(480,220,15,'3 طويل : 1 قصير','middle','#DC2626')}</svg>`,
+punnett:`<svg viewBox="0 0 600 240">${T(300,22,16,'مربع بانت: Tt × Tt','middle','#1E6FE0')}
+${[['T',250],['t',350]].map(([a,x])=>T(x,60,22,a,'middle','#1E6FE0')).join('')}${[['T',110],['t',190]].map(([a,y])=>T(180,y,22,a,'middle','#1E6FE0')).join('')}
+${[['TT',250,110,'#22A35A'],['Tt',350,110,'#22A35A'],['Tt',250,190,'#22A35A'],['tt',350,190,'#F59E0B']].map(([g,x,y,c])=>`<rect x="${x-48}" y="${y-38}" width="96" height="76" rx="10" fill="${c}" opacity=".85"/>${T(x,y+8,22,g,'middle','#fff')}`).join('')}
+${T(505,110,15,'جيني: 1:2:1')}${T(505,140,15,'ظاهري: 3:1')}</svg>`,
+incomp:`<svg viewBox="0 0 600 210">${[['#DC2626','أحمر RR',100],['#F9A8D4','وردي RW',300],['#F8FAFC','أبيض WW',500]].map(([c,t,x],i)=>`<g class="${i===1?'glow':''}">${[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="70" rx="16" ry="34" fill="${c}" stroke="#999" transform="rotate(${a} ${x} 95)"/>`).join('')}<circle cx="${x}" cy="95" r="12" fill="#F59E0B"/></g>${T(x,170,16,t)}`).join('')}
+${T(200,100,26,'+')}${T(400,100,26,'=')}${T(300,200,15,'سيادة غير تامة: الابن «بين بين» (حنك السبع)','middle','#1E6FE0')}</svg>`,
+pedigree:`<svg viewBox="0 0 600 230"><rect x="170" y="30" width="40" height="40" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="410" cy="50" r="21" fill="none" stroke="var(--ink)" stroke-width="3"/><line x1="210" y1="50" x2="389" y2="50" stroke="var(--ink)" stroke-width="3"/>
+<line x1="300" y1="50" x2="300" y2="110" stroke="var(--ink)" stroke-width="3"/><line x1="160" y1="110" x2="440" y2="110" stroke="var(--ink)" stroke-width="3"/>
+<line x1="160" y1="110" x2="160" y2="135" stroke="var(--ink)" stroke-width="3"/><rect x="140" y="135" width="40" height="40" fill="var(--ink)"/>
+<line x1="300" y1="110" x2="300" y2="135" stroke="var(--ink)" stroke-width="3"/><circle cx="300" cy="156" r="21" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="300" y="135" width="0" height="0"/>
+<line x1="440" y1="110" x2="440" y2="135" stroke="var(--ink)" stroke-width="3"/><circle cx="440" cy="156" r="21" fill="url(#hh)" stroke="var(--ink)" stroke-width="3"/><defs><linearGradient id="hh"><stop offset=".5" stop-color="var(--ink)"/><stop offset=".5" stop-color="transparent"/></linearGradient></defs>
+${T(80,55,14,'□ ذكر')}${T(520,55,14,'○ أنثى')}${T(160,205,14,'مصاب (مظلل)')}${T(300,205,14,'سليمة')}${T(440,205,14,'حاملة (نص مظلل)')}</svg>`,
+link:`<svg viewBox="0 0 600 220"><g class="sink"><rect x="120" y="30" width="34" height="160" rx="17" fill="#60A5FA"/><rect x="170" y="30" width="34" height="160" rx="17" fill="#60A5FA"/></g><g class="rise"><rect x="400" y="30" width="34" height="160" rx="17" fill="#F472B6"/><rect x="450" y="30" width="34" height="160" rx="17" fill="#F472B6"/></g>
+${[60,110,150].map((y,i)=>`<rect x="120" y="${y}" width="84" height="8" fill="#1E3A8A"/><rect x="400" y="${y}" width="84" height="8" fill="#9D174D"/>${T(80,y+8,15,['A','B','C'][i])}${T(525,y+8,15,['a','b','c'][i])}`).join('')}
+<path d="M204 120 C280 80 330 160 400 120" stroke="#F59E0B" stroke-width="4" fill="none" class="glow"/>${T(300,90,16,'عبور ✕','middle','#F59E0B')}${T(300,212,14,'جينات على نفس الكروموسوم = مرتبطة، والعبور يبدّل قطع','middle','#1E6FE0')}</svg>`,
+sex:`<svg viewBox="0 0 600 240">${T(300,22,16,'أب XY × أم XX','middle','#1E6FE0')}${[['X',250],['Y',350]].map(([a,x])=>T(x,60,22,a,'middle','#1E6FE0')).join('')}${[['X',110],['X',190]].map(([a,y])=>T(180,y,22,a,'middle','#DC2626')).join('')}
+${[['XX',250,110,'#F472B6'],['XY',350,110,'#60A5FA'],['XX',250,190,'#F472B6'],['XY',350,190,'#60A5FA']].map(([g,x,y,c])=>`<rect x="${x-48}" y="${y-38}" width="96" height="76" rx="10" fill="${c}"/>${T(x,y+8,22,g,'middle','#fff')}`).join('')}
+${T(510,110,15,'50% بنت')}${T(510,140,15,'50% ولد')}${T(510,180,13,'الأب هو اللي يحدد')}</svg>`,
+xlink:`<svg viewBox="0 0 600 220">${[['♀ سليمة','XᶜXᶜ ✕',''],['♀ حاملة','XᶜX','#F59E0B'],['♀ مصابة','XᶜXᶜ','#DC2626'],['♂ سليم','XY',''],['♂ مصاب','XᶜY','#DC2626']].map((r,i)=>`<g><rect x="${20+i*116}" y="50" width="100" height="110" rx="14" fill="${r[2]||'#22A35A'}" opacity=".9"/>${T(70+i*116,95,16,r[0],'middle','#fff')}${T(70+i*116,130,17,[ 'XX','XᶜX','XᶜXᶜ','XY','XᶜY'][i],'middle','#fff')}</g>`).join('')}
+${T(300,30,16,'عمى الألوان: جين متنحي على X','middle','#1E6FE0')}${T(300,200,15,'الولد يكفيه Xᶜ وحدة، البنت تحتاج ثنتين','middle')}</svg>`
+};
+
+/* ---------- lessons ---------- */
+const L=[
+{c:'#16A34A',t:'الأوراق والثغور',s:'تركيب النبات ١',slides:[
+{t:'ليش النباتات تختلف؟',v:'leaf',x:'شوف أي حديقة: كل نبتة شكلها غير! السبب إن <b>التراكيب الأساسية</b> تختلف: الأوراق، الجذور، السوق، الأزهار والبذور. وأكبر نبات معمّر بالعالم هو <b>الشجر الأحمر الساحلي</b>، وحلقات النمو اللي فيه مثل <b>دفتر تاريخ</b> لحياته.',k:['علّل: وجود اختلافات بين معظم النباتات؟ <b>بسبب التنوع في التراكيب الأساسية (الأوراق والجذور والسوق والأزهار والبذور).</b>','علّل: زهرة نحلة الأوركيد لها لون وشكل ورائحة ملكة النحل؟ <b>عشان تجذب ذكور النحل اللي تلقح الزهرة.</b>']},
+{t:'الورقة = مصنع أكل',v:'leaf',x:'الورقة مثل <b>مطبخ صغير</b> يشتغل بالشمس. تاخذ <b>ضوء + ماء + ثاني أكسيد الكربون</b> وتطبخ <b>سكر</b>. هذي العملية اسمها <b>البناء الضوئي</b>. وكل الكائنات الحية تاكل من هالمطبخ!',b:'الأوراق: التراكيب الأكثر وضوحاً في النبات وتتم فيها عملية البناء الضوئي.',k:['علّل: الأوراق من أهم مصانع الغذاء في العالم؟ <b>لأن السكريات والزيوت والبروتينات اللي تنصنع فيها مصدر غذاء لكل الكائنات الحية.</b>']},
+{t:'أجزاء الورقة',v:'leaf',x:'كل ورقة فيها <b>نصل</b>: الجزء العريض المفلطح اللي يسوي البناء الضوئي. وأغلبها فيها <b>عنق</b>: العصا الصغيرة اللي تربط النصل بالساق. والخطوط اللي تشوفها هي <b>العروق</b>: مثل الأنابيب تنقل الماء والأملاح والسكر.',b:'النصل: الجزء الأكبر المفلطح العريض من الورقة ويحتوي الخلايا التي تقوم بالبناء الضوئي. العنق: التركيب الصغير الذي يصل بين نصل الورقة وساق النبتة.',
+k:['أهمية العنق: <b>تدعيم النصل + نقل السوائل بين الأوراق والسوق</b>','النصل ممكن يكون مفلطح (الجميز) أو إبري (الصنوبر)','العروق: تراكيب أنبوبية ينتقل خلالها الماء والعناصر المعدنية والسكريات لكل النصل'],q:{q:'التركيب الصغير اللي يربط النصل بالساق:',o:['العقدة','العنق','البرعم','العرق'],a:1}},
+{t:'بسيطة ولا مركبة؟',v:'leaf',x:'نعدّ <b>الأنصال</b>: إذا نصل واحد = <b>بسيطة</b>. إذا نصلين أو أكثر (كل واحد اسمه <b>وريقة</b>) وكلهم على عنق واحد = <b>مركبة</b>. والمركبة نوعين: <b>ريشية</b> مثل ريشة الطير (الورد، نخيل جوز الهند، الدردار، الجوز) و<b>راحية</b> مثل كف اليد وأصابعها (الفراولة، الترمس، الكستناء).',
+k:['تقسيم الأوراق لبسيطة ومركبة على أساس <b>عدد الأنصال</b>','التعرق يفرّق: <b>أحادية الفلقة عروقها متوازية</b>، <b>ثنائية الفلقة عروقها متفرعة</b>'],q:{q:'أوراق نخيل جوز الهند:',o:['بسيطة','مركبة راحية','مركبة ريشية','إبرية'],a:2}},
+{t:'من داخل الورقة',v:'leafx',x:'لو نقص الورقة ونشوف داخلها: فوق طبقة شمع لامعة اسمها <b>كيوتيكل</b> تمنع الماء يطير. تحتها <b>البشرة العليا</b>. بعدين <b>النسيج العمادي</b>: خلايا طويلة واقفة مثل الجنود. تحته <b>الإسفنجي</b>: خلايا متباعدة بينها فراغات هوا. وتحت <b>البشرة السفلى</b> فيها الثغور.',b:'النسيج الوسطي: الجزء الأكبر من الورقة، أنسجة أساسية برنشيمية متخصصة. أهميته: تبادل الغازات والمساعدة في البناء الضوئي.',
+k:['الكيوتيكل مع البشرة: <b>تمنع تسرب الماء لخارج الورقة</b>','الخشب واللحاء يجتمعون في <b>حزم وعائية</b> تبدأ من الساق وتدخل الورقة عبر العنق','يحيط بالحزم الوعائية خلايا <b>برنشيمية وسكلرنشيمية</b>','النسيج العمادي يقع <b>تحت البشرة العليا</b> مباشرة'],q:{q:'النسيج الوسطي يتكون من أنسجة:',o:['سكلرنشيمية','برنشيمية متخصصة','كولنشيمية','وعائية'],a:1}},
+{t:'الثغر: باب الورقة',v:'stoma',x:'الثغر <b>فتحة صغيرة</b> يدخل منها ويطلع الهوا والماء. على جوانبه <b>خليتين حارستين</b> مثل الحراس على الباب. إذا <b>شربوا ماء</b> ينتفخون مثل البالون ويتقوسون، فالباب <b>ينفتح</b>. وإذا <b>خسروا الماء</b> يصيرون رخوين ويلتصقون، فالباب <b>يتسكّر</b>.',b:'الخلية الحارسة: خلية متخصصة تحتوي على بلاستيدات خضراء وتؤدي دوراً في ضبط فتح الثغور وإغلاقها.',
+k:['الفتح: دخول الماء ← يزيد <b>ضغط الامتلاء</b> ← الجدر الرقيقة تندفع بعيد وتتقوس ← تشد الجدر السميكة ← الثغر ينفتح','الغلق: الماء يطلع ← يقل ضغط الامتلاء ← الخليتين ينكمشن ← يقربن ← الثغر يتسكر'],q:{q:'شنو يصير لما الخليتين الحارستين تمتلي ماء؟',o:['الثغر يتسكر','الثغر ينفتح','الورقة تذبل','ما يصير شي'],a:1}},
+{t:'منو يتحكم بالباب؟',v:'stoma',x:'فيه عوامل برا تتحكم بالثغور: <b>الضوء، الحرارة، الرياح، الرطوبة</b>. النبتة ذكية: إذا الجو <b>حار وايد</b> أو <b>ناشف</b> أو الضوء <b>قوي وايد</b> أو الرياح <b>سريعة</b>، تسكّر الثغور عشان ما تخسر ماءها.',
+k:['العوامل: <b>الضوء – حرارة الطقس – قوة الرياح – حدة الرطوبة</b>','تتسكر الثغور: حرارة عالية، جو جاف، إضاءة شديدة، رياح سريعة'],tip:'سؤال «ماذا يحدث مع ذكر السبب» للخلايا الحارسة يجي وايد: الحدث + ضغط الامتلاء.'}
+],quiz:[
+{k:'mc',q:'تصنف الأوراق إلى بسيطة ومركبة بناءً على:',o:['نمط التعرق','طول العنق','عدد الأنصال','سمك العنق'],a:2},
+{k:'mc',q:'الأوراق البسيطة تتكون من:',o:['وريقات','نصلين أو أكثر','نصل واحد','عدد من السلاميات'],a:2},
+{k:'mc',q:'طبقة الكيوتيكل على سطح الورقة دورها:',o:['السماح بدخول الغازات','نقل الماء','منع تسرب الماء خارج الورقة','تخزين الغذاء'],a:2},
+{k:'mc',q:'يحيط بالحزم الوعائية في الورقة خلايا:',o:['برنشيمية وكولنشيمية','كولنشيمية وسكلرنشيمية','برنشيمية وسكلرنشيمية','برنشيمية فقط'],a:2},
+{k:'mc',q:'خلايا مستطيلة متراصة تحت البشرة العليا:',o:['النسيج الإسفنجي','النسيج العمادي','البشرة السفلى','الكيوتيكل'],a:1},
+{k:'tf',q:'أوراق شجرة الصنوبر مركبة راحية.',a:false,w:'أوراق الصنوبر إبرية.'},
+{k:'tf',q:'توجد فراغات هوائية بين خلايا النسيج الإسفنجي.',a:true},
+{k:'tf',q:'يغلق الثغر عندما يدخل الماء للخليتين الحارستين ويزيد ضغط الامتلاء.',a:false,w:'العكس: ينفتح.'},
+{k:'tf',q:'عروق أحادية الفلقة متوازية.',a:true},
+{k:'why',q:'علّل: تعتبر الأوراق من أهم مصانع الغذاء في العالم.',a:'لأن السكريات والزيوت والبروتينات التي تصنع داخلها هي مصدر الغذاء لجميع الكائنات الحية.'},
+{k:'why',q:'ماذا يحدث مع ذكر السبب: عندما تفقد الخليتان الحارستان الماء؟',a:'تصبحان رخوتين وتغلقان الثغر، لأن فقد الماء يقلل ضغط الامتلاء فيقل الضغط على جدار الخلية.'}
+]},
+{c:'#16A34A',t:'السوق والجذور والأزهار',s:'تركيب النبات ٢',slides:[
+{t:'الساق: العمود والطريق',v:'stem',x:'الساق مثل <b>عمود الخيمة</b> و<b>شارع</b> بنفس الوقت: يشيل الأوراق والأزهار، وينقل الماء والأكل لكل النبتة، وأحياناً يصير <b>مخزن</b> مثل البطاطس. وفيه طريقين: <b>الخشب</b> يطلّع الماء والأملاح لفوق، و<b>اللحاء</b> ينزّل السكر من الأوراق لباقي النبتة.',
+k:['وظائف الساق: <b>حمل الأوراق والأزهار – نقل الماء والغذاء – تخزين الغذاء الزائد</b>','الخشب: ماء وأملاح ← لفوق','اللحاء: سكريات من الأوراق ← لكل الأجزاء']},
+{t:'٤ أنواع حسب الساق',v:'stem',x:'نصنف النباتات ٤ فئات حسب الساق: <b>عشبية</b> ساقها لينة غير خشبية، <b>شجيرات</b> و<b>أشجار</b> ساقها خشبية قوية ومتينة، و<b>متسلقة (معترشة)</b> ساقها خشبية ضعيفة تتسند على الأشجار أو دعامات.',k:['الشكل العام للنبات يحدده <b>ترتيب الأوراق على الساق</b>','حجم النبات <b>ما</b> يعتمد على حجم الأوراق']},
+{t:'عقد وسلاميات وبراعم',v:'stem',x:'امشِ على الساق من تحت لفوق: كل مكان تطلع منه ورقة اسمه <b>عقدة</b>. المسافة بين عقدتين اسمها <b>سُلامية (عقلة)</b>. والنقاط الصغيرة اللي بتكبر اسمها <b>براعم</b>، تصير ورقة أو فرع أو زهرة.',b:'العقد: مواضع اتصال الأوراق بالساق. السلاميات (العقلات): قطع الساق الواقعة بين كل عقدتين متجاورتين. البراعم: تراكيب على الساق تنمو إلى أوراق أو أفرع أو أزهار.',
+k:['علّل: نمط نمو البراعم تكيف؟ <b>لأنه يتيح للأوراق أكبر قدر ممكن من التعرض للضوء.</b>','سوق تخزين وسبات: <b>رايزوم الزنجبيل، كورمة الدلبوث، درنة البطاطس، بصلة الأمارلس</b>'],q:{q:'البطاطس عبارة عن:',o:['رايزوم','درنة','كورمة','بصلة'],a:1}},
+{t:'داخل الساق',v:'bundles',x:'الساق فيه ٣ أنسجة: <b>البشرة</b> (الجلد)، <b>الأنسجة الأساسية</b>، و<b>الأنسجة الوعائية</b> (خشب ولحاء). الفرق المهم: في <b>أحادية الفلقة</b> الحزم <b>مبعثرة</b> مثل حبات الرمان. في <b>ثنائية الفلقة</b> الحزم مرتبة <b>بحلقة</b> حول النص (النخاع).',b:'الكامبيوم الحزمي: طبقة من الأنسجة الإنشائية بين الخشب واللحاء في ثنائية الفلقة. النخاع: خلايا برنشيمية في مركز الساق تحيط بها الحزم. القشرة: طبقات برنشيمية تحيط بالحزم من الخارج وتمتد للبشرة.',
+k:['في الحزمة: <b>اللحاء للخارج والخشب للداخل</b>','مغطاة البذور: أوعية خشبية + قصيبات. المخروطية: <b>قصيبات فقط</b>'],q:{q:'الحزم الوعائية في ساق أحادية الفلقة:',o:['حلقة حول النخاع','مبعثرة','في المركز فقط','غير موجودة'],a:1}},
+{t:'الجذور: المرساة والشفاط',v:'root',x:'الجذر تحت التربة يسوي شغلتين: <b>يثبّت</b> النبتة مثل مرساة السفينة، و<b>يشفط</b> الماء والأملاح. وبعضها يخزن أكل. فيه نوعين: <b>وتدي</b> جذر كبير بالنص يتعمق (ثنائية الفلقة: الفول، الملوخية، الجزر، البنجر). و<b>ليفي</b> خيوط رفيعة قريبة من السطح (أحادية الفلقة: الأعشاب، القمح، الذرة).',
+k:['الجذر فيه: <b>بشرة + أنسجة أساسية + أنسجة وعائية</b>'],q:{q:'الجذر الوتدي يوجد في:',o:['أحادية الفلقة','ثنائية الفلقة','المخروطيات','الطحالب'],a:1}},
+{t:'الشعيرات الجذرية',v:'roothair',x:'عند طرف الجذر فيه <b>شعيرات</b> رفيعة وايد. تخيل إسفنجة فيها آلاف الشعر: كل ما زاد الشعر زادت المساحة اللي تشرب. و<b>القلنسوة</b> مثل خوذة تحمي راس الجذر وهو يحفر.',b:'الشعيرات الجذرية: تراكيب أنبوبية دقيقة تنمو من الأغشية الخلوية لبعض خلايا البشرة في الجذر.',
+k:['الامتصاص يصير عند أطراف الجذر في <b>منطقة التمايز</b>','الشعيرات: <b>تزيد مساحة السطح الماص للماء</b>','البشرة: حماية + امتصاص الماء. القلنسوة: حماية الجذر','<b>الإندوديرمس (البشرة الداخلية)</b>: حلقة خلايا حول الأسطوانة الوعائية','جذر أحادية الفلقة فيه <b>نخاع</b> بالنص، ثنائية الفلقة الخشب واللحاء <b>قلب مصمت</b> بأنصاف أقطار متبادلة']},
+{t:'من زهرة لثمرة',v:'flower',x:'الزهرة هي <b>عضو التكاثر الجنسي</b>. القصة بخطوتين: أولاً <b>التلقيح</b>: حبوب اللقاح تنتقل (بالريح أو الماء أو الحشرات). ثانياً <b>الإخصاب</b>: الخلية الذكرية تتحد مع البيضة فيطلع <b>زيجوت</b> يكبر ويصير <b>جنين</b> داخل <b>البذرة</b>. والثمرة تلف البذور وتحميها وتنشرها.',b:'التلقيح: انتقال حبوب اللقاح من الأجزاء المذكرة إلى المؤنثة في الزهرة. الإخصاب: اتحاد الخلايا المذكرة مع الخلية البيضية. البذرة: تركيب تكاثري يتكون من جنين النبتة وغذائها المدخر.',
+k:['علّل: النباتات تنتج كميات كبيرة من حبوب اللقاح؟ <b>لضمان حدوث التلقيح.</b>','علّل: بعض مكونات الأزهار قابلة للتكيف؟ <b>تساعد النبات على التكاثر الجنسي رغم بقائه في مكان واحد.</b>','علّل: تزيد فرص بقاء الأنواع النباتية؟ <b>بسبب طرق نثر البذور اللي تنشرها لمناطق أوسع.</b>','التكاثر الجنسي يبدأ <b>بالتلقيح</b> مو بتكوين حبوب اللقاح'],q:{q:'أي خطوة تجي أول؟',o:['الإخصاب','التلقيح','تكوين الثمرة','تكوين الجنين'],a:1}}
+],quiz:[
+{k:'mc',q:'تتصل الأوراق بالسوق في مواضع تسمى:',o:['العنق','البرعم','العقلات','العقد'],a:3},
+{k:'mc',q:'أحد الأجزاء يعتبر نموه تكيفاً يتيح للأوراق أكبر قدر من الضوء:',o:['الزهرة','العقد','البرعم','العنق'],a:2},
+{k:'mc',q:'النسيج الوعائي في سوق مغطاة البذور:',o:['قصيبات فقط','أوعية خشبية فقط','خشب ولحاء بنمط تبادلي','خشب ولحاء في حزم وعائية'],a:3},
+{k:'mc',q:'تراكيب دقيقة من خلايا بشرة الجذر تحدث فيها معظم الامتصاص:',o:['النسيج الوعائي','الشعيرات الجذرية','النسيج الإنشائي القمي','القلنسوة'],a:1},
+{k:'mc',q:'نسيج يوجد في جذور أحادية الفلقة ويغيب في ثنائية الفلقة:',o:['النخاع','القشرة','الإندوديرمس','اللحاء'],a:0},
+{k:'tf',q:'الرايزوم ساق محورة تخزن الطعام كما في البطاطا.',a:false,w:'البطاطس درنة، والرايزوم مثل الزنجبيل.'},
+{k:'tf',q:'الحزم الوعائية في ساق أحادية الفلقة مبعثرة بين الأنسجة الأساسية.',a:true},
+{k:'tf',q:'يعتمد حجم النبات على حجم الأوراق.',a:false},
+{k:'tf',q:'خطوتا التكاثر الجنسي في النباتات الزهرية هما التلقيح والإخصاب.',a:true},
+{k:'why',q:'علّل: تنتج النباتات كميات كبيرة من حبوب اللقاح.',a:'لضمان حدوث عملية التلقيح.'},
+{k:'why',q:'ما أهمية الثمرة؟',a:'تحيط بالبذور وتحميها وتساعد في انتشارها لمواطن جديدة.'}
+]},
+{c:'#16A34A',t:'البلاستيدة والتفاعلات الضوئية',s:'البناء الضوئي ١',slides:[
+{t:'شنو البناء الضوئي؟',v:'chloro',x:'النبتة ما تروح المطعم! هي <b>تطبخ أكلها بنفسها</b> بطاقة الشمس، من مواد بسيطة: <b>CO₂ وماء</b>، وتطلع <b>سكر</b> و<b>أكسجين</b>. عشان جذي نسميه <b>القاعدة الأساسية للحياة</b>. ويصير في النباتات والطحالب وبعض الطلائعيات مثل البكتيريا الزرقاء.',b:'البناء الضوئي: العملية التي تستخدم فيها الكائنات ذاتية التغذية طاقة ضوء الشمس لبناء الكربوهيدرات من مواد غير عضوية بسيطة مثل CO₂ و H₂O.',k:['علّل: البناء الضوئي القاعدة الأساسية للحياة؟ <b>لأنه بواسطته ينتج الغذاء ويتحرر الأكسجين.</b>']},
+{t:'البلاستيدة الخضراء',v:'chloro',x:'المطبخ نفسه اسمه <b>البلاستيدة الخضراء</b>. لها <b>غشاء مزدوج</b>، داخله سائل جيلي اسمه <b>الستروما (الحشوة)</b> فيه نشا ودهون. وسبح فيه <b>أقراص</b> مكومة فوق بعض مثل <b>كومة كاسات</b>: القرص الواحد اسمه <b>ثايلاكويد</b>، والكومة اسمها <b>جرانم</b>، وكل الكوم اسمها <b>جرانا</b>.',b:'البلاستيدات الخضراء: عضيات تتخصص في القيام بعملية البناء الضوئي.',
+k:['قرص الثايلاكويد <b>مجوف</b>، وغشاؤه فيه <b>الكلوروفيل وكل الأصباغ</b> اللازمة للتفاعلات الضوئية','علّل: امتداد حواف الثايلاكويد لخارج الجرانا؟ <b>عشان تلتقي بحواف ثايلاكويدات ثانية وتشكل الصفائح الوسطية.</b>','علّل: وجود الصفائح الوسطية؟ <b>لزيادة مساحة سطح الأقراص المعرضة للضوء.</b>'],q:{q:'القرص الواحد داخل الجرانم اسمه:',o:['ستروما','ثايلاكويد','جرانا','كلوروفيل'],a:1}},
+{t:'ليش الورقة خضرا؟',v:'spectrum',x:'الكلوروفيل مثل <b>اسفنجة ألوان</b>: يشرب <b>البنفسجي والأزرق والأحمر</b> من ضوء الشمس. بس <b>الأخضر ما يحبه</b>، فيرده (يعكسه). والضوء اللي يرجع لعيونك أخضر، فتشوف الورقة <b>خضرا</b>!',b:'الكلوروفيل نوعان: (أ) و(ب)، يمتصان الأطوال الموجية البنفسجية والزرقاء والحمراء من الطيف المرئي.',k:['علّل: نرى الأوراق خضراء؟ <b>لأن الكلوروفيل لا يمتص الضوء الأخضر بل ينفذه أو يعكسه.</b>'],q:{q:'أقل لون يمتصه الكلوروفيل:',o:['الأحمر','الأزرق','الأخضر','البنفسجي'],a:2}},
+{t:'مرحلتين',v:'chloro',x:'البناء الضوئي مرحلتين مثل مطعم: <b>المرحلة الأولى (الضوئية)</b> مثل <b>شحن البطارية</b> بالشمس، تصير في <b>أغشية الثايلاكويد</b>. <b>المرحلة الثانية (اللاضوئية)</b> مثل <b>الطبخ</b> بالبطارية المشحونة، تصير في <b>الستروما</b>، وما تحتاج ضوء مباشرة.',
+k:['الضوئية: تعتمد على الضوء، في الثايلاكويد (النظام الضوئي الأول والثاني = وحدات جامعة للضوء)','اللاضوئية: ما تعتمد على الضوء بل على نواتج الضوئية <b>ATP و NADPH</b>، وتصير في <b>الستروما</b>','<b>ATP</b> = عملة الطاقة في الخلية'],q:{q:'وين تصير التفاعلات اللاضوئية؟',o:['غشاء الثايلاكويد','الستروما','النواة','الجدار'],a:1}},
+{t:'التفاعلات الضوئية خطوة خطوة',v:'light',x:'١) الضوء يضرب <b>النظام الضوئي ٢</b> ويعطي الإلكترونات طاقة. ٢) إنزيماته <b>تكسر الماء</b>: يطلع H⁺ و<b>أكسجين</b> وإلكترونات. ٣) الإلكترونات تمشي في <b>سلسلة نقل</b>، وطاقتها تضخ H⁺ من الستروما لداخل الثايلاكويد. ٤) في <b>النظام الضوئي ١</b> ضوء ثاني يشحنها، فتحوّل <b>NADP إلى NADPH</b>.',
+k:['داخل الثايلاكويد يتعبى H⁺ موجب، والسطح الخارجي يصير سالب','الماء ينشطر بالإنزيمات بوجود الضوء ← H⁺ + O₂ + إلكترونات عالية الطاقة','علّل: الأكسجين ناتج ثانوي؟ <b>لأن معظمه ينتشر خارج الأوراق ويصير جزء من الهواء.</b>']},
+{t:'مصنع ATP',v:'light',x:'H⁺ المتكدس داخل الثايلاكويد يبي يطلع، مثل <b>ماء ورا سد</b>. يطلع من باب واحد: <b>إنزيم تصنيع ATP</b>. وهو طالع يدوّر الإنزيم مثل <b>طاحونة</b>، والطاقة تربط <b>ADP + فوسفات = ATP</b>.',
+k:['نواتج التفاعلات الضوئية: <b>أكسجين</b> يطلع للهوا + <b>ATP و NADPH</b> يروحون للاضوئية'],q:{q:'نواتج التفاعلات الضوئية اللي تروح للاضوئية:',o:['O₂ و H₂O','ATP و NADPH','CO₂ وجلوكوز','ADP و NADP'],a:1},tip:'رتب في بالك: نظام ٢ ← سلسلة نقل ← نظام ١ ← إنزيم ATP.'}
+],quiz:[
+{k:'mc',q:'عضيات تتخصص في البناء الضوئي:',o:['الميتوكوندريا','البلاستيدات الخضراء','الريبوسومات','الفجوات'],a:1},
+{k:'mc',q:'تحدث التفاعلات الضوئية في:',o:['الستروما','أغشية الثايلاكويد','السيتوبلازم','النواة'],a:1},
+{k:'mc',q:'عملة الطاقة في الخلية:',o:['NADPH','ATP','الجلوكوز','الكلوروفيل'],a:1},
+{k:'mc',q:'الكلوروفيل يمتص الأطوال الموجية:',o:['الخضراء والصفراء','البنفسجية والزرقاء والحمراء','الخضراء فقط','تحت الحمراء'],a:1},
+{k:'mc',q:'ينشطر الماء في التفاعلات الضوئية بواسطة إنزيمات:',o:['النظام الضوئي الأول','النظام الضوئي الثاني','دورة كالفن','إنزيم ATP'],a:1},
+{k:'tf',q:'الصفائح الوسطية تزيد مساحة سطح الأقراص المعرضة للضوء.',a:true},
+{k:'tf',q:'التفاعلات اللاضوئية تعتمد مباشرة على ضوء الشمس.',a:false,w:'تعتمد على ATP و NADPH من الضوئية.'},
+{k:'tf',q:'يصبح السطح الداخلي لغشاء الثايلاكويد موجب الشحنة بسبب تجمع أيونات الهيدروجين.',a:true},
+{k:'why',q:'علّل: نرى أوراق النبات باللون الأخضر.',a:'لأن أصباغ الكلوروفيل لا تمتص الضوء الأخضر بل تنفذه أو تعكسه.'},
+{k:'why',q:'ما وظيفة إنزيم تصنيع ATP؟',a:'يمر خلاله H⁺ من داخل الثايلاكويد إلى الستروما، وتستخدم طاقة تدفقها لربط ADP مع الفوسفات وتكوين ATP.'},
+{k:'why',q:'علّل: يعد الأكسجين ناتجاً ثانوياً في البناء الضوئي.',a:'لأن معظمه ينتشر خارج الأوراق ليصبح جزءاً من الهواء الذي نتنفسه.'}
+]},
+{c:'#16A34A',t:'دورة كالفن والعوامل المؤثرة',s:'البناء الضوئي ٢',slides:[
+{t:'دورة كالفن: الطبخ',v:'calvin',x:'هني نطبخ السكر! اكتشفها العالم <b>ميلفن كالفن</b>، وتصير في <b>الستروما</b>. ١) <b>6 CO₂</b> يتحدون مع 6 مركبات <b>خماسية الكربون</b> ويطلع مركب سداسي ينقسم لـ <b>12 ثلاثي</b>. ٢) بطاقة <b>ATP و NADPH</b> تتحول لجزيئات عالية الطاقة. ٣) <b>جزيئين</b> يطلعون ويصيرون <b>جلوكوز</b>. ٤) الباقي يرجع <b>6 خماسية</b> وتعيد الدورة.',
+k:['دور CO₂: <b>يُختزل بالهيدروجين ليتكون السكر</b>','NADPH: <b>مصدر الهيدروجين</b> لتثبيت CO₂ في صورة كربوهيدرات','جلوكوز واحد يحتاج: <b>6 دورات – 6 CO₂ – 18 ATP – 12 NADPH</b>'],q:{q:'كم جزيء CO₂ نحتاج لجزيء جلوكوز واحد؟',o:['3','6','12','18'],a:1}},
+{t:'وين يروح السكر؟',v:'calvin',x:'الجلوكوز اللي ينطبخ: النبتة <b>تحرقه</b> وتطلع منه <b>ATP</b> للنمو والتكاثر. ويمشي من الورقة للساق والجذر بشكل <b>سكروز</b>. وتربط جلوكوز ورا جلوكوز بسلسلة طويلة فيطلع <b>السليلوز</b> اللي يعطيها <b>قوة وصلابة</b>. ولما نحن ناكل النشا، نهضمه لجلوكوز والزايد نخزنه <b>جلايكوجين</b>.',
+k:['علّل: السليلوز يختلف عن النشا؟ <b>المادة الأساسية وحدة (جلوكوز) لكن تختلف طريقة ارتباط الجزيئات وعددها.</b>','كائنات قليلة تستخدم السليلوز للطاقة: مثل <b>البكتيريا في القناة الهضمية للأبقار</b>'],q:{q:'الجلوكوز ينتقل من الأوراق للساق والجذور على شكل:',o:['نشا','سكروز','سليلوز','جلايكوجين'],a:1}},
+{t:'العامل ١: الضوء',v:'comp',x:'العوامل المؤثرة ٤: <b>الضوء، الماء، CO₂، الكلوروفيل</b>. الضوء ضروري لأن بدونه ما فيه تفاعلات ضوئية ولا انشطار ماء. تخيل <b>حصالة</b>: النبتة تحط سكر (بالبناء الضوئي) وتصرف سكر (بالتنفس). النقطة اللي فيها الحط = الصرف اسمها <b>نقطة التعويض الضوئية</b>.',b:'نقطة التعويض الضوئية: كمية الطاقة الضوئية المقتنصة أثناء البناء الضوئي اللازمة لبقاء النبات على قيد الحياة.',
+k:['سكر ناتج = مستهلك: <b>لا تكسب ولا تخسر طاقة</b> (تبقى حية)','ناتج أكثر: <b>تكسب طاقة</b>. مستهلك أكثر: <b>تخسر طاقة</b>','كمية السكر الصافية تعتمد على: <b>معدل التنفس الخلوي + كمية الضوء</b>','قصب السكر والحشائش المدارية تبي ضوء وايد، واللبلاب والعنب ضوء معتدل، <b>لاختلاف نقطة التعويض</b>','إذا انقطعت الأشجار المسنة: <b>نباتات الظل تنمو بسرعة أكبر</b>']},
+{t:'العامل ٢: الماء',v:'exp',x:'العالم <b>فان هلمونت</b> سنة 1630 زرع شجرة صفصاف ٥ سنين وسقاها ماء بس. الشجرة كبرت وايد والتربة ما نقصت تقريباً، فقال: <b>«الشجرة كبرت من الماء!»</b>. بس تفسيره <b>ناقص</b>.',
+k:['ليش ناقص؟ <b>أهمل امتصاص النبات لـ CO₂ من الهواء، وما وضّح دور التربة في المادة الجديدة</b>','علّل: الماء عامل أساسي؟ <b>مادة خام للتفاعلات الضوئية، ويحفظ الخليتين الحارستين ممتلئتين عشان تبقى الثغور مفتوحة.</b>']},
+{t:'العامل ٣: CO₂',v:'exp',x:'العالم <b>جان سنبيير</b> سنة 1782 حط أوراق بالماء بالشمس. في الجرة (أ) حط <b>بيكربونات الصوديوم</b> عشان تعطي CO₂، فطلعت <b>فقاعات أكسجين</b>. في (ب) بدون CO₂: <b>ولا فقاعة</b>. يعني الورقة تحتاج CO₂ عشان تشتغل.',
+k:['(ب) هي <b>التجربة الضابطة</b> لأنها بدون CO₂','الاستنتاج: الأوراق تستخدم CO₂ في البناء الضوئي ويحتاج ماء وضوء','علّل: CO₂ عامل أساسي؟ <b>لأنه يدخل في دورة كالفن ويختزل إلى سكريات بسيطة.</b>'],q:{q:'ليش حط سنبيير بيكربونات الصوديوم؟',o:['عشان تعطي أكسجين','مصدر لـ CO₂','عشان تقتل البكتيريا','عشان تلون الماء'],a:1}}
+],quiz:[
+{k:'mc',q:'العالم الذي اكتشف التفاعلات اللاضوئية:',o:['فان هلمونت','ميلفن كالفن','سنبيير','مندل'],a:1},
+{k:'mc',q:'لبناء جلوكوز واحد في دورة كالفن يلزم من ATP:',o:['6','12','18','24'],a:2},
+{k:'mc',q:'يستخدم NADPH في التفاعلات اللاضوئية كمصدر لـ:',o:['الأكسجين','الهيدروجين','الكربون','الفوسفات'],a:1},
+{k:'mc',q:'في تجربة سنبيير، التجربة الضابطة هي:',o:['(أ) مع بيكربونات','(ب) بدون CO₂','الاثنتين','ولا وحدة'],a:1},
+{k:'mc',q:'عند نقطة التعويض الضوئية:',o:['النبات يكسب طاقة','النبات يخسر طاقة','السكر الناتج = السكر المستهلك','يتوقف التنفس'],a:2},
+{k:'tf',q:'يتحد في دورة كالفن 6 جزيئات CO₂ مع 6 جزيئات خماسية الكربون.',a:true},
+{k:'tf',q:'السليلوز والنشا مادتهما الأساسية مختلفة.',a:false,w:'نفس المادة (جلوكوز) لكن تختلف طريقة الارتباط والعدد.'},
+{k:'tf',q:'تفسير فان هلمونت لنمو الشجرة كان كافياً.',a:false,w:'غير كافٍ: أهمل CO₂ ودور التربة.'},
+{k:'tf',q:'إذا استخدم النبات سكر أكثر مما ينتج فإنه يفقد طاقة.',a:true},
+{k:'why',q:'علّل: يعد الماء من العوامل الأساسية في البناء الضوئي.',a:'لأنه مادة خام للتفاعلات الضوئية، وتوفره يحفظ الخليتين الحارستين ممتلئتين فتبقى الثغور مفتوحة.'},
+{k:'why',q:'علّل: تختلف كمية الضوء التي يحتاجها قصب السكر عن العنب ونباتات الظل.',a:'بسبب اختلاف نقطة التعويض؛ قصب السكر يحتاج كميات كبيرة والعنب واللبلاب كميات معتدلة.'}
+]},
+{c:'#1E6FE0',t:'مندل وقوانينه',s:'الوراثة ١-١ و ١-٢',slides:[
+{t:'شنو علم الوراثة؟',v:'mendel',x:'ليش عيونك تشبه أبوك وشعرك يشبه أمك؟ <b>علم الوراثة</b> يجاوب! الصفات تنتقل بـ <b>الكروموسومات</b>. وبفضل <b>الانقسام الميوزي</b> تاخذ <b>نص</b> كروموسوماتك من أمك و<b>نص</b> من أبوك.',b:'علم الوراثة: الدراسة العلمية لكيفية انتقال الصفات الموروثة من الآباء إلى الأبناء. الصفات الوراثية: صفات يمكن أن تنتقل من الآباء للأبناء من جيل لجيل.',k:['مؤسس علم الوراثة الحديث: <b>جريجور مندل</b>']},
+{t:'ليش البازلاء؟',v:'mendel',x:'مندل اختار <b>البازلاء</b> لأنها نبتة «مريحة»: زهرتها <b>خنثى</b> (تقدر تلقح نفسها، وتقدر تلقحها انت خلطي)، وصفاتها <b>متضادة واضحة</b> (طويل/قصير، أصفر/أخضر)، و<b>عمرها قصير</b> فتعيد التجربة ٣-٤ مرات بالسنة.',
+k:['مميزات تجارب مندل: <b>درس كل صفة لحالها – عدد كبير (20000 نبتة) – استخدم الاحتمالات والإحصاء</b>','الصفات المتضادة: لكل صفة مظهرين يسهل تمييزهم','الصفة النقية: يتركها تتلقح ذاتياً جيل ورا جيل بدون تغير'],q:{q:'وحدة من هذي مو سبب لاختيار البازلاء:',o:['أزهارها خنثى','صفاتها متضادة','دورة حياتها طويلة','يمكن تلقيحها خلطياً'],a:2}},
+{t:'التجربة الشهيرة',v:'mendel',x:'خلط <b>طويل نقي × قصير نقي</b> (جيل الآباء). الجيل الأول <b>F1</b>: <b>كلهم طوال</b>! وين راح القصر؟ ترك F1 يلقح نفسه، فطلع الجيل الثاني <b>F2</b>: <b>75% طويل و25% قصير</b> = <b>3 : 1</b>. القصر كان <b>مستخبي</b>.',b:'الصفة السائدة: صفة يحملها أحد الأبوين وتظهر في كل أفراد الجيل الأول. الصفة المتنحية: صفة يحملها أحد الأبوين ولا تظهر في الجيل الأول (وتظهر في F2 بنسبة 25%).',
+k:['سائد: ساق طويلة، أزهار بنفسجية، بذور ملساء، بذور صفراء، قرون منتفخة، قرون خضراء، أزهار إبطية','متنحي: ساق قصيرة، أزهار بيضاء، بذور مجعدة، بذور خضراء، قرون محززة، قرون صفراء، أزهار طرفية'],q:{q:'نسبة الطوال للقصار في F2:',o:['1:1','3:1','1:2:1','9:3:3:1'],a:1}},
+{t:'الجينات والأليلات',v:'punnett',x:'مندل قال: كل صفة يتحكم فيها <b>عامل</b> (اليوم نسميه <b>جين</b>)، وكل جين له <b>شكلين</b> اسمهم <b>أليلات</b>. السائد نكتبه <b>حرف كبير T</b>، والمتنحي <b>حرف صغير t</b>. TT أو tt = <b>نقي</b>. Tt = <b>هجين</b>.',b:'الجينات: أجزاء من الكروموسومات مسؤولة عن إظهار الصفات. التركيب الجيني: نوع الأليلات (TT أو Tt أو tt). التركيب الظاهري: الصفة الظاهرة على الفرد (طويل، أصفر، أملس).',
+k:['<b>ساتون 1903</b>: النظرية الكروموسومية: مادة الوراثة محمولة بالجينات على الكروموسومات','الأليل السائد: يظهر تأثيره لما يجتمع الأليلين. المتنحي: ما يظهر مع السائد','متماثل = نقي (متشابه اللاقحة). مختلف = هجين (متباين اللاقحة)']},
+{t:'قانون ١: الانعزال',v:'punnett',x:'وقت تكوين الأمشاج (الانقسام الميوزي) <b>الأليلين ينفصلون</b>: نص الأمشاج فيها T ونصها فيها t. وعشان نتوقع النتائج نرسم <b>مربع بانت</b>: الأمشاج فوق وعلى الجنب، ونعبّي المربعات.',b:'قانون الانعزال: ينفصل كل زوج من الجينات أثناء الانقسام الميوزي بحيث يحتوي نصف الأمشاج على جين واحد من الزوج والنصف الآخر على الجين الآخر.',
+k:['مربعات بانت: تنظم المعلومات الوراثية لتوضيح <b>النتائج المتوقعة</b> مو النتائج نفسها','التهجين الأحادي: توقع توارث <b>صفة واحدة</b>','Yy × Yy: ظاهري 3 أصفر : 1 أخضر، جيني 1 YY : 2 Yy : 1 yy'],q:{q:'Tt × Tt، نسبة tt:',o:['0%','25%','50%','75%'],a:1}},
+{t:'قانون ٢: التوزيع المستقل',v:'punnett',x:'لو ندرس <b>صفتين مع بعض</b> (لون وشكل البذرة)، كل صفة <b>تمشي بروحها</b> وما تهتم بالثانية. مثل ما تلبس قميص وبنطلون: اختيار القميص ما يحدد البنطلون. هذا اسمه <b>التلقيح الثنائي</b>.',b:'قانون التوزيع المستقل: تنفصل أزواج الجينات بعضها عن بعض وتتوزع في الأمشاج عشوائياً ومستقلة.',
+k:['<b>9:3:3:1</b> = الأبوين هجين للصفتين (YyRr × YyRr)','<b>1:1:1:1</b> = واحد هجين للصفتين والثاني متنحي نقي (YyRr × yyrr)','<b>3:3:1:1</b> = واحد هجين للصفتين والثاني هجين لصفة ومتنحي للثانية (YyRr × Yyrr)','YYRR × yyrr ← F1 كلهم YyRr'],tip:'احفظ النسب الثلاث مع الآباء، تجي مسائل وايد.'},
+{t:'قانون ٣: السيادة',v:'mendel',x:'الأليل السائد <b>يغطي</b> على المتنحي. المتنحي ما يبين إلا إذا <b>اجتمع اثنين متنحيين</b>. مثال: زهرة بازلاء Pp لونها <b>بنفسجي</b> مع إنها تحمل p الأبيض.',b:'قانون السيادة: الأليل السائد يظهر تأثيره، أما المتنحي فيختفي تأثيره إلا إذا اجتمع الأليلان المتنحيان معاً.'}
+],quiz:[
+{k:'mc',q:'مؤسس علم الوراثة الحديث:',o:['ساتون','مورجان','مندل','بانت'],a:2},
+{k:'mc',q:'عدد النباتات التي استخدمها مندل تقريباً:',o:['200','2000','20000','200000'],a:2},
+{k:'mc',q:'وضع النظرية الكروموسومية في الوراثة عام 1903:',o:['مندل','ساتون','مورجان','باتسون'],a:1},
+{k:'mc',q:'النسبة 1:1:1:1 تدل على أن الأبوين:',o:['هجين للصفتين × هجين للصفتين','هجين للصفتين × متنحي نقي','نقي سائد × نقي متنحي','هجين لصفة × نقي'],a:1},
+{k:'mc',q:'من الصفات السائدة في البازلاء:',o:['أزهار طرفية','قرون صفراء','بذور ملساء','ساق قصيرة'],a:2},
+{k:'tf',q:'الأليلات هي أشكال مختلفة للجينات.',a:true},
+{k:'tf',q:'التركيب الظاهري هو نوع الأليلات مثل TT أو Tt.',a:false,w:'هذا التركيب الجيني.'},
+{k:'tf',q:'مربعات بانت توضح النتائج نفسها للتجربة.',a:false,w:'توضح النتائج المتوقعة.'},
+{k:'tf',q:'دورة حياة البازلاء القصيرة تسمح بتكرار التجارب 3-4 مرات بالسنة.',a:true},
+{k:'why',q:'علّل: كان اختيار مندل لنبات البازلاء موفقاً.',a:'أزهارها خنثى تسمح بالتلقيح الذاتي والخلطي، تحمل أزواج صفات متضادة سهلة التمييز، ودورة حياتها قصيرة تسمح بتكرار التجارب 3-4 مرات بالسنة.'},
+{k:'why',q:'ما الذي استنتجه مندل من قانون التوزيع المستقل؟',a:'توارث كل صفتين متضادتين (صفراء/خضراء) يتم مستقلاً عن الصفتين الأخريين (ملساء/مجعدة)، أي لا ارتباط بين الشكل واللون.'}
+]},
+{c:'#1E6FE0',t:'الاختباري والسيادة الوسطية وسجلات النسب',s:'الوراثة ١-٢ و ١-٣',slides:[
+{t:'التلقيح الاختباري',v:'punnett',x:'عندك نبتة طويلة. هل هي TT ولا Tt؟ من شكلها ما تعرف! الحل: نلقحها مع نبتة <b>قصيرة tt</b>. إذا <b>كل العيال طوال</b> = هي <b>TT نقية</b>. إذا <b>نص طوال ونص قصار (1:1)</b> = هي <b>Tt هجينة</b>.',b:'التلقيح الاختباري: تلقيح بين فرد يحمل الصفة السائدة وفرد يحمل الصفة المتنحية، لمعرفة هل الصفة السائدة نقية أم هجين.',
+k:['علّل: نستخدم الفرد المتنحي في الاختباري؟ <b>لأنه دائماً نقي ويتماثل عاملاه الوراثيان.</b>'],q:{q:'لقحنا نبتة طويلة مع قصيرة وطلع 1:1. النبتة الطويلة:',o:['TT','Tt','tt','ما نقدر نعرف'],a:1}},
+{t:'سيادة غير تامة',v:'incomp',x:'في <b>حنك السبع</b>: أحمر × أبيض = <b>وردي</b>! مثل ما تخلط صبغ أحمر مع أبيض. ولا لون غلب الثاني. وفي F2 تطلع النسبة <b>1 أحمر : 2 وردي : 1 أبيض</b> (الجيني والظاهري نفس الشي).',b:'السيادة غير التامة: حالات يكون فيها التركيب الظاهري للهجين وسطياً بين التركيبين الظاهريين للأبوين النقيين.',
+k:['السيادة الوسطية نوعين: <b>غير تامة</b> و<b>مشتركة</b>','أمثلة ثانية: أبقار حمراء × بيضاء ← <b>بني مبيض</b>. الدجاج الأندلسي أسود × أبيض ← <b>رمادي</b>','25% أحمر + 50% وردي + 25% أبيض ← الأبوين <b>وردي × وردي (RW × RW)</b>'],q:{q:'حنك السبع أحمر × أبيض، F1:',o:['أحمر','أبيض','وردي','أحمر ونقط بيض'],a:2}},
+{t:'سيادة مشتركة',v:'incomp',x:'هني ما نخلط الألوان، <b>الاثنين يبينون كاملين</b> جنب بعض! في أبقار <b>الشورتهورن</b>: أب أحمر RR × أم بيضاء WW، العيال شعرهم <b>أحمر وأبيض مع بعض</b> (كل شعرة بلونها).',b:'السيادة المشتركة: حالة يظهر فيها تأثير الأليلين في الفرد الهجين كاملاً ومنفصلاً (لا سيادة لأحدهما على الآخر).',
+k:['الفرق: غير تامة = <b>لون وسطي مخلوط</b>. مشتركة = <b>اللونين ظاهرين منفصلين</b>']},
+{t:'ليش دراسة الإنسان صعبة؟',v:'pedigree',x:'ما نقدر نسوي تجارب على البشر مثل البازلاء! وبعد: <b>الجيل ياخذ وقت طويل</b>، و<b>عدد العيال قليل</b>. فالعلماء يستخدمون <b>سجلات النسب</b>: رسمة للعائلة توضح منو عنده الصفة.',b:'سجلات النسب: بيانات وراثية على هيئة مخطط يوضح كيفية انتقال الصفات وجيناتها من جيل لجيل في عائلة محددة.',
+k:['أهميتها: <b>تتبع الصفات والأمراض الوراثية – التنبؤ باحتمال ظهورها في نسل المقبلين على الزواج – معرفة السائد والمتنحي</b>','<b>حامل الصفة</b>: يحمل الأليل المتنحي بدون ما يظهر عليه','المربع = ذكر، الدائرة = أنثى، المظلل = مصاب']},
+{t:'المهاق والاستجماتيزم',v:'pedigree',x:'<b>المهاق</b>: جين <b>متنحي</b> (aa) يسبب نقص صبغة <b>الميلانين</b> في الجلد والشعر والعيون. أبوين سليمين ممكن يجيبون ولد مصاب إذا كلهم <b>Aa</b>. أما <b>استجماتيزم العين</b>: أليل <b>سائد</b> يخلي تقوس القرنية مو متساوي، فالأشياء تبين أوضح بمستوى عن مستوى.',
+k:['أبوين سليمين وطلع ولد مهاق ← الأبوين <b>Aa × Aa</b>','الولد السليم من أبوين Aa ممكن <b>AA أو Aa</b>']},
+{t:'زواج الأقارب',v:'pedigree',x:'كل واحد فينا يحمل جينات متنحية ضارة مستخبية. إذا تزوج اثنين <b>أقارب</b>، احتمال يحملون <b>نفس</b> الجين الضار أكبر، فيطلع عند العيال. أما <b>الأباعد</b> فعيالهم غالباً <b>هجين</b> والسائد يغطي على الضار.',
+k:['علّل: عيادات الاستشارات الوراثية تنصح بتجنب زواج الأقارب؟ <b>لأنه يتيح الفرصة لظهور تأثير الجينات الضارة المتنحية، أما زواج الأباعد فيعطي أفراد هجينة تحتجب فيها الصفات غير المرغوبة بالسائدة.</b>','نتحاشى الآثار الخطيرة: <b>بالاستشارات الوراثية وسجلات النسب</b>'],q:{q:'المهاق يسببه جين:',o:['سائد','متنحي','على Y','سيادة مشتركة'],a:1}}
+],quiz:[
+{k:'mc',q:'الهدف من التلقيح الاختباري:',o:['معرفة الصفة المتنحية','معرفة هل الصفة السائدة نقية أم هجين','إنتاج أفراد هجينة','تحديد الجنس'],a:1},
+{k:'mc',q:'نسبة F2 في السيادة غير التامة:',o:['3:1','1:2:1','9:3:3:1','1:1'],a:1},
+{k:'mc',q:'تهجين دجاج أندلسي أسود نقي × أبيض نقي يعطي:',o:['أسود','أبيض','رمادي','أسود وأبيض منفصل'],a:2},
+{k:'mc',q:'لون الشعر في أبقار الشورتهورن مثال على:',o:['سيادة تامة','سيادة غير تامة','سيادة مشتركة','صفة مرتبطة بالجنس'],a:2},
+{k:'mc',q:'استجماتيزم العين ينتج عن أليل:',o:['متنحي','سائد','على X','على Y'],a:1},
+{k:'tf',q:'إذا ظهرت الصفة السائدة في كل أفراد التلقيح الاختباري فالفرد المختبر سائد نقي.',a:true},
+{k:'tf',q:'في السيادة المشتركة يظهر لون وسطي مخلوط.',a:false,w:'يظهر الأليلان كاملين ومنفصلين.'},
+{k:'tf',q:'من صعوبات دراسة الوراثة في الإنسان قلة عدد الأفراد الناتجة من كل تزاوج.',a:true},
+{k:'tf',q:'حامل الصفة يظهر عليه تأثير الأليل المتنحي.',a:false,w:'يحمله ولا يظهر عليه.'},
+{k:'why',q:'علّل: يستخدم الفرد المتنحي في التلقيح الاختباري.',a:'لأن الأفراد التي تحمل الصفة المتنحية تكون دائماً نقية ويتماثل عاملاها الوراثيان.'},
+{k:'why',q:'علّل: ينصح بتجنب زواج الأقارب.',a:'لأنه يتيح الفرصة لظهور تأثير الجينات الضارة المتنحية، بينما زواج الأباعد يعطي أفراداً هجينة تحتجب فيها الصفات غير المرغوبة بالسائدة.'}
+]},
+{c:'#1E6FE0',t:'الارتباط والعبور والوراثة والجنس',s:'الوراثة ١-٤ و ١-٥',slides:[
+{t:'DNA والجين والكروموسوم',v:'link',x:'تخيل <b>كتاب طبخ</b>: الكتاب كله = <b>الكروموسوم</b>، كل وصفة = <b>جين</b>، والحروف = <b>النيوكليوتيدات</b> في <b>DNA</b>. DNA لولب مزدوج من شريطين، والجين تتابع معين من النيوكليوتيدات، وDNA يلتف على نفسه ويصير كروموسوم.',
+k:['علّل: الكروموسومات قليلة بس الصفات بالمئات؟ <b>لأن الكروموسوم الواحد يحمل جينات كثيرة.</b>']},
+{t:'الارتباط',v:'link',x:'الجينات اللي على <b>نفس الكروموسوم</b> مثل ركاب <b>نفس الباص</b>: يروحون مع بعض! فتورث <b>كمجموعة</b> ومو مستقلة. هذا اسمه <b>الارتباط</b>. <b>باتسون وبانت</b> لاحظوه بالبازلاء السكرية (لون الزهرة وشكل حبوب اللقاح)، و<b>مورجان</b> بذبابة الفاكهة (لون الجسم وشكل الجناح).',b:'الارتباط: الجينات المحمولة على كروموسوم واحد تكون مرتبطة مع بعضها وتورث كمجموعة وراثية.',
+k:['علّل: الارتباط ما يعارض قانون التوزيع المستقل؟ <b>لأن صفات مندل جيناتها كانت على كروموسومات مستقلة.</b>','علّل: مورجان اختار الدروسوفيلا؟ <b>سهلة التربية وسريعة التكاثر، سهل تمييز الذكر من الأنثى، فيها 4 أزواج كروموسومات كبيرة تنشاف بالمجهر العادي.</b>'],q:{q:'عدد أزواج كروموسومات ذبابة الدروسوفيلا:',o:['2','4','23','46'],a:1}},
+{t:'العبور',v:'link',x:'أحياناً الباص <b>يبدّل ركاب</b> مع باص ثاني! وقت <b>الانقسام الميوزي الأول</b> الكروموسومين المتماثلين يلتصقون بنقطة اسمها <b>الكيازما</b>، ويتبادلون قطع. فتطلع <b>صفات جديدة</b> ما كانت عند الآباء.',b:'العبور: تبادل القطع المتجاورة من الكروماتيدات الداخلية للرباعي أثناء الطور التمهيدي الأول من الانقسام الميوزي.',
+k:['دليل العبور عند باتسون وبانت: ظهور <b>أزهار بنفسجية بحبوب لقاح مستديرة</b> و<b>حمراء بحبوب لقاح طويلة</b>','الارتباط التام: الجينات المرتبطة تورث كصفة واحدة. الارتباط الجزئي: يتبعه عبور'],q:{q:'متى يحدث العبور؟',o:['الانقسام المتساوي','الطور التمهيدي الأول من الميوزي','بعد الإخصاب','الطور الاستوائي الثاني'],a:1}},
+{t:'كروموسومات الإنسان',v:'sex',x:'عندك <b>23 زوج = 46 كروموسوم</b>. منها <b>22 زوج جسمية</b> و<b>زوج واحد جنسي</b>. البنت <b>XX</b>، والولد <b>XY</b>. الأم دايماً تعطي X، والأب يعطي <b>X أو Y</b>. فالأب هو اللي يحدد!',
+k:['علّل: الرجل المسؤول عن تحديد الجنس؟ <b>لأنه ينتج نوعين من الأمشاج: واحد فيه X والثاني فيه Y.</b>','أمشاج الذكر: <b>22+X أو 22+Y</b>. أمشاج الأنثى: دايماً <b>22+X</b>','الكروموسوم <b>Y</b> هو المحدد الأساسي للجنس في الثدييات'],q:{q:'احتمال إن المولود ولد:',o:['25%','50%','75%','100%'],a:1}},
+{t:'مورجان والعيون البيضاء',v:'sex',x:'مورجان لقى ذبابة <b>عيونها بيض</b>. أنثى حمراء × ذكر أبيض ← F1 <b>كلهم حمر</b> (الأحمر سائد). F1 × F1 ← <b>3 حمر : 1 بيض</b>، بس المفاجأة: <b>كل البيض ذكور!</b> فاستنتج إن جين لون العين على <b>X</b>، وY ما يحمله.',b:'الصفات المرتبطة بالجنس: صفات تتحكم فيها جينات محمولة على الكروموسومات الجنسية (X و Y).',
+k:['الذكر أبيض العينين <b>XʳY</b>، الأحمر <b>XᴿY</b>','الأنثى البيضاء <b>XʳXʳ</b>، الحمراء <b>XᴿXᴿ أو XᴿXʳ</b>']},
+{t:'عمى الألوان والهيموفيليا',v:'xlink',x:'<b>عمى الألوان</b>: ما يفرق بين الأحمر والأخضر، جينه متنحي على X (Xᶜ). الولد عنده X وحدة، فإذا كانت مصابة <b>خلاص يصاب</b>. البنت تحتاج <b>ثنتين</b> مصابات. عشان جذي أكثر بالذكور. <b>الهيموفيليا</b>: الدم ما يتجلط والنزف يستمر، وبرضو مرتبط بـ X.',
+k:['علّل: الأب المصاب ما يورث المرض لعياله الذكور؟ <b>لأنه يورثهم Y اللي ما يحمل جين المرض.</b>','علّل: الأم المصابة كل عيالها الذكور مصابين؟ <b>لأنها تورثهم Xᶜ وهو كافي يظهر المرض في الذكر.</b>','علّل: ما يظهرون بنفس الشدة؟ <b>بسبب تداخل عدد من الجينات على مواقع مختلفة من الكروموسوم الجنسي.</b>'],q:{q:'الولد المصاب بعمى الألوان أخذ Xᶜ من:',o:['أبوه','أمه','الاثنين','ولا واحد'],a:1}},
+{t:'محددة بالجنس ومتأثرة بالجنس',v:'xlink',x:'<b>المحددة بالجنس</b>: جيناتها على كروموسومات <b>جسمية</b>، بس ما تبين إلا بالهرمونات وفي جنس واحد (مظاهر البلوغ، إنتاج الحليب والبيض، ألوان ذكور الطيور). <b>المتأثرة بالجنس</b>: جيناتها جسمية وتتأثر بالهرمونات وتبين في <b>الجنسين بنسب مختلفة</b>، مثل <b>الصلع</b>.',
+k:['علّل: معظم الصفات المحددة بالجنس ما تبين بالأطفال؟ <b>لأن الهرمونات الجنسية ما تنتج بكميات كبيرة إلا بعد البلوغ.</b>','الصلع: الذكر <b>BB و Bb أصلع</b>، bb عادي. الأنثى <b>BB بس صلعاء (شعر خفيف)</b>، Bb و bb عادي','علّل: الصلع أكثر بالذكور؟ <b>لأن الذكر يصلع مع BB و Bb، والأنثى مع BB بس.</b>'],tip:'جدول المقارنة الصلع × عمى الألوان: متأثرة/مرتبطة، Bb/ما فيه ذكر هجين، شعر عادي/حاملة، تتأثر بالهرمونات/ما تتأثر، الاثنين أكثر بالذكور.'}
+],quiz:[
+{k:'mc',q:'تبادل القطع بين الكروماتيدات الداخلية للرباعي:',o:['الارتباط','العبور','الانعزال','التوزيع المستقل'],a:1},
+{k:'mc',q:'نقطة اتصال الكروماتيدات المتقابلة في العبور:',o:['السنترومير','الكيازما','الجين','النيوكليوتيد'],a:1},
+{k:'mc',q:'عدد الكروموسومات الجسمية في الإنسان:',o:['22 زوج','23 زوج','46 زوج','زوج واحد'],a:0},
+{k:'mc',q:'أول من درس الجينات المرتبطة بالجنس:',o:['مندل','مورجان','ساتون','بانت'],a:1},
+{k:'mc',q:'الصلع في الإنسان مثال على صفة:',o:['مرتبطة بالجنس','محددة بالجنس','متأثرة بالجنس','سيادة مشتركة'],a:2},
+{k:'mc',q:'أنثى تركيبها الجيني Bb للصلع تكون:',o:['صلعاء','شعر عادي','شعر خفيف','حاملة'],a:1},
+{k:'tf',q:'الكروموسوم Y يحمل جين لون العين في ذبابة الفاكهة.',a:false,w:'الجين على X فقط.'},
+{k:'tf',q:'الأم المصابة بعمى الألوان يكون كل أبنائها الذكور مصابين.',a:true},
+{k:'tf',q:'الصفات المحددة بالجنس جيناتها على الكروموسومات الجنسية.',a:false,w:'على الكروموسومات الجسمية.'},
+{k:'why',q:'علّل: عمى الألوان أكثر انتشاراً في الذكور.',a:'لأن الذكر يكفيه Xᶜ واحد لظهور المرض، أما الأنثى فتحتاج XᶜXᶜ.'},
+{k:'why',q:'علّل: الرجل هو المسؤول عن تحديد الجنس في الإنسان.',a:'لأنه ينتج نوعين من الأمشاج، أحدهما يحمل X والآخر يحمل Y.'},
+{k:'why',q:'علّل: اتخذ مورجان ذبابة الدروسوفيلا لدراسة الوراثة.',a:'لسهولة تربيتها وسرعة تكاثرها، وسهولة تمييز الذكر من الأنثى، ولديها 4 أزواج كروموسومات كبيرة تُرى بالمجهر العادي.'}
+]}
+];
+
+
+/* ---------- audio (neural voice, pre-recorded) ---------- */
+let au=null,auBtn=null;
+function play(src,btn){if(au&&auBtn===btn){stopSay();return;}stopSay();au=new Audio(src);auBtn=btn;btn&&btn.classList.add('on');
+ au.onended=au.onerror=()=>{btn&&btn.classList.remove('on');if(au&&au.error)alertBox('ما قدرت أشغل الصوت');au=null;auBtn=null;};
+ au.play().catch(()=>{btn&&btn.classList.remove('on');alertBox('اضغط مرة ثانية لتشغيل الصوت');au=null;auBtn=null;});}
+function stopSay(){if(au){au.pause();au=null;}if(auBtn){auBtn.classList.remove('on');auBtn=null;}}
+function alertBox(m){const s=document.createElement('div');s.className='tip';s.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:20';s.textContent=m;document.body.appendChild(s);setTimeout(()=>s.remove(),2500);}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent;};
+window.__L=L;window.__plain=plain;
+
+/* ---------- views ---------- */
+const app=$('#app'),nav=$('#nav');
+const setH=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
+function home(){stopSay();nav.hidden=true;setH('');
+ const done=i=>{const p=store['p'+i]||0;return Math.round(p*100)};
+ app.innerHTML=`<div class="hero"><span class="eleven">11</span><small>الأحياء · الحادي عشر علمي · الفترة الأولى</small><h1>نخلّص المادة في يومين</h1>
+ <p>كل درس: صورة تتحرك، شرح بسيط كأنك صغير، جملة الكتاب اللي تنحفظ، زر 🔊 يشرح لك بصوت، وسؤال سريع. وبآخر كل درس اختبار من بنك الأسئلة.</p></div>
+ <div class="plan"><div><b>اليوم الأول</b><span>الدروس ١ إلى ٤ (تركيب النبات + البناء الضوئي)</span></div><div><b>اليوم الثاني</b><span>الدروس ٥ إلى ٧ (الوراثة كاملة) + الاختبار الشامل</span></div></div>
+ <div class="grid">${L.map((l,i)=>`<button class="lc" style="--c:var(--acc)" data-i="${i}"><span class="n">${i+1}</span><span style="flex:1;min-width:0"><b>${l.t}</b><small>${l.s} · ${l.slides.length} شرائح · ${l.quiz.length} سؤال${store['s'+i]!=null?` · آخر درجة ${store['s'+i]}%`:''}</small><span class="bar" style="--p:${done(i)}%"><i></i></span></span></button>`).join('')}</div>
+ <button class="mixed" id="mix">اختبار شامل لكل المادة (أسئلة عشوائية)</button>`;
+ app.querySelectorAll('.lc').forEach(b=>b.onclick=()=>lesson(+b.dataset.i,0));
+ $('#mix').onclick=()=>quiz(-1);}
+function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){quiz(i);return;}
+ setH('l'+(i+1));store['p'+i]=Math.max(store['p'+i]||0,(k+1)/(l.slides.length+1));save();
+ const s=l.slides[k];
+ app.innerHTML=`<div class="top"><button class="home" id="hm">الدروس</button><h2>${i+1}. ${l.t}</h2></div><div class="prog"><i style="width:${(k+1)/(l.slides.length+1)*100}%"></i></div>
+ <div class="slide"><div class="crumb">${l.t}</div><h3>${s.t}</h3>${s.v?`<div class="vis">${V[s.v]||''}</div>`:''}<p class="ex">${s.x}</p>
+ ${s.b?`<div class="book"><small>${s.bt||'التعريف (احفظه)'}</small><span>${s.b}</span></div>`:''}
+ ${s.k?`<ul class="keys">${s.k.map((x,j)=>`<li style="animation-delay:${.15+j*.18}s">${x}</li>`).join('')}</ul>`:''}
+ ${s.tip?`<div class="tip">${s.tip}</div>`:''}
+ ${s.q?`<div class="check"><p>سؤال سريع: ${s.q.q}</p><div class="opts">${s.q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" id="cw"></div></div>`:''}</div>`;
+ $('#hm').onclick=home;
+ if(s.q)app.querySelectorAll('.check .opt').forEach(b=>b.onclick=()=>{const all=app.querySelectorAll('.check .opt');if(all[0].disabled)return;all.forEach(x=>x.disabled=true);const j=+b.dataset.j;all[s.q.a].classList.add('ok');if(j!==s.q.a)b.classList.add('no');$('#cw').textContent=j===s.q.a?'صح! كمّل 👏':'الصح باللون الأخضر، ارجع اقرا الشرح فوق.';});
+ nav.hidden=false;nav.innerHTML=`<button id="pv">السابق</button><button class="spk" id="sp">🔊 اسمع</button><span>${k+1} / ${l.slides.length}</span><button class="go" id="nx">${k===l.slides.length-1?'الاختبار':'التالي'}</button>`;
+ $('#pv').onclick=()=>k>0?lesson(i,k-1):home();$('#nx').onclick=()=>lesson(i,k+1);
+ $('#sp').onclick=e=>play(`a/l${i}s${k}.mp3`,e.currentTarget);
+ window.scrollTo(0,0);}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a;}
+function quiz(i){stopSay();setH(i<0?'all':'q'+(i+1));
+ const Q=i<0?shuffle(L.flatMap((l,li)=>l.quiz.map((q,qi)=>({...q,li,qi})))).slice(0,30):shuffle(L[i].quiz.map((q,qi)=>({...q,li:i,qi})));
+ let n=0,sc=0;const title=i<0?'الاختبار الشامل':'اختبار: '+L[i].t;
+ function draw(){if(n>=Q.length){const p=Math.round(sc/Q.length*100);if(i>=0){store['s'+i]=p;store['p'+i]=1;save();}
+   app.innerHTML=`<div class="top"><button class="home" id="hm">الدروس</button><h2>${title}</h2></div><div class="q score"><b>${sc} / ${Q.length}</b><p>${p>=85?'وحش! مقفلها 🔥':p>=60?'زين، راجع اللي غلطت فيه وعيد':'لا تشيل هم، ارجع للشرح وعيد الاختبار'}</p>
+   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="big" id="re">أعد الاختبار</button>${i>=0?`<button class="big" style="background:var(--acc2)" id="rl">راجع الشرح</button>`:''}</div></div>`;
+   $('#hm').onclick=home;$('#re').onclick=()=>quiz(i);if(i>=0)$('#rl').onclick=()=>lesson(i,0);nav.hidden=true;return;}
+  const q=Q[n];const tag={mc:'اختر',tf:'صح أو خطأ',why:'علّل'}[q.k];
+  app.innerHTML=`<div class="top"><button class="home" id="hm">الدروس</button><h2>${title}</h2></div><div class="prog"><i style="width:${n/Q.length*100}%"></i></div>
+  <div class="q"><span class="tag">${tag}${i<0?' · درس '+(q.li+1):''}</span><h3>${q.q}</h3><div id="ar"></div><div class="why" id="qw"></div></div>`;
+  $('#hm').onclick=home;const ar=$('#ar');
+  const next=()=>{nav.hidden=false;nav.innerHTML=`<span>${n+1} / ${Q.length} · ${sc} صح</span><button class="go" id="nq">${n===Q.length-1?'النتيجة':'التالي'}</button>`;$('#nq').onclick=()=>{n++;draw();};};
+  nav.hidden=false;nav.innerHTML=`<span>${n+1} / ${Q.length} · ${sc} صح</span><button class="spk" id="sq">🔊 اسمع السؤال</button>`;$('#sq').onclick=e=>play(`a/l${q.li}q${q.qi}.mp3`,e.currentTarget);
+  if(q.k==='mc'||q.k==='tf'){const opts=q.k==='mc'?q.o:['صح ✓','خطأ ✗'];ar.innerHTML=`<div class="opts">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>`;
+   const right=q.k==='mc'?q.a:(q.a?0:1);
+   ar.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const all=ar.querySelectorAll('.opt');if(all[0].disabled)return;all.forEach(x=>x.disabled=true);const j=+b.dataset.j;all[right].classList.add('ok');if(j===right)sc++;else{b.classList.add('no');}
+    $('#qw').innerHTML=(j===right?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--bad)">غلط.</b> ')+(q.w?esc(q.w):'')+(j!==right?` <span>(راجع درس ${q.li+1}: ${L[q.li].t})</span>`:'');next();});}
+  else{ar.innerHTML=`<p class="why">فكّر بالجواب بصوت عالي أو اكتبه بورقة، بعدين اضغط.</p><button class="big" id="sh">اعرض الجواب</button>`;
+   $('#sh').onclick=()=>{ar.innerHTML=`<div class="reveal">${esc(q.a)}</div><p class="why">جاوبت صح؟</p><div class="self"><button id="y" style="border-color:var(--ok)">إي صح</button><button id="no" style="border-color:var(--bad)">لا، غلطت</button></div>`;
+    $('#y').onclick=()=>{sc++;n++;draw();};$('#no').onclick=()=>{n++;draw();};nav.hidden=true;};}
+  window.scrollTo(0,0);}
+ draw();}
+function route(){const h=location.hash.slice(1);let m;
+ if((m=/^l(\d)$/.exec(h))&&L[m[1]-1])lesson(m[1]-1,0);else if((m=/^q(\d)$/.exec(h))&&L[m[1]-1])quiz(m[1]-1);else if(h==='all')quiz(-1);else home();}
+document.addEventListener('keydown',e=>{if(nav.hidden)return;if(e.key==='ArrowLeft'){const b=$('#nx')||$('#nq');b&&b.click();}if(e.key==='ArrowRight'){const b=$('#pv');b&&b.click();}});
+addEventListener('hashchange',route);
+route();
+})();
+</script>
+</body></html>
