@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="عالم جاسم"><meta name="theme-color" content="#0B1530">
 <title>عالم جاسم</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -392,6 +392,23 @@ body.innav .mob{display:none!important}
 .splash .big{background:#FFC21A;color:#111;font-size:1.2rem;padding:15px 28px;box-shadow:0 10px 40px -8px rgba(255,194,26,.7);animation:in 1.6s}
 @media (max-width:560px){.hj{flex-direction:column;align-items:stretch}.hj .cdw{width:100%}.hj p{font-size:1rem}.sws button span{display:none}.sws button{padding:6px 10px}.cd{min-width:0;flex:1;padding:10px}.cd b{font-size:2.2rem}.hj .hc{min-width:0}header.site .logo span:last-child{display:none}}
 @media print{body.printcert>*:not(.mdl){display:none!important}body.printcert .mdl{position:static;background:none;backdrop-filter:none;padding:0}body.printcert .mbox{box-shadow:none;border:0;max-height:none}body.printcert .mx,body.printcert .cta{display:none!important}}
+
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.srow div{display:flex;flex-direction:column}.srow small,.sbox small{color:var(--dim);font-size:.9rem;line-height:1.7}
+.st h2{margin-top:0}.sbox{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.sbox .big{align-self:flex-start}.hint{background:var(--soft);border-radius:12px;padding:10px 12px}
+.tg{width:54px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;transition:background .2s}.tg i{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:right .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}.tg.on{background:var(--ok)}.tg.on i{right:25px}
+.dl{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.dl i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+/* LITE: kill expensive effects */
+html.lite body{background-image:none;background-attachment:scroll}
+html.lite *,html.lite *::before,html.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite header.site,html.lite .nav,html.lite .mob,html.lite .cin,html.lite .pctl{background:var(--card)}
+html.lite .pal{background:rgba(2,6,23,.6)}
+html.lite .orb,html.lite .stars,html.lite .b-ai::after{display:none}
+html.lite .dna g,html.lite .wave i,html.lite .art i,html.lite .ib.lt,html.lite .mml,html.lite .keys li,html.lite .slide,html.lite .msg,html.lite .pun .v,html.lite .bx,html.lite .lc{animation:none!important;transition:none!important}
+html.lite .keys li{opacity:1;transform:none}html.lite .mml{stroke-dashoffset:0}
+html.lite .dna{filter:none}html.lite .hero3{box-shadow:none}
+html.lite{--sh:0 1px 2px rgba(15,23,42,.06);--sh2:0 2px 6px rgba(15,23,42,.1)}
+html.lite .bx:hover,html.lite .lc:hover,html.lite .cd:hover,html.lite .sw:hover{transform:none}
+html.lite .splash .sc h1{background:none;color:#FFC21A;-webkit-text-fill-color:#FFC21A}
 </style>
 
 </head><body><header class="site" id="hdr"></header>
@@ -401,6 +418,7 @@ body.innav .mob{display:none!important}
 <script>
 (()=>{
 const SUBJ=(()=>{try{return localStorage.getItem('jsub')==='geo'?'geo':'bio'}catch(e){return 'bio'}})();const SUBN=SUBJ==='geo'?'الجيولوجيا':'الأحياء';const AP=SUBJ==='geo'?'g/':'a/';
+const LITE=(()=>{try{const v=localStorage.getItem('jlite');if(v)return v==='1'}catch(e){}return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(navigator.hardwareConcurrency||8)<=4||matchMedia('(prefers-reduced-motion: reduce)').matches;})();document.documentElement.classList.toggle('lite',LITE);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let store={};try{store=JSON.parse(localStorage.getItem('j_'+SUBJ)||'{}')}catch(e){}
@@ -956,7 +974,7 @@ window.__L=L;window.__plain=plain;
 const app=$('#app'),nav=$('#nav');
 const setH=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
 function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){quiz(i);return;}
- setH('l'+(i+1));store['p'+i]=Math.max(store['p'+i]||0,(k+1)/(l.slides.length+1));save();
+ setH('l'+(i+1));store['p'+i]=Math.max(store['p'+i]||0,(k+1)/(l.slides.length+1));store.last={i,k};save();
  const s=l.slides[k];
  app.innerHTML=`<div class="top"><button class="home" id="hm">الدروس</button><h2>${i+1}. ${l.t}</h2></div><div class="prog"><i style="width:${(k+1)/(l.slides.length+1)*100}%"></i></div>
  <div class="slide"><div class="crumb">${l.t}</div><h3>${s.t}</h3>${s.v?`<div class="vis">${V[s.v]||''}</div>`:''}<p class="ex">${s.x}</p>
@@ -988,7 +1006,7 @@ function streak(){let s=0;const d=new Date();if(!store.days[today()])d.setDate(d
 const lvl=x=>Math.floor(Math.sqrt(x/60))+1, lvlXP=l=>60*(l-1)*(l-1);
 function toast(m,cls=''){const t=document.createElement('div');t.className='toast '+cls;t.innerHTML=esc(m).replace(/^\+(\d+) XP/,'<bdi dir="ltr">+$1 XP</bdi>');document.body.appendChild(t);setTimeout(()=>t.classList.add('out'),1600);setTimeout(()=>t.remove(),2100);}
 function addXP(n,why){const before=lvl(store.xp);store.xp+=n;store.days[today()]=(store.days[today()]||0)+n;save();paintChip();toast(`+${n} XP${why?' · '+why:''}`,'xp');if(lvl(store.xp)>before){setTimeout(()=>{toast(`🎉 وصلت المستوى ${lvl(store.xp)}!`,'lv');confetti();},500);}}
-function confetti(){const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:40},(_,i)=>`<i style="--x:${Math.random()*100}vw;--d:${.8+Math.random()*1.2}s;--r:${Math.random()*720}deg;background:${['#FFC21A','#1E6FE0','#16A34A','#F472B6','#7C3AED'][i%5]}"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2600);}
+function confetti(){if(document.documentElement.classList.contains('lite'))return;const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:40},(_,i)=>`<i style="--x:${Math.random()*100}vw;--d:${.8+Math.random()*1.2}s;--r:${Math.random()*720}deg;background:${['#FFC21A','#1E6FE0','#16A34A','#F472B6','#7C3AED'][i%5]}"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),2600);}
 
 /* ---------- AI (claude sample) ---------- */
 let AI=null,AIimg=false,aiState='wait';const aiWait=[];
@@ -1024,7 +1042,7 @@ function aiOffBox(){return `<div class="aioff"><b>✨ المعلم الذكي ي
 const hdr=$('#hdr');
 const NAVS=[['','الرئيسية'],['tutor','✨ المعلم'],['lessons','الدروس'],['pod','🎧 بودكاست'],['map','🗺️ الخريطة'],...(SUBJ==='bio'?[['lab','🧪 المختبر']]:[]),['cards','🃏 البطاقات'],['match','🎮 لعبة'],['exam','📝 امتحان'],['mis','📕 أخطائي']];
 hdr.innerHTML=`<button class="logo" data-go="" aria-label="الرئيسية"><span class="lg">${SUBJ==='geo'?'🌍':'🧬'}</span><span>جاسم<b>${SUBJ==='geo'?'جيو':'أحياء'}</b></span></button><div class="sws"><button data-sw="geo" class="${SUBJ==='geo'?'on':''}">🌍<span> جيولوجيا</span></button><button data-sw="bio" class="${SUBJ==='bio'?'on':''}">🧬<span> أحياء</span></button></div><nav class="mn">${NAVS.map(n=>`<button data-go="${n[0]}">${n[1]}</button>`).join('')}</nav>
-<div class="hx"><button class="ib" id="srch" title="بحث (Ctrl+K)">🔍</button><button class="ib" id="foc" title="مؤقت تركيز">⏱️</button><button class="ib" id="thm" title="الوضع">🌓</button><button class="chipx" id="xpc"></button></div>`;
+<div class="hx"><button class="ib" id="srch" title="بحث (Ctrl+K)">🔍</button><button class="ib" id="foc" title="مؤقت تركيز">⏱️</button><button class="ib" id="thm" title="الوضع" hidden>🌓</button><button class="ib" id="stg" title="الإعدادات">⚙️</button><button class="chipx" id="xpc"></button></div>`;
 function paintChip(){const x=store.xp,l=lvl(x),p=Math.min(100,(x-lvlXP(l))/(lvlXP(l+1)-lvlXP(l))*100);$('#xpc').innerHTML=`<span>🔥${ar(streak())}</span><span class="lv" style="--p:${p}%">م${ar(l)}</span>`;}
 paintChip();
 hdr.onclick=e=>{const s=e.target.closest('[data-sw]');if(s){switchSubj(s.dataset.sw);return;}const b=e.target.closest('[data-go]');if(b)go(b.dataset.go);};$('#hdr').insertAdjacentHTML('beforeend','<button class="ib lt" id="ltb" title="رسالة لك">💌</button>');$('#ltb').onclick=()=>letter();
@@ -1121,7 +1139,7 @@ function home(){stopSay();nav.hidden=true;setH('');markNav('');
  const badges=BADGES.map(b=>{let ok=false;try{ok=!!b[3]()}catch(e){}return `<div class="bd ${ok?'ok':''}" title="${b[2]}"><span>${ok?b[0]:'🔒'}</span><b>${b[1]}</b><small>${b[2]}</small></div>`;}).join('');
  app.innerHTML=`<section class="hero3 hj"><div class="orb o1"></div><div class="orb o2"></div><div class="hc"><small>${greet} يا ${ME.name} 👋 · ${ME.cls}</small><h1>${SUBJ==='geo'?'الأرض':'الحياة'} كلها<br><span>بين إيدينك.</span></h1>
  <p>«${mot}»</p>
- <div class="cta"><button class="big" id="cont">${fin?'كمّل من الدرس '+ar(ni+1):'ابدأ الدرس الأول'} ←</button><button class="ghost" id="lt">💌 رسالة لك</button></div></div>
+ <div class="cta"><button class="big" id="cont">${store.last&&L[store.last.i]?'كمّل من وين وقفت: درس '+ar(store.last.i+1)+' · شريحة '+ar(store.last.k+1):fin?'كمّل من الدرس '+ar(ni+1):'ابدأ الدرس الأول'} ←</button><button class="ghost" id="lt">💌 رسالة لك</button></div></div>
  <div class="cdw">${cds.map(c=>`<div class="cd ${c.k===SUBJ?'me':''}" data-s="${c.k}"><span>${c.x.e} ${c.x.n}</span>${c.ms>0?`<b>${ar(c.d)}</b><small>يوم · ${ar(c.h)} ساعة</small>`:`<b>✓</b><small>خلص 🎉</small>`}<em>${c.x.day}</em></div>`).join('')}</div></section>
  ${eve?`<div class="eve"><b>🌙 بكرة امتحان ${EXAMS[SUBJ].n}!</b><span>خطة الليلة: ١) الملخصات ٢) البطاقات ٣) دفتر الأخطاء ٤) نام بدري 💤. انت جاهز يا ${ME.name}.</span></div>`:''}
  <div class="dash"><div class="dc"><div class="rg2">${ring(lp,74,7,'var(--yel)')}<b>${ar(l)}</b></div><span><b>المستوى ${ar(l)}</b><small>${ar(x)} XP · باقي ${ar(lvlXP(l+1)-x)}</small></span></div>
@@ -1147,10 +1165,43 @@ function home(){stopSay();nav.hidden=true;setH('');markNav('');
  app.querySelectorAll('.lc').forEach(b=>b.onclick=e=>{const g=e.target.closest('.gd');if(g){e.stopPropagation();guide(+g.dataset.g);return;}lesson(+b.dataset.i,0);});
  app.querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>go(b.dataset.go2));
  app.querySelectorAll('.sw,.cd').forEach(b=>b.onclick=()=>switchSubj(b.dataset.s));
- $('#mix').onclick=()=>quiz(-1);$('#cont').onclick=()=>lesson(ni,0);$('#lt').onclick=letter;$('#crt').onclick=certificate;const c2=$('#crt2');c2&&(c2.onclick=certificate);
+ $('#mix').onclick=()=>quiz(-1);$('#cont').onclick=()=>{const la=store.last;if(la&&L[la.i]&&la.k<L[la.i].slides.length)lesson(la.i,la.k);else lesson(ni,0);};$('#lt').onclick=letter;$('#crt').onclick=certificate;const c2=$('#crt2');c2&&(c2.onclick=certificate);
  $('#rpl').onclick=()=>{store.introDone=0;save();splash(true);};
  if(L.every((_,i)=>store['p'+i]>=1)&&!store.certShown){store.certShown=1;save();setTimeout(certificate,600);}
  window.scrollTo(0,0);}
+
+/* ===== lite + offline + settings ===== */
+function setLite(v){try{localStorage.setItem('jlite',v?'1':'0')}catch(e){}document.documentElement.classList.toggle('lite',v);}
+const CAN_SW=('serviceWorker' in navigator)&&(location.protocol==='https:'&&/githack|github\.io/.test(location.hostname)||location.hostname==='localhost');
+if(CAN_SW){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+function allAssets(){const out=[];[[LB,'a/'],[LG,'g/']].forEach(([LL,p])=>LL.forEach((l,i)=>{l.slides.forEach((_,k)=>out.push(`${p}l${i}s${k}.mp3`));l.quiz.forEach((_,j)=>out.push(`${p}l${i}q${j}.mp3`));}));
+ ['pod/u1','pod/u2','gpod/u1','gpod/u2','me/hi','me/letter'].forEach(x=>out.push(x+'.mp3'));return out;}
+async function cachedCount(){if(!('caches' in window))return 0;try{const c=await caches.open('jassim-v1');const ks=await c.keys();const set=new Set(ks.map(r=>new URL(r.url).pathname));const base=new URL('.',location.href).pathname;return allAssets().filter(a=>set.has(base+a)).length;}catch(e){return 0;}}
+let dlRun=false;
+async function downloadAll(bar,txt){if(dlRun)return;dlRun=true;const A=allAssets();let n=0,fail=0;
+ try{await fetch('index.html',{cache:'reload'});await fetch('manifest.json');}catch(e){}
+ const c=await caches.open('jassim-v1');const ks=new Set((await c.keys()).map(r=>new URL(r.url).pathname));const base=new URL('.',location.href).pathname;
+ const todo=A.filter(a=>!ks.has(base+a));n=A.length-todo.length;
+ const upd=()=>{bar.style.width=(n/A.length*100)+'%';txt.textContent=`${ar(n)} / ${ar(A.length)} ملف`+(fail?` · ${ar(fail)} فشل`:'');};upd();
+ let idx=0;const worker=async()=>{while(idx<todo.length){const a=todo[idx++];try{const r=await fetch(a);if(!r.ok)throw 0;await r.arrayBuffer();n++;}catch(e){fail++;}upd();}};
+ await Promise.all([worker(),worker(),worker(),worker()]);dlRun=false;
+ txt.textContent=fail?`خلص بس ${ar(fail)} ملف ما نزل، اضغط مرة ثانية`:'✅ كل شي نازل! الحين يشتغل بدون نت';if(!fail){store.offline=1;save();}}
+function settings(){const lite=document.documentElement.classList.contains('lite');
+ const d=modal(`<div class="ltr st"><h2>⚙️ الإعدادات</h2>
+ <div class="srow"><div><b>⚡ الوضع الخفيف</b><small>يشيل المؤثرات الثقيلة عشان يصير سريع على الآيباد والأجهزة القديمة</small></div><button class="tg ${lite?'on':''}" id="tl"><i></i></button></div>
+ <div class="srow"><div><b>🌓 الوضع الليلي</b><small>يريح العين بالليل</small></div><button class="ghost2" id="tt">بدّل</button></div>
+ <div class="sbox"><b>📥 بدون نت</b>${CAN_SW?`<small>نزّل كل الصوت والبودكاست مرة وحدة (حوالي ٤٥ ميجا، الأفضل على واي فاي). بعدها يشتغل كل شي بدون نت إلا المعلم الذكي.</small><div class="dl"><i id="dlb"></i></div><span id="dlt" class="why">يحسب...</span><button class="big" id="dla">نزّل كل شي</button>
+  <small class="hint">💡 <b>بالآيباد سوها بهالترتيب:</b><br>١) بسفاري اضغط زر المشاركة <b>⬆️</b> ثم <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>٢) افتح «عالم جاسم» من الشاشة الرئيسية (مو من سفاري).<br>٣) من ⚙️ اضغط «نزّل كل شي» وانت على واي فاي.<br>بعدها افتحه من الأيقونة دايماً، يشتغل بدون نت ويحفظ وين وصلت.</small>`:`<small>هالميزة تشتغل على رابط githack. افتح الموقع منه وبتلقى زر التنزيل هني.</small>`}</div>
+ <div class="sbox"><b>💾 نسخة احتياطية لتقدمك</b><small>تقدمك محفوظ تلقائياً على هالجهاز. إذا تبي تنقله لجهاز ثاني أو تحفظه احتياط، انسخ الكود.</small>
+  <div class="row"><button class="ghost2" id="bx">انسخ الكود</button><button class="ghost2" id="bi">ألصق كود</button></div><textarea id="bt" rows="3" hidden></textarea></div></div>`,'stm');
+ d.querySelector('#tl').onclick=e=>{const v=!document.documentElement.classList.contains('lite');setLite(v);e.currentTarget.classList.toggle('on',v);toast(v?'⚡ الوضع الخفيف شغال':'المؤثرات رجعت');};
+ d.querySelector('#tt').onclick=()=>$('#thm').click();
+ if(CAN_SW){const b=d.querySelector('#dlb'),t=d.querySelector('#dlt');const A=allAssets().length;cachedCount().then(n=>{b.style.width=(n/A*100)+'%';t.textContent=n>=A?'✅ كل شي نازل، يشتغل بدون نت':`نازل ${ar(n)} من ${ar(A)} ملف`;});
+  d.querySelector('#dla').onclick=()=>downloadAll(b,t);}
+ const bt=d.querySelector('#bt');
+ d.querySelector('#bx').onclick=async()=>{const data={};['j_geo','j_bio','jsub'].forEach(k=>{try{data[k]=localStorage.getItem(k)}catch(e){}});const code=btoa(unescape(encodeURIComponent(JSON.stringify(data))));bt.hidden=false;bt.value=code;bt.select();try{await navigator.clipboard.writeText(code);toast('✅ انتسخ الكود، احفظه بالملاحظات');}catch(e){toast('انسخ الكود من المربع');}};
+ d.querySelector('#bi').onclick=()=>{if(bt.hidden){bt.hidden=false;bt.value='';bt.placeholder='ألصق الكود هني واضغط «ألصق كود» مرة ثانية';bt.focus();return;}
+  try{const data=JSON.parse(decodeURIComponent(escape(atob(bt.value.trim()))));if(!confirm('بيستبدل تقدمك الحالي بالنسخة الاحتياطية. أكيد؟'))return;Object.entries(data).forEach(([k,v])=>{if(v!=null)localStorage.setItem(k,v);});location.reload();}catch(e){toast('الكود مو صحيح');}};}
 
 /* ---------- lesson hooks ---------- */
 function slideHook(i,k,s){const id=i+'.'+k;if(!store.seen[id]){store.seen[id]=1;save();addXP(2);}
@@ -1251,7 +1302,7 @@ async function genQ(li,btn){btn.disabled=true;const old=btn.textContent;btn.inne
 /* ---------- podcast ---------- */
 let pAu=null;
 function pod(u){stopSay();nav.hidden=true;setH('pod-'+u);markNav('pod');const P=POD[u];const ttl=SUBJ==='geo'?{u1:'الحلقة ١: الكون والأرض والمعادن',u2:'الحلقة ٢: الصخور والتحرك الكتلي'}:{u1:'الحلقة ١: النبات والبناء الضوئي',u2:'الحلقة ٢: الوراثة كاملة'};
- if(pAu){pAu.pause();}pAu=new Audio(POD_SRC(u));pAu.preload='metadata';const au=pAu;
+ if(pAu){pAu.pause();}pAu=new Audio(POD_SRC(u));pAu.preload='metadata';const au=pAu;store.pp=store.pp||{};const pk=SUBJ+u;let lastSave=0;au.addEventListener('loadedmetadata',()=>{const t=store.pp[pk];if(t&&t<P.dur-5){au.currentTime=t;}},{once:true});
  const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
  app.innerHTML=`<div class="podp"><div class="pcv"><div class="art"><span>🎧</span>${Array.from({length:24},(_,i)=>`<i style="animation-delay:${i*.05}s"></i>`).join('')}</div><div><small>بودكاست ${SUBN} · لجاسم</small><h1>${ttl[u]}</h1><p>فهد 🎙️ و نورة 🎙️ · ${ar(Math.round(P.dur/60))} دقايق</p>
  <div class="tabs">${Object.keys(ttl).map(k=>`<button data-u="${k}" class="${k===u?'on':''}">${ttl[k].split(':')[0]}</button>`).join('')}</div></div></div>
@@ -1259,7 +1310,7 @@ function pod(u){stopSay();nav.hidden=true;setH('pod-'+u);markNav('pod');const P=
  <div class="trn" id="trn">${P.lines.map((l,j)=>`<button class="ln ${l[0]}" data-j="${j}"><span class="who">${l[0]==='F'?'فهد':'نورة'}</span><span>${esc(l[1])}</span></button>`).join('')}</div></div>`;
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>pod(b.dataset.u));
  const pp=$('#pp'),sk=$('#sk'),tc=$('#tc'),lns=[...app.querySelectorAll('.ln')];let cur=-1,rewarded=false;
- const sync=()=>{const t=au.currentTime;sk.value=t;tc.textContent=fmt(t);let j=0;for(let x=0;x<P.lines.length;x++)if(P.lines[x][2]<=t+.05)j=x;if(j!==cur){cur=j;lns.forEach((b,x)=>b.classList.toggle('on',x===j));const el=lns[j];const r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-40)el.scrollIntoView({behavior:'smooth',block:'center'});}
+ const sync=()=>{const t=au.currentTime;if(Math.abs(t-lastSave)>4){lastSave=t;store.pp[pk]=t;save();}sk.value=t;tc.textContent=fmt(t);let j=0;for(let x=0;x<P.lines.length;x++)if(P.lines[x][2]<=t+.05)j=x;if(j!==cur){cur=j;lns.forEach((b,x)=>b.classList.toggle('on',x===j));const el=lns[j];const r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-40)el.scrollIntoView({behavior:'smooth',block:'center'});}
   if(!rewarded&&t>P.dur*.9){rewarded=true;store.podDone=1;addXP(20,'سمعت الحلقة');}};
  au.ontimeupdate=sync;au.onplay=()=>{pp.textContent='❚❚';app.querySelector('.art').classList.add('on');};au.onpause=()=>{pp.textContent='▶';const a=app.querySelector('.art');a&&a.classList.remove('on');};
  au.onerror=()=>toast('ما قدرت أشغل الحلقة');
@@ -1438,6 +1489,7 @@ function route(){const h=location.hash.slice(1);let m;
  else if({lab:1,cards:1,tutor:1,map:1,match:1,exam:1,mis:1,pod:1}[h])go(h);else home();}
 document.addEventListener('keydown',e=>{if(nav.hidden)return;if(e.key==='ArrowLeft'){const b=$('#nx')||$('#nq');b&&b.click();}if(e.key==='ArrowRight'){const b=$('#pv');b&&b.click();}});
 addEventListener('hashchange',route);
+document.getElementById('stg').onclick=settings;
 route();splash();
 })();
 </script>
