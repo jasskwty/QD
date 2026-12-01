@@ -1461,7 +1461,7 @@ function units(s){const o=SUBS[s];
 function pct(s){const u=units(s);return u.total?Math.round(u.done/u.total*100):0;}
 /* ---- planner ---- */
 function capacity(d){const k=kd(d),w=d.getDay();const exams=Object.keys(SUBS).filter(s=>examDate(s)===k);
- if(k>='2026-12-06')return exams.length?4:7;
+ if(k==='2026-12-06')return 3;if(k>='2026-12-06')return exams.length?3:7;
  if(exams.length)return 3;return (w===5||w===6)?6:3;}
 function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-31');const rem={},cur={};const days=[];
  Object.keys(SUBS).forEach(s=>{const u=units(s);rem[s]=u.left+(SUBS[s].k==='task'?0:2);cur[s]=0;});
@@ -1563,7 +1563,7 @@ function subjects(){stopSay();nav.hidden=true;setH('subs');markNav('subs');const
 function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const P=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const wk=rd('j_wk');
  const mins=(s.log||[]).reduce((a,x)=>a+x.m,0);
  app.innerHTML=`<div class="labhd"><h1>📅 جدولك</h1><p>يتعدل تلقائياً كل ما تخلص شي. كل مربع = جلسة ٤٥ دقيقة وبعدها راحة.</p></div>
- <div class="wkx"><b>📌 الأسبوع الجاي ما فيه دوام</b><small>الجدول صار ٧ جلسات بالأيام العادية و٤ جلسات بعد ما ترجع من الاختبار. عربي (تعبير وتلخيص) الاثنين ٧ ديسمبر، وإنجليزي (تعبير وترجمة) الأربعاء ٩ ديسمبر، الساعة ١٠:٠٠–١١:١٥.</small></div>
+ <div class="wkx"><b>📌 الأسبوع الجاي ما فيه دوام</b><small>الجدول صار ٧ جلسات بالأيام العادية، و٣ جلسات خفيفة بس بأيام الاختبارات (منها الأحد ٦ ديسمبر اختبار القرآن) عشان ترجع تعبان. عربي (تعبير وتلخيص) الاثنين ٧ ديسمبر، وإنجليزي (تعبير وترجمة) الأربعاء ٩ ديسمبر، الساعة ١٠:٠٠–١١:١٥.</small></div>
  <div class="dash" style="grid-template-columns:repeat(3,1fr)"><div class="dc"><div class="fl">⏱️</div><span><b>${ar(Math.round(mins/60*10)/10)} ساعة</b><small>مجموع تركيزك</small></span></div><div class="dc"><div class="fl">✅</div><span><b>${ar(doneToday)} جلسات اليوم</b><small>من ${ar(P[0]?P[0].slots.length:0)}</small></span></div><div class="dc"><div class="fl">🎯</div><span><b>${ar((s.log||[]).length)}</b><small>جلسة من البداية</small></span></div></div>
  <button class="big" id="sgo" style="margin:6px 0 14px">${s.cur?'كمّل جلستك ←':'ابدأ الجلسة الجاية الحين ←'}</button>
  <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}</span>`).join('')}</div>
