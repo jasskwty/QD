@@ -440,6 +440,11 @@ html.lite .breath{animation:none}
 .hqq{margin:0;font-size:1.12rem;font-weight:700;line-height:1.9}
 .hstep{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:12px;padding:8px 10px;line-height:1.9;animation:in .35s ease}.hstep i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:#F97316;color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem;margin-top:4px}
 .hans{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-radius:12px;padding:10px 12px;font-weight:800;line-height:1.9}
+.prep{position:fixed;inset:0;z-index:190;background:radial-gradient(120% 100% at 50% 0%,#1E3A8A,#0B1530 60%,#050a18);color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}
+.pc{max-width:440px;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}.pc small{color:#FFC21A;font-weight:800}.pe{font-size:3.4rem}.pc h2{margin:0;font-size:2rem;font-weight:900}.pc p{margin:0;color:#C6D2EA}
+.pl{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:right;margin:8px 0}
+.pl label{display:flex;gap:10px;align-items:center;font-size:1.05rem;cursor:pointer}.pl input{width:22px;height:22px;accent-color:#FFC21A}
+.pc .big{background:#FFC21A;color:#111;width:100%}.pc .ghost2{background:transparent;color:#C6D2EA;border-color:rgba(255,255,255,.25)}
 </style>
 
 </head><body><header class="site" id="hdr"></header>
@@ -1346,7 +1351,6 @@ const SUBS={
  geo:{n:'الجيولوجيا',e:'🌍',k:'app',exam:'2026-12-28',c:'#C2410C'},
  bio:{n:'الأحياء',e:'🧬',k:'app',exam:'2026-12-30',c:'#16A34A'},
  eng:{n:'الإنجليزي',e:'🇬🇧',k:'pdf',docs:[['eng_bank',10],['eng_words',28]],pps:7,exam:'2026-12-31',c:'#6366F1',note:'الفاينل بدون تعبير وترجمة'},
- quran:{n:'القرآن',e:'📿',k:'task',units:5,c:'#059669',wk:1,how:'راجع السور المقررة بصوت عالي، سمّع لنفسك آية آية، وعلّم على المواضع اللي تتلخبط فيها وارجع لها.'},
  arabW:{n:'عربي: تعبير وتلخيص',e:'✍️',k:'task',units:3,c:'#D97706',wk:1,write:1,how:'اكتب تعبير أو لخّص نص، وخل المعلم الذكي يصححه لك.'},
  engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:3,c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.'}};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
@@ -1394,7 +1398,13 @@ function focusScore(){const s=SS();if(!s.cur)return 100;let f=100;const now=Date
  return Math.max(0,Math.round(f));}
 function nextSlot(){const p=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const t=p[0];
  if(t&&t.slots[doneToday])return t.slots[doneToday];const n=p.find(x=>x.slots.length&&x.k>kd(Date.now()));return n?n.slots[0]:null;}
-function startSession(slot,auto){if(!slot)return;const s=SS();s.cur={s:slot.s,label:slot.label,act:slot.act,t0:Date.now(),low:0};delete s.brk;SSw(s);fx={idle:Date.now(),hid:0,hidAt:0,ans:[]};
+function startSession(slot,auto){if(!slot||!SUBS[slot.s])return;const s=SS();delete s.brk;s.pend=slot;SSw(s);prep(slot);}
+function prep(slot){const old=$('#prep');old&&old.remove();const o=SUBS[slot.s];const d=document.createElement('div');d.id='prep';d.className='prep';
+ d.innerHTML=`<div class="pc"><small>جلستك الجاية · ٤٥ دقيقة</small><div class="pe">${o.e}</div><h2>${o.n}</h2><p>${esc(slot.label)}</p>
+ <div class="pl"><b>🎒 جهز أغراضك قبل لا نبدأ:</b>${['💧 قارورة ماي جنبك','📓 دفتر وقلم','📵 الجوال بعيد أو على صامت','🪑 مكان هادي وإضاءة زينة','🚻 خلّص أي شي تحتاجه الحين'].map((t,i)=>`<label><input type="checkbox"> ${t}</label>`).join('')}</div>
+ <button class="big" id="pgo">يلا فهمت ✅ ابدأ المؤقت</button><button class="ghost2" id="plt">مو الحين، بعدين</button></div>`;
+ document.body.appendChild(d);d.querySelector('#pgo').onclick=()=>{d.remove();realStart(slot);};d.querySelector('#plt').onclick=()=>{const s=SS();delete s.pend;SSw(s);d.remove();home();};}
+function realStart(slot){const s=SS();delete s.pend;s.cur={s:slot.s,label:slot.label,act:slot.act,t0:Date.now(),low:0};delete s.brk;SSw(s);fx={idle:Date.now(),hid:0,hidAt:0,ans:[]};
  toast(`🎯 جلسة ${SUBS[slot.s].n} بدت · ٤٥ دقيقة`,'lv');openSlot(slot);paintSess();}
 function openSlot(slot){const o=SUBS[slot.s];
  if(o.k==='app'){const go={h:slot.act.rev?'mis':('l'+((slot.act.li||0)+1))};if(slot.s!==SUBJ){wr('j_go',go);try{localStorage.setItem('jsub',slot.s)}catch(e){}location.hash='';location.reload();return;}
@@ -1424,7 +1434,7 @@ async function pageText(doc,pg){if(!pdfTxt[doc]){try{pdfTxt[doc]=await (await fe
 function reader(s,doc,pg){stopSay();nav.hidden=true;setH(`r-${s}-${doc}-${pg}`);markNav('subs');const o=SUBS[s];const n=o.docs.find(x=>x[0]===doc)[1];pg=Math.max(1,Math.min(n,pg));
  const pr=rd('j_pdf');
  app.innerHTML=`<div class="top"><button class="home" id="hm">المواد</button><h2>${o.e} ${o.n}${o.docs.length>1?' · '+(doc==='eng_bank'?'بنك الستبوك':'الكلمات والقواعد'):''}</h2></div><div class="prog"><i style="width:${pg/n*100}%"></i></div>
- <div class="rd"><img src="n/${doc}/p-${String(pg).padStart(2,'0')}.jpg" alt="صفحة ${pg}" loading="eager"></div>
+ <div class="rd"><img src="n/${doc}/p-${String(pg).padStart(2,'0')}.jpg" alt="صفحة ${pg}" loading="eager" onerror="this.outerHTML='<p class=&quot;why&quot; style=&quot;padding:20px;text-align:center&quot;>📄 صفحات هالمذكرة متوفرة كاملة على رابط githack. هني تقدر تستخدم ✨ الشرح والاختبار عليها.</p>'"></div>
  <div class="aiact" id="raic" hidden><button data-a="ex">✨ اشرح لي هالصفحة ببساطة</button><button data-a="qz">✨ اختبرني عليها</button><button data-a="ask">✨ اسأل</button></div><div class="aiout" id="raio" hidden></div>
  <div class="row" style="justify-content:center;margin-top:10px"><a class="ghost2" href="${LAMLOUM}" target="_blank" rel="noopener">📚 امتحانات سابقة (لملوم)</a>${o.docs.length>1?`<button class="ghost2" id="sdoc">بدّل المذكرة</button>`:''}${doc==='eng_words'?'<button class="ghost2" id="vc">🃏 بطاقات الكلمات</button>':''}</div>`;
  const next=()=>{const p=rd('j_pdf');p[doc]=Math.max(p[doc]||0,pg);wr('j_pdf',p);if(pg<n)reader(s,doc,pg+1);else{toast('🎉 خلصت المذكرة!');subjects();}};
@@ -1457,7 +1467,7 @@ function subjects(){stopSay();nav.hidden=true;setH('subs');markNav('subs');const
 function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const P=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const wk=rd('j_wk');
  const mins=(s.log||[]).reduce((a,x)=>a+x.m,0);
  app.innerHTML=`<div class="labhd"><h1>📅 جدولك</h1><p>يتعدل تلقائياً كل ما تخلص شي. كل مربع = جلسة ٤٥ دقيقة وبعدها راحة.</p></div>
- <div class="wkx"><b>امتحانات الأسبوع الجاي</b><small>حدد التواريخ عشان أرتب لك صح:</small>${['quran','arabW','engW'].map(k=>`<label>${SUBS[k].e} ${SUBS[k].n}<input type="date" data-k="${k}" value="${wk[k]||''}" min="2026-12-01" max="2026-12-19"></label>`).join('')}</div>
+ <div class="wkx"><b>امتحانات الأسبوع الجاي</b><small>حدد التواريخ عشان أرتب لك صح:</small>${['arabW','engW'].map(k=>`<label>${SUBS[k].e} ${SUBS[k].n}<input type="date" data-k="${k}" value="${wk[k]||''}" min="2026-12-01" max="2026-12-19"></label>`).join('')}</div>
  <div class="dash" style="grid-template-columns:repeat(3,1fr)"><div class="dc"><div class="fl">⏱️</div><span><b>${ar(Math.round(mins/60*10)/10)} ساعة</b><small>مجموع تركيزك</small></span></div><div class="dc"><div class="fl">✅</div><span><b>${ar(doneToday)} جلسات اليوم</b><small>من ${ar(P[0]?P[0].slots.length:0)}</small></span></div><div class="dc"><div class="fl">🎯</div><span><b>${ar((s.log||[]).length)}</b><small>جلسة من البداية</small></span></div></div>
  <button class="big" id="sgo" style="margin:6px 0 14px">${s.cur?'كمّل جلستك ←':'ابدأ الجلسة الجاية الحين ←'}</button>
  <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}</span>`).join('')}</div>
@@ -1527,8 +1537,8 @@ function bindHQ(i,k,s){const H=hqOf(i,k,s);if(!H||!$('#hqn'))return;let n=0;cons
   $('#hy').onclick=()=>{noteAnswer(true);addXP(n===0?20:Math.max(5,15-n*3),'أصعب سؤال');combo(true);$('#hq').classList.add('won');if(n===0)confetti();$('#hself').remove();};
   $('#hn').onclick=()=>{noteAnswer(false);combo(false);$('#hself').innerHTML='<p class="why">عادي! اقرا الخطوات على مهل وحاول تكتبها بنفسك بورقة. بترجع لك بالاسترجاع 💪</p>';};};}
 let entryDone=false;
-function entryInit(){setInterval(sessLoop,5000);const s=SS();if(s.brk){showBreak();return;}if(s.cur){paintSess();return;}let seen=false;try{seen=!!sessionStorage.getItem('jsp')}catch(e){}if(seen)setTimeout(entryFlow,600);}
-function entryFlow(){if(entryDone)return;entryDone=true;const s=SS();if(s.brk||s.cur)return;const go2=()=>{const nx=nextSlot();if(nx)startSession(nx,true);};
+function entryInit(){setInterval(sessLoop,5000);const s=SS();if(s.cur&&!SUBS[s.cur.s]){delete s.cur;SSw(s);}if(s.pend&&!SUBS[s.pend.s]){delete s.pend;SSw(s);}if(s.brk){showBreak();return;}if(s.cur){paintSess();return;}if(s.pend){prep(s.pend);return;}let seen=false;try{seen=!!sessionStorage.getItem('jsp')}catch(e){}if(seen)setTimeout(entryFlow,600);}
+function entryFlow(){if(entryDone)return;entryDone=true;const s=SS();if(s.brk||s.cur||s.pend)return;const go2=()=>{const nx=nextSlot();if(nx)startSession(nx,true);};
  const last=+(localStorage.getItem('j_lastret')||0);if(Date.now()-last>3*36e5){try{localStorage.setItem('j_lastret',String(Date.now()))}catch(e){}retrieval(go2);}else go2();}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SS().cur&&fx.hid>20000)toast('👀 رجعت! لا تخلي الجوال يسرق تركيزك');});
 
@@ -1948,6 +1958,7 @@ document.addEventListener('keydown',e=>{if(nav.hidden)return;if(e.key==='ArrowLe
 addEventListener('hashchange',route);
 document.getElementById('stg').onclick=settings;
 if(!window.claude&&AIK().key){AI=keyAI();aiState='on';document.documentElement.classList.add('has-ai');}
+if(!localStorage.getItem('j_mig1')){['bio','geo'].forEach(k=>{const st=k===SUBJ?store:rd('j_'+k);st.p0=1;st.last={i:1,k:0};if(k===SUBJ)save();else wr('j_'+k,st);});const ss=SS();if(ss.cur&&ss.cur.s==='quran'){delete ss.cur;SSw(ss);}try{localStorage.setItem('j_mig1','1')}catch(e){}}
 const _go=rd('j_go');if(_go.h){localStorage.removeItem('j_go');location.hash=_go.h;}
 route();splash();entryInit();
 })();
