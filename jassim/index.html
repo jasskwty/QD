@@ -1447,8 +1447,8 @@ const SUBS={
  geo:{n:'الجيولوجيا',e:'🌍',k:'app',exam:'2026-12-28',c:'#C2410C'},
  bio:{n:'الأحياء',e:'🧬',k:'app',exam:'2026-12-30',c:'#16A34A'},
  eng:{n:'الإنجليزي',e:'🇬🇧',k:'pdf',docs:[['eng_bank',10],['eng_words',28]],pps:7,exam:'2026-12-31',c:'#6366F1',note:'الفاينل بدون تعبير وترجمة'},
- arabW:{n:'عربي: تعبير وتلخيص',e:'✍️',k:'task',units:3,c:'#D97706',wk:1,write:1,how:'اكتب تعبير أو لخّص نص، وخل المعلم الذكي يصححه لك.'},
- engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:3,c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.'}};
+ arabW:{n:'عربي: تعبير وتلخيص',e:'✍️',k:'task',units:4,exam:'2026-12-07',c:'#D97706',wk:1,write:1,how:'اكتب تعبير أو لخّص نص، وخل المعلم الذكي يصححه لك.'},
+ engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:5,exam:'2026-12-09',c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.'}};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const subStore=s=>s===SUBJ?store:rd('j_'+s);
@@ -1461,7 +1461,7 @@ function units(s){const o=SUBS[s];
 function pct(s){const u=units(s);return u.total?Math.round(u.done/u.total*100):0;}
 /* ---- planner ---- */
 function capacity(d){const k=kd(d),w=d.getDay();const exams=Object.keys(SUBS).filter(s=>examDate(s)===k);
- if(k>='2026-12-20'&&k<='2026-12-31')return exams.length?4:7;
+ if(k>='2026-12-06')return exams.length?4:7;
  if(exams.length)return 3;return (w===5||w===6)?6:3;}
 function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-31');const rem={},cur={};const days=[];
  Object.keys(SUBS).forEach(s=>{const u=units(s);rem[s]=u.left+(SUBS[s].k==='task'?0:2);cur[s]=0;});
@@ -1470,7 +1470,7 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
   const slots=[];const cnt={};
   const live=Object.keys(SUBS).filter(s=>{const e=examDate(s)||(SUBS[s].wk?'2026-12-08':null);return e&&e>k;});
   for(let i=0;i<cap;i++){let best=null,bs=-1;
-   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;if((cnt[s]||0)>=2&&dl>1)p*=.15;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
+   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):2;if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
    if(!best)break;cnt[best]=(cnt[best]||0)+1;const o=SUBS[best];let label,act;
    if(rem[best]>(o.k==='task'?0:2)){const n=cur[best]++;
     if(o.k==='app'){const u=units(best);const li=Math.min(u.next+n,APPL(best).length-1);label=`درس ${ar(li+1)}: ${APPL(best)[li].t}`;act={li};}
@@ -1563,12 +1563,12 @@ function subjects(){stopSay();nav.hidden=true;setH('subs');markNav('subs');const
 function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const P=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const wk=rd('j_wk');
  const mins=(s.log||[]).reduce((a,x)=>a+x.m,0);
  app.innerHTML=`<div class="labhd"><h1>📅 جدولك</h1><p>يتعدل تلقائياً كل ما تخلص شي. كل مربع = جلسة ٤٥ دقيقة وبعدها راحة.</p></div>
- <div class="wkx"><b>امتحانات الأسبوع الجاي</b><small>حدد التواريخ عشان أرتب لك صح:</small>${['arabW','engW'].map(k=>`<label>${SUBS[k].e} ${SUBS[k].n}<input type="date" data-k="${k}" value="${wk[k]||''}" min="2026-12-01" max="2026-12-19"></label>`).join('')}</div>
+ <div class="wkx"><b>📌 الأسبوع الجاي ما فيه دوام</b><small>الجدول صار ٧ جلسات بالأيام العادية و٤ جلسات بعد ما ترجع من الاختبار. عربي (تعبير وتلخيص) الاثنين ٧ ديسمبر، وإنجليزي (تعبير وترجمة) الأربعاء ٩ ديسمبر، الساعة ١٠:٠٠–١١:١٥.</small></div>
  <div class="dash" style="grid-template-columns:repeat(3,1fr)"><div class="dc"><div class="fl">⏱️</div><span><b>${ar(Math.round(mins/60*10)/10)} ساعة</b><small>مجموع تركيزك</small></span></div><div class="dc"><div class="fl">✅</div><span><b>${ar(doneToday)} جلسات اليوم</b><small>من ${ar(P[0]?P[0].slots.length:0)}</small></span></div><div class="dc"><div class="fl">🎯</div><span><b>${ar((s.log||[]).length)}</b><small>جلسة من البداية</small></span></div></div>
  <button class="big" id="sgo" style="margin:6px 0 14px">${s.cur?'كمّل جلستك ←':'ابدأ الجلسة الجاية الحين ←'}</button>
  <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}</span>`).join('')}</div>
   <div class="pss">${d.slots.map((sl,i)=>`<span class="ps ${j===0&&i<doneToday?'dn':''}" style="--c:${SUBS[sl.s].c}"><i>${SUBS[sl.s].e}</i><b>${SUBS[sl.s].n}</b><small>${esc(sl.label)}</small></span>`).join('')||'<small class="why">راحة 😴</small>'}</div></div>`;}).join('')}</div>`;
- app.querySelectorAll('.wkx input').forEach(inp=>inp.onchange=()=>{const w=rd('j_wk');w[inp.dataset.k]=inp.value||undefined;wr('j_wk',w);planPage();});
+ 
  $('#sgo').onclick=()=>{const c=SS().cur;if(c)openSlot(c);else startSession(nextSlot());};window.scrollTo(0,0);}
 /* ---- english vocab SRS ---- */
 let VOC=null;async function loadVoc(){if(!VOC){try{VOC=await (await fetch('n/eng_vocab.json')).json();}catch(e){VOC=[];}}return VOC;}
