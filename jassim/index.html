@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="عالم جاسم"><meta name="theme-color" content="#0B1530">
 <title>عالم جاسم</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Amiri&display=swap" rel="stylesheet">
 <style>
 /* Layout: study notes app styled like a printed summary: white pages, blue headings and term pills; study app — home grid of lesson cards, then a full-screen lesson deck (visual + simple explanation + book wording + listen), quiz at the end */
 :root{--bg:#FFFFFF;--card:#FFFFFF;--ink:#111111;--dim:#8A8A8A;--line:#E3E6EC;--acc:#1E6FE0;--acc2:#1E6FE0;--soft:#F3F6FB;--ok:#16A34A;--bad:#DC2626;--book:#1E6FE0;--yel:#FFC21A;--head:#3C4A5C;
@@ -450,6 +450,11 @@ html.lite .breath{animation:none}
 .kw{display:inline-block;padding:0 8px;border-radius:999px;margin:2px;font-weight:700;font-size:.9em}.kw.ok{background:color-mix(in srgb,var(--ok) 18%,transparent)}.kw.no{background:color-mix(in srgb,var(--bad) 18%,transparent)}
 .offok{margin:8px 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ok) 12%,var(--card));line-height:1.9}
 .calc{border:2px solid color-mix(in srgb,#10B981 50%,var(--line));border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,#10B981 6%,var(--card))}.calc label{display:flex;flex-direction:column;gap:2px}.calc input{width:100%;accent-color:#10B981}.cout{font-size:1.15rem;font-weight:800;text-align:center;padding:8px;border-radius:12px;background:var(--card)}.cx{text-align:center;font-weight:700}.calc small{opacity:.75}
+.pray{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 20%,#134e4a,#042f2e 70%);color:#ecfdf5;overflow:auto}
+.pray .pin{max-width:560px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}.pray .pmo{font-size:3.4rem;animation:in .6s ease}.pray h2{margin:0;font-size:1.7rem}.pray .psub{margin:0;opacity:.85}
+.pray .pclk{font-size:3rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr}
+.ayah{margin:0;padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;font-size:1.45rem;line-height:2.2}.ayah cite{display:block;font-style:normal;font-size:.9rem;opacity:.8;font-family:inherit;margin-top:6px}
+.pray .big{min-width:220px}.pray .big[disabled]{opacity:.55}.pray small{opacity:.75}.npr{font-size:.75rem;opacity:.85;white-space:nowrap}
 .pimg{margin:6px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in}.pimg .crop{overflow:hidden;width:100%}.pimg img{width:100%;display:block}.pimg figcaption{font-size:.8rem;padding:4px 10px;background:var(--card);color:var(--mut,inherit)}
 .zoom{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.88);overflow:auto;padding:12px;box-sizing:border-box}.zoom img{width:100%;max-width:900px;display:block;margin:auto;border-radius:10px}.zoom button{position:fixed;top:12px;left:12px;padding:8px 14px;border-radius:12px;border:0;font:inherit;font-weight:800}
 .prep{position:fixed;inset:0;z-index:190;background:radial-gradient(120% 100% at 50% 0%,#1E3A8A,#0B1530 60%,#050a18);color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}
@@ -1967,11 +1972,49 @@ function paintSess(){let b=$('#sbar');const s=SS();
  if(!s.cur){b&&b.remove();return;}
  if(!b){b=document.createElement('div');b.id='sbar';b.className='sbar';document.body.appendChild(b);b.onclick=()=>openSlot(s.cur);}
  const el=(Date.now()-s.cur.t0)/1000,left=Math.max(0,2700-el),f=focusScore();
- b.innerHTML=`<span class="se">${SUBS[s.cur.s].e}</span><span class="sl"><b>${SUBS[s.cur.s].n}</b><small>${esc(s.cur.label)}</small></span><span class="fm" title="تركيزك"><i style="width:${f}%;background:${f>65?'var(--ok)':f>40?'var(--yel)':'var(--bad)'}"></i></span><b class="st2">${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}</b>`;}
-function sessLoop(){const s=SS();if(s.brk){if(Date.now()<s.brk.end){if(!$('#brk'))showBreak();return;}delete s.brk;SSw(s);const b=$('#brk');b&&b.remove();const nx=nextSlot();if(nx){toast('⏰ خلصت الراحة، يلا الجلسة الجاية','lv');startSession(nx,true);}return;}
+ b.innerHTML=`<span class="se">${SUBS[s.cur.s].e}</span><span class="sl"><b>${SUBS[s.cur.s].n}</b><small>${esc(s.cur.label)}</small></span><span class="fm" title="تركيزك"><i style="width:${f}%;background:${f>65?'var(--ok)':f>40?'var(--yel)':'var(--bad)'}"></i></span><b class="st2">${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}</b>${(()=>{const np=nextPrayer();const mm=Math.round((np.t-Date.now())/60000);return mm<=45?`<small class="npr">🕌 ${np.n} بعد ${mm}د</small>`:''})()}`;}
+function sessLoop(){if(prayCheck())return;const s=SS();if(s.brk){if(Date.now()<s.brk.end){if(!$('#brk'))showBreak();return;}delete s.brk;SSw(s);const b=$('#brk');b&&b.remove();const nx=nextSlot();if(nx){toast('⏰ خلصت الراحة، يلا الجلسة الجاية','lv');startSession(nx,true);}return;}
  if(!s.cur)return;paintSess();const el=(Date.now()-s.cur.t0)/60000;const f=focusScore();
  if(el>=45){endSession('خلصت ٤٥ دقيقة 👏');return;}
  if(el>=15&&f<45){s.cur.low=(s.cur.low||0)+1;SSw(s);if(s.cur.low>=4){endSession('حسيت إن تركيزك نزل، فوقفتك');return;}}else if(s.cur.low){s.cur.low=0;SSw(s);}}
+
+/* ---------- prayer breaks (Kuwait, December table from Jassim) ---------- */
+const PT=[[1,'05:03','11:40','14:33','16:52','18:23'],[4,'05:05','11:41','14:33','16:52','18:23'],[7,'05:07','11:42','14:34','16:52','18:23'],[10,'05:09','11:43','14:34','16:53','18:24'],[13,'05:11','11:45','14:35','16:53','18:25'],[16,'05:12','11:46','14:36','16:54','18:26'],[19,'05:14','11:48','14:37','16:56','18:27'],[22,'05:15','11:49','14:39','16:57','18:28'],[25,'05:16','11:51','14:40','16:59','18:30'],[28,'05:18','11:53','14:43','17:02','18:33']];
+const PN=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const AYAT=[['فَإِذَا قَضَيْتُمُ الصَّلَاةَ فَاذْكُرُوا اللَّهَ قِيَامًا وَقُعُودًا وَعَلَىٰ جُنُوبِكُمْ ۚ فَإِذَا اطْمَأْنَنتُمْ فَأَقِيمُوا الصَّلَاةَ ۚ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا','النساء: ١٠٣'],
+['حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ','البقرة: ٢٣٨'],
+['أَقِمِ الصَّلَاةَ لِدُلُوكِ الشَّمْسِ إِلَىٰ غَسَقِ اللَّيْلِ وَقُرْآنَ الْفَجْرِ ۖ إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا','الإسراء: ٧٨'],
+['اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ','العنكبوت: ٤٥'],
+['وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ','البقرة: ٤٥'],
+['قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ','المؤمنون: ١–٢'],
+['رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ','إبراهيم: ٤٠'],
+['وَأْمُرْ أَهْلَكَ بِالصَّلَاةِ وَاصْطَبِرْ عَلَيْهَا ۖ لَا نَسْأَلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَالْعَاقِبَةُ لِلتَّقْوَىٰ','طه: ١٣٢'],
+['يَا بُنَيَّ أَقِمِ الصَّلَاةَ وَأْمُرْ بِالْمَعْرُوفِ وَانْهَ عَنِ الْمُنكَرِ وَاصْبِرْ عَلَىٰ مَا أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ','لقمان: ١٧'],
+['فَخَلَفَ مِن بَعْدِهِمْ خَلْفٌ أَضَاعُوا الصَّلَاةَ وَاتَّبَعُوا الشَّهَوَاتِ ۖ فَسَوْفَ يَلْقَوْنَ غَيًّا','مريم: ٥٩'],
+['فَوَيْلٌ لِّلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ','الماعون: ٤–٥']];
+function prayTimes(d){d=d||new Date();const day=d.getDate();let r=PT[0];PT.forEach(x=>{if(day>=x[0])r=x;});
+ return r.slice(1).map((hm,i)=>{const [h,m]=hm.split(':').map(Number);const t=new Date(d);t.setHours(h,m,0,0);return {n:PN[i],t:t.getTime()};});}
+function nextPrayer(){const now=Date.now();let l=prayTimes().find(p=>p.t>now);if(!l){const d=new Date();d.setDate(d.getDate()+1);l=prayTimes(d)[0];}return l;}
+const PRAY_MIN=10,PRAY_MAX=15;
+function prayCheck(){const s=SS();const now=Date.now();
+ if(s.pray){if(now>=s.pray.end){finishPray(true);}else if(!$('#pray'))showPray();return true;}
+ s.pdone=s.pdone||{};const k=kd(now);
+ for(const p of prayTimes()){const key=k+p.n;if(now>=p.t&&now<p.t+25*60000&&!s.pdone[key]){s.pdone[key]=1;Object.keys(s.pdone).forEach(x=>{if(!x.startsWith(k))delete s.pdone[x];});
+  s.pray={n:p.n,start:now,end:now+PRAY_MAX*60000,a:Math.floor(Math.random()*AYAT.length)};SSw(s);showPray();return true;}}
+ return false;}
+function finishPray(auto){const s=SS();if(!s.pray)return;const dur=Math.min(Date.now(),s.pray.end)-s.pray.start;
+ if(s.cur)s.cur.t0+=dur;if(s.brk)s.brk.end+=dur;delete s.pray;SSw(s);const d=$('#pray');d&&d.remove();
+ addXP(10,'صليت 🤲');toast(auto?'🕌 خلصت استراحة الصلاة، نكمل 💪':'تقبل الله 🤲 نكمل','lv');paintSess();}
+function showPray(){const s=SS();if(!s.pray)return;let d=$('#pray');if(!d){d=document.createElement('div');d.id='pray';d.className='pray';document.body.appendChild(d);}
+ const A=AYAT[s.pray.a%AYAT.length];
+ const draw=()=>{const s2=SS();if(!s2.pray){d.remove();return;}const now=Date.now(),l=Math.max(0,(s2.pray.end-now)/1000),el=(now-s2.pray.start)/60000,can=el>=PRAY_MIN;
+  d.innerHTML=`<div class="pin"><div class="pmo">🕌</div><h2>حان وقت صلاة ${s2.pray.n}</h2><p class="psub">${s2.cur||s2.brk?'وقّفت لك المؤقت، الجلسة تنطر لين ترجع':'قوم صلّ، والدراسة تنطرك'} · استراحة ${PRAY_MIN}–${PRAY_MAX} دقيقة</p>
+  <div class="pclk">${Math.floor(l/60)}:${String(Math.floor(l%60)).padStart(2,'0')}</div>
+  <blockquote class="ayah">﴿${A[0]}﴾<cite>سورة ${A[1]}</cite></blockquote>
+  <button class="big" id="pdn" ${can?'':'disabled'}>${can?'صليت ✅ نكمل':`صليت ✅ (بعد ${Math.ceil(PRAY_MIN-el)} د)`}</button><small>📵 خل الجوال على جنب، وتوضأ بهدوء</small></div>`;
+  const b=$('#pdn');if(can)b.onclick=()=>finishPray(false);};
+ draw();clearInterval(d._t);d._t=setInterval(()=>{if(!document.body.contains(d)){clearInterval(d._t);return;}draw();},1000);}
+
 function showBreak(){const s=SS();if(!s.brk)return;let d=$('#brk');if(!d){d=document.createElement('div');d.id='brk';d.className='brk';document.body.appendChild(d);}
  const tips=['اشرب ماي 💧','قوم تمشى شوي 🚶','غمّض عيونك دقيقة 😌','مدد ظهرك ورقبتك 🙆','لا تفتح الجوال، خله راحة حقيقية 📵'];
  const draw=()=>{const s2=SS();if(!s2.brk){d.remove();return;}const l=Math.max(0,(s2.brk.end-Date.now())/1000);
