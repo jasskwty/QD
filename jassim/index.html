@@ -471,7 +471,7 @@ html.lite .breath{animation:none}
 
 <script>
 (()=>{
-const APPS=['geo','bio','math','isl','chem'];const SUBJ=(()=>{try{const v=localStorage.getItem('jsub');return APPS.includes(v)?v:'bio'}catch(e){return 'bio'}})();const SUBN={geo:'الجيولوجيا',bio:'الأحياء',math:'الرياضيات',isl:'الإسلامية',chem:'الكيمياء'}[SUBJ];const SUBE={geo:'🌍',bio:'🧬',math:'📐',isl:'🕌',chem:'⚗️'};const AP=SUBJ==='geo'?'g/':'a/';const HAS_AUDIO=['geo','bio'].includes(SUBJ);const HAS_POD=['geo','bio'].includes(SUBJ);
+const APPS=['geo','bio','isl','chem'];const SUBJ=(()=>{try{const v=localStorage.getItem('jsub');return APPS.includes(v)?v:'bio'}catch(e){return 'bio'}})();const SUBN={geo:'الجيولوجيا',bio:'الأحياء',math:'الرياضيات',isl:'الإسلامية',chem:'الكيمياء'}[SUBJ];const SUBE={geo:'🌍',bio:'🧬',math:'📐',isl:'🕌',chem:'⚗️'};const AP=SUBJ==='geo'?'g/':'a/';const HAS_AUDIO=['geo','bio'].includes(SUBJ);const HAS_POD=['geo','bio'].includes(SUBJ);
 const LITE=(()=>{try{const v=localStorage.getItem('jlite');if(v)return v==='1'}catch(e){}return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(navigator.hardwareConcurrency||8)<=4||matchMedia('(prefers-reduced-motion: reduce)').matches;})();document.documentElement.classList.toggle('lite',LITE);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1898,7 +1898,7 @@ const kd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+
 const atDay=s=>new Date(s+'T00:00:00');
 const LAMLOUM='https://www.lamloum.net/m/2025/m2025.php';
 const SUBS={
- math:{n:'الرياضيات',e:'📐',k:'app',docs:[['math',42]],pps:4,exam:'2026-12-20',c:'#0EA5E9'},
+ math:{n:'الرياضيات',e:'📐',k:'pdf',docs:[['math',42]],pps:4,exam:'2026-12-20',c:'#0EA5E9'},
  isl:{n:'الإسلامية',e:'🕌',k:'app',docs:[['isl',66]],pps:8,exam:'2026-12-21',c:'#14B8A6'},
  chem:{n:'الكيمياء',e:'⚗️',k:'app',docs:[['chem',32]],pps:5,exam:'2026-12-23',c:'#8B5CF6'},
  arab:{n:'العربي',e:'📖',k:'pdf',docs:[['arab',64]],pps:7,exam:'2026-12-24',c:'#F59E0B',note:'الفاينل بدون تعبير وتلخيص'},
