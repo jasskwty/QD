@@ -483,6 +483,9 @@ html.lite .breath{animation:none}
 .pl{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;text-align:right;margin:8px 0}
 .pl label{display:flex;gap:10px;align-items:center;font-size:1.05rem;cursor:pointer}.pl input{width:22px;height:22px;accent-color:#FFC21A}
 .pc .big{background:#FFC21A;color:#111;width:100%}.pc .ghost2{background:transparent;color:#C6D2EA;border-color:rgba(255,255,255,.25)}
+.lmr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0;background:var(--card)}
+.lmr.nx{border:2px solid var(--acc)}.lmr.dn{opacity:.62}.lmy{display:flex;flex-direction:column;gap:2px;min-width:110px}.lmy b{font-size:1.1rem;text-align:right}.lmy small{color:var(--dim);font-size:.8rem}.lmy .lmn{color:var(--acc);font-weight:800}
+.lmb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lmb .ghost2{padding:8px 12px;font-size:.92rem}.lmb .ghost2 small{color:var(--dim);font-weight:600;font-size:.78rem}.lmc{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--dim)}
 </style>
 
 </head><body><header class="site" id="hdr"></header>
@@ -2631,7 +2634,6 @@ function srsDue(){const all=deck(),now=Date.now();return all.filter(c=>{const s=
 const DAY=864e5;
 const kd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
 const atDay=s=>new Date(s+'T00:00:00');
-const LAMLOUM='https://www.lamloum.net/m/2025/m2025.php';
 const SUBS={
  math:{n:'الرياضيات',e:'📐',k:'pdf',docs:[['math',42]],pps:4,exam:'2026-12-20',c:'#0EA5E9'},
  isl:{n:'الإسلامية',e:'🕌',k:'app',docs:[['isl',66]],pps:8,exam:'2026-12-21',c:'#14B8A6'},
@@ -2697,6 +2699,7 @@ function prep(slot){const old=$('#prep');old&&old.remove();const o=SUBS[slot.s];
 function realStart(slot){const s=SS();delete s.pend;s.cur={s:slot.s,label:slot.label,act:slot.act,t0:Date.now(),low:0};delete s.brk;SSw(s);fx={idle:Date.now(),hid:0,hidAt:0,ans:[]};
  toast(`🎯 جلسة ${SUBS[slot.s].n} بدت · ${ar(SLEN(slot.s))} دقيقة`,'lv');openSlot(slot);paintSess();}
 function openSlot(slot){const o=SUBS[slot.s];
+ if(slot.act&&slot.act.rev&&PX[slot.s]&&/امتحان سابق/.test(slot.label||'')&&(atDay(examDate(slot.s)||'2026-12-08')-atDay(kd(Date.now())))/DAY<=1){pastList(slot.s);return;}
  if(o.k==='app'){const go={h:slot.act.rev?'mis':('l'+((slot.act.li||0)+1))};if(slot.s!==SUBJ){wr('j_go',go);try{localStorage.setItem('jsub',slot.s)}catch(e){}location.hash='';location.reload();return;}
   const rq=rd('j_redo'),ri=(rq.list||[]).findIndex(x=>x.s===slot.s);if(ri>=0){const r=rq.list.splice(ri,1)[0];wr('j_redo',rq);toast('🔖 نبدأ بالفكرة اللي نسيتها بالتفريغ');lesson(r.li,r.k);return;}
   if(slot.act.rev)mistakes();else lesson(slot.act.li||0,0);return;}
@@ -2838,11 +2841,11 @@ function reader(s,doc,pg){stopSay();nav.hidden=true;setH(`r-${s}-${doc}-${pg}`);
  app.innerHTML=`<div class="top"><button class="home" id="hm">المواد</button><h2>${o.e} ${o.n}${o.docs.length>1?' · '+(doc==='eng_bank'?'بنك الستبوك':'الكلمات والقواعد'):''}</h2></div><div class="prog"><i style="width:${pg/n*100}%"></i></div>
  <div class="rd"><img src="n/${doc}/p-${String(pg).padStart(2,'0')}.jpg" alt="صفحة ${pg}" loading="eager" onerror="this.outerHTML='<p class=&quot;why&quot; style=&quot;padding:20px;text-align:center&quot;>📄 صفحات هالمذكرة متوفرة كاملة على رابط githack. هني تقدر تستخدم ✨ الشرح والاختبار عليها.</p>'"></div>
  <div class="aiact" id="raic" hidden><button data-a="ex">✨ اشرح لي هالصفحة ببساطة</button><button data-a="qz">✨ اختبرني عليها</button><button data-a="ask">✨ اسأل</button></div><div class="aiout" id="raio" hidden></div>
- <div class="row" style="justify-content:center;margin-top:10px"><a class="ghost2" href="${LAMLOUM}" target="_blank" rel="noopener">📚 امتحانات سابقة (لملوم)</a>${o.docs.length>1?`<button class="ghost2" id="sdoc">بدّل المذكرة</button>`:''}${doc==='eng_words'?'<button class="ghost2" id="vc">🃏 بطاقات الكلمات</button>':''}</div>`;
+ <div class="row" style="justify-content:center;margin-top:10px">${o.docs.length>1?`<button class="ghost2" id="sdoc">بدّل المذكرة</button>`:''}${doc==='eng_words'?'<button class="ghost2" id="vc">🃏 بطاقات الكلمات</button>':''}${PX[s]?'<button class="ghost2" id="lmb">📜 اختبارات سابقة</button>':''}</div>`;
  const next=()=>{const p=rd('j_pdf');p[doc]=Math.max(p[doc]||0,pg);wr('j_pdf',p);if(pg<n)reader(s,doc,pg+1);else{toast('🎉 خلصت المذكرة!');subjects();}};
  nav.hidden=false;nav.innerHTML=`<button id="pv">السابق</button><span>${ar(pg)} / ${ar(n)}</span><button class="go" id="nx">${pg<n?'خلصت، التالي':'خلصت المذكرة'}</button>`;
  $('#pv').onclick=()=>pg>1&&reader(s,doc,pg-1);$('#nx').onclick=()=>{noteAnswer(true);next();};$('#hm').onclick=subjects;
- const sd=$('#sdoc');sd&&(sd.onclick=()=>{const d2=o.docs.find(x=>x[0]!==doc);reader(s,d2[0],Math.max(1,(rd('j_pdf')[d2[0]]||0)));});const vc=$('#vc');vc&&(vc.onclick=vocab);
+ const sd=$('#sdoc');sd&&(sd.onclick=()=>{const d2=o.docs.find(x=>x[0]!==doc);reader(s,d2[0],Math.max(1,(rd('j_pdf')[d2[0]]||0)));});const vc=$('#vc');vc&&(vc.onclick=vocab);const lb=$('#lmb');lb&&(lb.onclick=()=>pastList(s));
  onAI(()=>{if(aiState!=='on')return;const box=$('#raic');if(!box)return;box.hidden=false;const out=$('#raio');let ctl;
   const ask=async(prompt,lab)=>{ctl&&ctl.abort();ctl=new AbortController();out.hidden=false;out.innerHTML=`<div class="aih">✨ ${lab}</div><div class="aib"><span class="think">يقرا الصفحة<i>.</i><i>.</i><i>.</i></span></div>`;
    try{const t=await pageText(doc,pg);await AI(prompt.replace('@@',t.slice(0,6000)),{signal:ctl.signal,modelTier:'quick',onText:({text})=>{out.querySelector('.aib').innerHTML=md(text);}});}catch(e){if(e.code!=='cancelled')out.querySelector('.aib').innerHTML=`<p class="why">${aiErr(e)}</p>`;}};
@@ -2850,6 +2853,54 @@ function reader(s,doc,pg){stopSay();nav.hidden=true;setH(`r-${s}-${doc}-${pg}`);
   box.querySelector('[data-a="ex"]').onclick=()=>ask(H+'اشرح محتوى الصفحة بطريقة مبسطة جداً باللهجة الكويتية، بنقاط قصيرة وأمثلة من الحياة، وركّز على اللي يجي بالامتحان. بحد أقصى ٢٠٠ كلمة.','شرح مبسط');
   box.querySelector('[data-a="qz"]').onclick=()=>ask(H+'اكتب ٣ أسئلة امتحان على هالصفحة (اختيار أو أكمل أو علّل أو مسألة حسب المادة). اكتب الأسئلة أول، وبعدين تحت عنوان «الأجوبة» اكتب الحل مختصر، عشان يحاول قبل لا يشوف.','اختبار على الصفحة');
   box.querySelector('[data-a="ask"]').onclick=()=>tutor(`عندي سؤال عن صفحة ${pg} من مذكرة ${o.n}: `);});
+ window.scrollTo(0,0);}
+/* اختبارات سابقة (مذكرات لملوم): [السنة, ملاحظة, أسئلة من, إلى, إجابة من, إلى] — 0 = غير موجود */
+const PX={
+ bio:{n:143,x:[['2023–2024','',2,8,73,79],['2022–2023','',9,14,80,85],['2021–2022','',15,22,86,93],['2019–2020','',23,30,94,101],['2018–2019','',31,39,102,110],['2017–2018','',40,48,111,119],['2016–2017','',49,57,120,143],['2015–2016','الفترة الثانية',58,65,0,0],['2014–2015','الفترة الثانية',66,72,0,0]],t:'إجابات ٢٠١٦–٢٠١٧ يليها إجابات الفترة الثانية (٢٠١٥–٢٠١٦ و٢٠١٤–٢٠١٥) لين آخر المذكرة'},
+ geo:{n:110,x:[['2023–2024','',2,7,8,13],['2022–2023','',14,19,20,26],['2021–2022','الأسئلة والإجابة مع بعض',27,36,0,0],['2019–2020','الأسئلة والإجابة مع بعض',37,44,0,0],['2018–2019','',45,52,53,60],['2017–2018','',61,68,69,76],['2016–2017','',77,84,85,92],['الفترة الثانية','سنة قديمة',93,99,100,106],['منطقة الفروانية','اختبار قصير',107,110,0,0]]},
+ arab:{n:22,x:[['2022–2023','',2,12,13,22]]},
+ phys:{n:135,x:[['2023–2024','',2,8,70,77],['2022–2023','',9,14,78,82],['2021–2022','',15,20,83,88],['2019–2020','',21,27,89,94],['2018–2019','',28,35,95,102],['2017–2018','',36,42,103,109],['2016–2017','',43,49,110,116],['2015–2016','الفترة الثانية',50,55,117,122],['2014–2015','الفترة الثانية',56,61,123,128],['2013–2014','الفترة الثانية',62,69,129,135]]},
+ chem:{n:124,x:[['2023–2024','',2,8,64,70],['2022–2023','',9,14,71,76],['2021–2022','',15,20,77,82],['2019–2020','',21,27,83,89],['2018–2019','',28,35,90,97],['2017–2018','',36,41,98,103],['2016–2017','',42,48,104,110],['2015–2016','الفترة الثانية',49,55,111,117],['2014–2015','الفترة الثانية',56,63,118,124]]},
+ isl:{n:123,x:[['2023–2024','الإجابة فقط',0,0,2,8],['اختبار نهاية الفترة الأولى','السنة مو واضحة بالمذكرة',9,15,51,57],['2021–2022','',16,22,58,61],['2019–2020','',23,29,81,101],['2018–2019','',30,43,0,0],['2016–2017','',44,50,102,108],['2015–2016','منطقة الفروانية',62,63,109,110],['2015–2016','منطقة مبارك الكبير',64,67,111,114],['2015–2016','منطقة الجهراء',68,69,115,123],['2015–2016','التعليم الخاص',70,76,0,0]],t:'صفحات ٧٧–٨٠ تتمة إجابة ٢٠٢١–٢٠٢٢'},
+ eng:{n:148,x:[['2023–2024','',2,11,77,84],['2022–2023','',12,20,85,93],['2021–2022','',21,30,94,103],['2019–2020','',31,38,104,111],['2018–2019','',39,47,112,120],['2017–2018','',48,57,121,130],['2016–2017','',58,67,131,140],['2015–2016','',68,76,141,148]]},
+ math:{n:203,x:[['2023–2024','',2,14,102,112],['2022–2023','',15,25,113,123],['2021–2022','',26,36,124,134],['2019–2020','',37,46,135,145],['2018–2019','',47,56,146,154],['2017–2018','',57,65,155,164],['2016–2017','',66,75,165,175],['2015–2016','الفترة الثانية',76,84,176,185],['2014–2015','الفترة الثانية',85,92,186,194],['2013–2014','الفترة الثانية',93,101,195,203]]}};
+const LMDONE=()=>rd('j_lm');
+const lmYr=y=>/\d/.test(y)?ar(y):y;
+const lmWhich=(s,pg)=>{const L=PX[s];for(let i=0;i<L.x.length;i++){const e=L.x[i];if(pg>=e[2]&&pg<=e[3]&&e[2])return {i,a:0};if(pg>=e[4]&&pg<=e[5]&&e[4])return {i,a:1};}return null;};
+function pastList(s){stopSay();nav.hidden=true;markNav('subs');
+ if(!s||!PX[s]){setH('px');const ks=Object.keys(SUBS).filter(k=>PX[k]).sort((a,b)=>(examDate(a)||'').localeCompare(examDate(b)||''));const dn=LMDONE();
+  app.innerHTML=`<div class="labhd"><h1>📜 اختبارات سابقة</h1><p>امتحانات الوزارة للسنوات اللي طافت مع نماذج الإجابة. حل الامتحان على ورقة بوقت، وبعدين صحح من الإجابة.</p></div><div class="sgrid">${ks.map(k=>{const o=SUBS[k],L=PX[k],d=Object.keys(dn[k]||{}).length;
+   return `<button class="sc2" data-s="${k}" style="--c:${o.c}"><span class="sci">${o.e}</span><span class="scb"><b>${o.n}</b><small>${ar(L.x.length)} امتحانات · حليت ${ar(d)}</small><span class="bar" style="--p:${d/L.x.length*100}%"><i></i></span></span></button>`;}).join('')}</div>
+   <div class="row" style="margin-top:14px"><button class="ghost2" id="bk">← المواد</button></div>`;
+  app.querySelectorAll('.sc2').forEach(b=>b.onclick=()=>pastList(b.dataset.s));$('#bk').onclick=subjects;window.scrollTo(0,0);return;}
+ setH('px-'+s);const o=SUBS[s],L=PX[s],dn=LMDONE()[s]||{};const nx=L.x.findIndex((e,i)=>!dn[i]);
+ const pg=(a,b)=>a?`ص ${ar(a)}${b>a?'–'+ar(b):''}`:'';
+ app.innerHTML=`<div class="top"><button class="home" id="hm">كل المواد</button><h2>📜 ${o.e} ${o.n} · اختبارات سابقة</h2></div>
+ <div class="labbox"><p class="why" style="margin-top:0">⏱️ الطريقة: اختار امتحان، حله على ورقة وحط مؤقت ساعتين، وبعدها افتح «الإجابة» وصحح نفسك. الأخطاء اكتبها بدفترك وراجعها.${s==='geo'||s==='bio'?'':''}</p>
+ ${L.x.map((e,i)=>`<div class="lmr${dn[i]?' dn':''}${i===nx?' nx':''}"><div class="lmy"><b dir="ltr">${lmYr(e[0])}</b>${e[1]?`<small>${e[1]}</small>`:''}${i===nx?'<small class="lmn">👈 اقتراحي لك</small>':''}</div>
+  <div class="lmb">${e[2]?`<button class="ghost2" data-p="${e[2]}">📝 الأسئلة <small>${pg(e[2],e[3])}</small></button>`:''}${e[4]?`<button class="ghost2" data-p="${e[4]}">✅ الإجابة <small>${pg(e[4],e[5])}</small></button>`:''}
+  <label class="lmc"><input type="checkbox" data-i="${i}" ${dn[i]?'checked':''}> حليته</label></div></div>`).join('')}
+ ${L.t?`<p class="why">ℹ️ ${L.t}</p>`:''}
+ <div class="row" style="margin-top:12px">${APPS.includes(s)?'<button class="ghost2" id="mis2">🧠 أخطائي بالمادة</button>':''}<button class="ghost2" id="all2">كل المواد</button></div></div>`;
+ app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>pastReader(s,+b.dataset.p));
+ app.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{const d=LMDONE();d[s]=d[s]||{};if(c.checked){d[s][c.dataset.i]=1;addXP(15,'حليت امتحان سابق 📜');}else delete d[s][c.dataset.i];wr('j_lm',d);pastList(s);});
+ $('#hm').onclick=()=>pastList();$('#all2').onclick=()=>pastList();const m2=$('#mis2');m2&&(m2.onclick=()=>{if(s===SUBJ)mistakes();else{wr('j_go',{h:'mis'});try{localStorage.setItem('jsub',s)}catch(e){}location.hash='';location.reload();}});
+ window.scrollTo(0,0);}
+function pastReader(s,pg){stopSay();const L=PX[s];if(!L)return pastList();pg=Math.max(1,Math.min(L.n,pg));setH(`pr-${s}-${pg}`);markNav('subs');trackSeen('p','lm_'+s+':'+pg);const o=SUBS[s],w=lmWhich(s,pg),e=w&&L.x[w.i];
+ const jump=e&&(w.a?(e[2]?['📝 ارجع للأسئلة',e[2]]:null):(e[4]?['✅ شوف الإجابة',e[4]]:null));
+ app.innerHTML=`<div class="top"><button class="home" id="hm">الفهرس</button><h2>📜 ${o.n}${e?` · <span dir="ltr">${lmYr(e[0])}</span> · ${w.a?'الإجابة':'الأسئلة'}`:''}</h2></div><div class="prog"><i style="width:${pg/L.n*100}%"></i></div>
+ <div class="rd"><img src="n/lm_${s}/p-${String(pg).padStart(2,'0')}.jpg" alt="صفحة ${pg}" loading="eager"></div>
+ <div class="aiact" id="raic" hidden><button data-a="ex">✨ اشرح لي هالأسئلة</button><button data-a="sv">✨ حلها معاي خطوة خطوة</button><button data-a="ask">✨ اسأل</button></div><div class="aiout" id="raio" hidden></div>
+ <div class="row" style="justify-content:center;margin-top:10px">${jump?`<button class="ghost2" id="jmp">${jump[0]}</button>`:''}</div>`;
+ nav.hidden=false;nav.innerHTML=`<button id="pv">السابق</button><span>${ar(pg)} / ${ar(L.n)}</span><button class="go" id="nx">التالي</button>`;
+ $('#pv').onclick=()=>pg>1&&pastReader(s,pg-1);$('#nx').onclick=()=>pg<L.n?pastReader(s,pg+1):pastList(s);$('#hm').onclick=()=>pastList(s);const j=$('#jmp');j&&(j.onclick=()=>pastReader(s,jump[1]));
+ onAI(()=>{if(aiState!=='on')return;const box=$('#raic');if(!box)return;box.hidden=false;const out=$('#raio');let ctl;
+  const ask=async(prompt,lab)=>{ctl&&ctl.abort();ctl=new AbortController();out.hidden=false;out.innerHTML=`<div class="aih">✨ ${lab}</div><div class="aib"><span class="think">يقرا الصفحة<i>.</i><i>.</i><i>.</i></span></div>`;
+   try{const t=await pageText('lm_'+s,pg);await AI(prompt.replace('@@',t.slice(0,6000)),{signal:ctl.signal,modelTier:'quick',onText:({text})=>{out.querySelector('.aib').innerHTML=md(text);}});}catch(er){if(er.code!=='cancelled')out.querySelector('.aib').innerHTML=`<p class="why">${aiErr(er)}</p>`;}};
+  const H=`أنت معلم خصوصي كويتي لطالب الصف الحادي عشر علمي اسمه جاسم، مادة ${o.n}. هذا نص صفحة من امتحان وزارة سابق${w&&w.a?' (نموذج الإجابة)':''} (النص مستخرج آلياً من صورة وقد يكون فيه أخطاء أو ترتيب كلمات مقلوب، افهم المقصود ولا تخترع أسئلة مو موجودة):\n"""@@"""\n`;
+  box.querySelector('[data-a="ex"]').onclick=()=>ask(H+'وضّح شنو يبي كل سؤال بهالصفحة وشنو الفكرة اللي يختبرها، باللهجة الكويتية وبنقاط قصيرة. لا تعطي الحل النهائي، بس لمّح. بحد أقصى ٢٠٠ كلمة.','شنو يبون بالأسئلة');
+  box.querySelector('[data-a="sv"]').onclick=()=>ask(H+'حل أسئلة هالصفحة خطوة خطوة بشرح بسيط باللهجة الكويتية. للمسائل اكتب القانون والتعويض والوحدة. إذا النص مو واضح لسؤال معين قول إنه مو واضح.','الحل خطوة خطوة');
+  box.querySelector('[data-a="ask"]').onclick=()=>tutor(`عندي سؤال عن صفحة ${pg} من امتحان ${o.n} السابق: `);});
  window.scrollTo(0,0);}
 function taskPage(s){stopSay();nav.hidden=true;setH('t-'+s);markNav('subs');const o=SUBS[s];const u=units(s);
  app.innerHTML=`<div class="labhd"><h1>${o.e} ${o.n}</h1><p>${o.how}</p></div><div class="labbox"><div class="state mid">الجلسات المنجزة: ${ar(u.done)} من ${ar(u.total)}</div>
@@ -2867,9 +2918,9 @@ function taskPage(s){stopSay();nav.hidden=true;setH('t-'+s);markNav('subs');cons
 function subjects(){stopSay();nav.hidden=true;setH('subs');markNav('subs');const order=Object.keys(SUBS).sort((a,b)=>(examDate(a)||'2026-12-08').localeCompare(examDate(b)||'2026-12-08'));
  app.innerHTML=`<div class="labhd"><h1>📚 كل موادك</h1><p>مرتبة حسب أقرب امتحان. اضغط أي مادة وكمّل من وين وقفت.</p></div><div class="sgrid">${order.map(s=>{const o=SUBS[s],u=units(s),e=examDate(s);const dl=e?Math.ceil((atDay(e)-atDay(kd(Date.now())))/DAY):null;
   return `<button class="sc2" data-s="${s}" style="--c:${o.c}"><span class="sci">${o.e}</span><span class="scb"><b>${o.n}</b><small>${e?`امتحانها بعد ${ar(dl)} يوم`:'حدد تاريخ امتحانها من الجدول'}${o.note?' · '+o.note:''}</small><span class="bar" style="--p:${pct(s)}%"><i></i></span><small>${o.k==='pdf'?`${ar(u.done)}/${ar(u.total)} صفحة`:o.k==='app'?`${ar(u.done)}/${ar(u.total)} دروس`:`${ar(u.done)}/${ar(u.total)} جلسات`}</small></span></button>`;}).join('')}</div>
- <div class="row" style="margin-top:14px"><a class="ghost2" href="${LAMLOUM}" target="_blank" rel="noopener">📚 امتحانات سابقة لكل المواد (لملوم)</a><button class="ghost2" id="vc2">🃏 كلمات الإنجليزي</button></div>`;
+ <div class="row" style="margin-top:14px"><button class="big" id="px2">📜 اختبارات سابقة مع الحل</button><button class="ghost2" id="vc2">🃏 كلمات الإنجليزي</button></div>`;
  app.querySelectorAll('.sc2').forEach(b=>b.onclick=()=>{const s=b.dataset.s,o=SUBS[s];if(o.k==='app'){if(s!==SUBJ)switchSubj(s);else home();}else if(o.k==='pdf'){const pr=rd('j_pdf');const d=o.docs.find(([dd,n])=>(pr[dd]||0)<n)||o.docs[0];reader(s,d[0],Math.min(d[1],(pr[d[0]]||0)+1));}else taskPage(s);});
- $('#vc2').onclick=vocab;window.scrollTo(0,0);}
+ $('#vc2').onclick=vocab;$('#px2').onclick=()=>pastList();window.scrollTo(0,0);}
 /* ---- plan page ---- */
 function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const P=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const wk=rd('j_wk');
  const mins=(s.log||[]).reduce((a,x)=>a+x.m,0);
@@ -3066,12 +3117,12 @@ function home(){stopSay();nav.hidden=true;setH('');markNav('');
  </div>
  <h2 class="sec">🏆 إنجازاتك</h2><div class="bds">${badges}</div>
  <div id="units">${UNITS.map(u=>`<h2 class="sec">${u[3]} ${u[0]}</h2><div class="grid">${u[1].map(i=>card(L[i],i)).join('')}</div>`).join('')}</div>
- <div class="cta" style="margin-top:18px"><button class="mixed" id="mix" style="flex:1">🎯 اختبار شامل سريع (٣٠ سؤال)</button><button class="mixed" id="crt" style="flex:1">🏅 شهادتك</button></div>
+ <div class="cta" style="margin-top:18px"><button class="mixed" id="mix" style="flex:1">🎯 اختبار شامل سريع (٣٠ سؤال)</button><button class="mixed" id="crt" style="flex:1">🏅 شهادتك</button></div>${PX[SUBJ]?`<div class="cta" style="margin-top:10px"><button class="mixed" id="pxh" style="flex:1">📜 اختبارات الوزارة السابقة مع الحل (${ar(PX[SUBJ].x.length)})</button></div>`:''}
  <footer class="foot">مسوي بحب لـ ${ME.full} 💙 · <button class="lnk" id="rpl">شوف المقدمة مرة ثانية</button> · <kbd>Ctrl</kbd>+<kbd>K</kbd> للبحث</footer>`;
  app.querySelectorAll('.lc').forEach(b=>b.onclick=e=>{const g=e.target.closest('.gd');if(g){e.stopPropagation();guide(+g.dataset.g);return;}lesson(+b.dataset.i,0);});
  app.querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>go(b.dataset.go2));
  app.querySelectorAll('.sw,.cd').forEach(b=>b.onclick=()=>{const s=b.dataset.s;if(APPS.includes(s))switchSubj(s);else{const o=SUBS[s];if(o.k==='pdf'){const pr=rd('j_pdf');const d=o.docs.find(([dd,n])=>(pr[dd]||0)<n)||o.docs[0];reader(s,d[0],Math.min(d[1],(pr[d[0]]||0)+1));}else taskPage(s);}});
- $('#mix').onclick=()=>quiz(-1);$('#cont').onclick=()=>{const la=store.last;if(la&&L[la.i]&&la.k<L[la.i].slides.length)lesson(la.i,la.k);else lesson(ni,0);};$('#lt').onclick=letter;$('#crt').onclick=certificate;const c2=$('#crt2');c2&&(c2.onclick=certificate);
+ $('#mix').onclick=()=>quiz(-1);const pxh=$('#pxh');pxh&&(pxh.onclick=()=>pastList(SUBJ));$('#cont').onclick=()=>{const la=store.last;if(la&&L[la.i]&&la.k<L[la.i].slides.length)lesson(la.i,la.k);else lesson(ni,0);};$('#lt').onclick=letter;$('#crt').onclick=certificate;const c2=$('#crt2');c2&&(c2.onclick=certificate);
  $('#rpl').onclick=()=>{store.introDone=0;save();splash(true);};
  if(L.every((_,i)=>store['p'+i]>=1)&&!store.certShown){store.certShown=1;save();setTimeout(certificate,600);}
  window.scrollTo(0,0);}
@@ -3529,7 +3580,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 function route(){const h=location.hash.slice(1);let m;
  if((m=/^l(\d+)$/.exec(h))&&L[m[1]-1])lesson(m[1]-1,0);else if((m=/^q(\d+)$/.exec(h))&&L[m[1]-1])quiz(m[1]-1);else if((m=/^g(\d+)$/.exec(h))&&L[m[1]-1])guide(m[1]-1);else if(h==='all')quiz(-1);
  else if((m=/^lab-(\w+)$/.exec(h))&&LABS.some(x=>x[0]===m[1]))lab(m[1]);else if((m=/^pod-(u[12])$/.exec(h)))pod(m[1]);
- else if((m=/^r-(\w+)-(\w+)-(\d+)$/.exec(h))&&SUBS[m[1]])reader(m[1],m[2],+m[3]);else if((m=/^t-(\w+)$/.exec(h))&&SUBS[m[1]])taskPage(m[1]);else if({lab:1,cards:1,tutor:1,map:1,match:1,exam:1,mis:1,pod:1,plan:1,subs:1,vocab:1}[h])go(h);else home();}
+ else if((m=/^r-(\w+)-(\w+)-(\d+)$/.exec(h))&&SUBS[m[1]])reader(m[1],m[2],+m[3]);else if((m=/^t-(\w+)$/.exec(h))&&SUBS[m[1]])taskPage(m[1]);else if((m=/^pr-(\w+)-(\d+)$/.exec(h))&&PX[m[1]])pastReader(m[1],+m[2]);else if((m=/^px-(\w+)$/.exec(h))&&PX[m[1]])pastList(m[1]);else if(h==='px')pastList();else if({lab:1,cards:1,tutor:1,map:1,match:1,exam:1,mis:1,pod:1,plan:1,subs:1,vocab:1}[h])go(h);else home();}
 document.addEventListener('keydown',e=>{if(nav.hidden)return;if(e.key==='ArrowLeft'){const b=$('#nx')||$('#nq');b&&b.click();}if(e.key==='ArrowRight'){const b=$('#pv');b&&b.click();}});
 addEventListener('hashchange',route);
 document.getElementById('stg').onclick=settings;
