@@ -2680,7 +2680,7 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
   const slots=[];const cnt={};
   const live=Object.keys(SUBS).filter(s=>{const e=examDate(s)||(SUBS[s].wk?'2026-12-08':null);return e&&e>k;});
   for(let i=0;i<cap;i++){let best=null,bs=-1;
-   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl)*((FP&&FP.w&&FP.w[s])||1)*(dl<=3?1:(({math:100,chem:80,phys:80,arab:80,eng:80,arabW:80,engW:80,bio:60,geo:60,isl:40})[s]||40)/80);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
+   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl)*((FP&&FP.w&&FP.w[s])||1);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
    if(!best)break;cnt[best]=(cnt[best]||0)+1;const o=SUBS[best];let label,act;
    if(rem[best]>(o.k==='task'?0:2)){const n=cur[best]++;
     if(o.k==='app'){const st=subStore(best);const ord=priOrder(best).filter(x=>!(st['p'+x[0]]>=1));const it=ord[Math.min(n,ord.length-1)]||[units(best).next,null];const li=it[0];label=`درس ${ar(li+1)}: ${APPL(best)[li].t}${it[1]?` · ⭐ ${ar(it[1])}٪ من الامتحان`:''}`;act={li};}
