@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عالم جاسم</title><meta name="theme-color" content="#0B1530">
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0B1530;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:18px}</style>
+</head><body><div id="m">جاري فتح آخر نسخة…</div>
+<script>
+(async()=>{
+ const base=s=>`https://raw.githack.com/jasskwty/QD/${s}/jassim/index.html`+location.hash;
+ let last=null;try{last=localStorage.getItem('j_lastsha')}catch(e){}
+ try{
+  const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch('https://api.github.com/repos/jasskwty/QD/commits/claude/same-presentation-yye3w4',{signal:ctl.signal,cache:'no-store'});
+  if(!r.ok)throw 0;const sha=(await r.json()).sha;if(!sha)throw 0;
+  try{localStorage.setItem('j_lastsha',sha)}catch(e){}
+  location.replace(base(sha));
+ }catch(e){
+  if(last)location.replace(base(last));
+  else document.getElementById('m').textContent='ما قدرت أفتح الموقع، تأكد من الإنترنت وحاول مرة ثانية.';
+ }
+})();
+</script></body></html>
