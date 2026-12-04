@@ -70,6 +70,13 @@ th{color:var(--dim);font-weight:600}
 .k{font-weight:700}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.lines{margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.ln{position:relative;cursor:pointer;border-top:1px dashed #d9e4d6}
+.ln:first-child{border-top:0}
+.ln img{display:block;width:100%;height:auto}
+.ln.s0 img{filter:blur(7px);opacity:.5}
+.ln.s0::after{content:"سمّع… (اضغط للتلميح)";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0F5C4A;font-size:14px;font-weight:700}
+.ln.s1::after{content:"";position:absolute;top:0;bottom:0;left:0;width:72%;background:#eef3ea}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 </style>
 </head>
@@ -89,7 +96,7 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 <section id="s-start">
 <div class="card tip">
 <h3>نفَس عميق يا جاسم 🌿</h3>
-<div>حفظك ممتاز، وهذا وحده نص الامتحان تقريبًا. الباقي أسئلة قصيرة مكررة، وكلها في هذه الصفحة. راجعها بهدوء وأنت جاهز بإذن الله.</div>
+<div>الحفظ عليه <b>٥٠ من ٦٠</b>، فهو الأولوية. المطلوب نحو ٣١ آية (٣١ سطرًا في المصحف)، وأنت سريع الحفظ، فيومان يكفيانك بإذن الله. الأسئلة الباقية قصيرة ومكررة وكلها هنا.</div>
 </div>
 
 <div class="card">
@@ -103,12 +110,13 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 </div>
 
 <div class="card">
-<h3>خطة خفيفة لليومين</h3>
+<h3>خطة اليومين</h3>
 <ol>
-<li><span class="k">اليوم:</span> سمّع كل مقطع من تبويب «الآيات» (غطِّ الصورة وسمّع، ثم اكشف وصحّح). بعدها اقرأ «المذكرة الثانية» كاملة.</li>
-<li><span class="k">السبت:</span> «التجويد بسرعة» + «المعاني» ثم «اختبر نفسك» حتى تصل ١٠٠٪.</li>
-<li><span class="k">ليلة الامتحان:</span> «التجريبي» مرة واحدة + تسميع سريع للمقاطع. ونم بدري.</li>
+<li><span class="k">الجمعة (اليوم):</span> احفظ الأنعام ١٦٠–١٦٥، ثم الصف ١–٤، ثم الصف ٥–٦. بين كل مقطع والثاني استراحة ١٠ دقائق. وفي آخر اليوم اقرأ «المذكرة الثانية» مرة واحدة.</li>
+<li><span class="k">السبت:</span> سمّع مقاطع الجمعة أولًا، ثم احفظ الصف ٧–٩، ثم ١٠–١٣، ثم ١٤. بعدها «التجويد بسرعة» و«اختبر نفسك».</li>
+<li><span class="k">ليلة الامتحان:</span> سمّع المقاطع الستة كلها مرة واحدة متصلة، وحل «التجريبي». ونم بدري، فالنوم يثبّت الحفظ.</li>
 </ol>
+<div class="dim">الأولوية للمقاطع التي جاءت في التجريبي (الأنعام ١٦٤–١٦٥، الصف ١–٤، ٥–٦، ١٤)، لكن الامتحان الحقيقي قد يختار غيرها، فاحفظ الكل.</div>
 <div class="dim">انتبه في الكتابة: الرسم العثماني مو مطلوب، لكن انتبه للكلمات اللي تتلخبط عادة: «خلائف»، «يبلوكم»، «آتاكم»، «بنيان مرصوص»، «مصدقًا»، «بالبينات»، «ليطفئوا»، «متم نوره»، «تنجيكم»، «مساكن طيبة»، «الحواريين».</div>
 </div>
 
@@ -117,7 +125,14 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 
 <!-- ============ الآيات ============ -->
 <section id="s-ayat">
-<div class="card tip">طريقة التسميع: اضغط «غطِّ وسمّع»، سمّع المقطع بصوتك أو اكتبه على ورقة، ثم اضغط على الصورة لتكشفها وتصحّح. إذا خلصت اضغط «سمّعتها ✓».</div>
+<div class="card tip"><b>طريقة الحفظ السريع (سطرًا سطرًا):</b>
+<ol>
+<li>اقرأ السطر الأول ٣ مرات بصوت مسموع.</li>
+<li>اضغط عليه ليتغطى، وسمّعه. إذا علّقت اضغط مرة لتظهر بدايته فقط (تلميح)، ومرة ثانية ليظهر كاملًا.</li>
+<li>انتقل للسطر الثاني بنفس الطريقة، ثم سمّع السطرين معًا متصلين. وهكذا: كل سطر جديد تربطه بما قبله.</li>
+<li>في الآخر اضغط «غطِّ الكل» وسمّع المقطع كاملًا. إذا مرّ بلا خطأ اضغط «حفظتها ✓».</li>
+</ol>
+<div class="dim">الامتحان كتابة، فجرّب تكتب المقطع على ورقة مرة واحدة على الأقل، وانتبه للكلمات التي تخطئ فيها.</div></div>
 <div id="ayat"></div>
 <div class="card"><b>تقدّمك في التسميع</b><div class="prog"><i id="ayp"></i></div><div class="dim" id="ayt"></div></div>
 </section>
@@ -209,7 +224,7 @@ const store={get(k,d){try{const v=localStorage.getItem('qr_'+k);return v==null?d
 
 /* countdown */
 (function(){const ex=new Date(2026,11,6);const t=new Date();t.setHours(0,0,0,0);const d=Math.round((ex-t)/864e5);
-$('#cd').textContent=d>1?`الامتحان: الأحد · باقي ${ar(d)} أيام`:d===1?'الامتحان: بكرة الأحد 💪':d===0?'الامتحان اليوم، بالتوفيق 🤍':'الامتحان: الأحد';})();
+$('#cd').textContent=d>1?`الامتحان: الأحد الساعة ١٠ الصبح · باقي ${ar(d)} أيام`:d===1?'الامتحان: بكرة الأحد الساعة ١٠ الصبح 💪':d===0?'الامتحان اليوم، بالتوفيق 🤍':'الامتحان: الأحد الساعة ١٠ الصبح';})();
 
 /* tabs */
 const TABS=[['s-start','ابدأ هنا'],['s-ayat','الآيات'],['s-memo','المذكرة الثانية'],['s-trial','التجريبي'],['s-taj','التجويد بسرعة'],['s-mean','المعاني'],['s-quiz','اختبر نفسك']];
@@ -219,22 +234,23 @@ $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){show(b.dataset.t);
 
 /* ---------- الآيات ---------- */
 const AY=[
- {id:'anam',t:'سورة الأنعام ١٦٠–١٦٥',img:'qr/v-anam.png',s:'«مَن جاءَ بالحسنةِ فلهُ عشرُ أمثالِها…»',e:'«…إنّ ربّك سريعُ العقابِ وإنّه لغفورٌ رحيم»',x:'في التجريبي جاء: من «قل أغيرَ اللهِ أبغي ربًّا» (١٦٤) إلى «وإنّه لغفورٌ رحيم» (١٦٥).'},
- {id:'s14',t:'سورة الصف ١–٤',img:'qr/v-saff1-4.png',s:'«سبّحَ للهِ ما في السماواتِ وما في الأرض…»',e:'«…كأنّهم بنيانٌ مرصوص»',x:'جاء في التجريبي. الصورة من المذكرة الشاملة لأن المذكرة الثانية لم تضع هذا المقطع.'},
- {id:'s56',t:'سورة الصف ٥–٦',img:'qr/v-saff56.png',s:'«وإذ قالَ موسى لقومِهِ يا قومِ لمَ تؤذونَني…»',e:'«…قالوا هذا سحرٌ مبين»',x:'جاء في التجريبي.'},
- {id:'s79',t:'سورة الصف ٧–٩',img:'qr/v-saff79.png',s:'«ومن أظلمُ ممّن افترى على اللهِ الكذب…»',e:'«…ولو كرهَ المشركون»',x:'انتبه: آية ٨ تنتهي «ولو كره الكافرون» وآية ٩ تنتهي «ولو كره المشركون».'},
- {id:'s1013',t:'سورة الصف ١٠–١٣',img:'qr/v-saff1013.png',s:'«يا أيّها الذين آمنوا هل أدلّكم على تجارةٍ…»',e:'«…وبشّرِ المؤمنين»',x:''},
- {id:'s1414',t:'سورة الصف ١٤',img:'qr/v-saff14.png',s:'«يا أيّها الذين آمنوا كونوا أنصارَ الله…»',e:'«…فأصبحوا ظاهرين»',x:'جاء في التجريبي.'}
+ {id:'anam',ln:'v-anam',tr:1,t:'سورة الأنعام ١٦٠–١٦٥',img:'qr/v-anam.png',s:'«مَن جاءَ بالحسنةِ فلهُ عشرُ أمثالِها…»',e:'«…إنّ ربّك سريعُ العقابِ وإنّه لغفورٌ رحيم»',x:'في التجريبي جاء: من «قل أغيرَ اللهِ أبغي ربًّا» (١٦٤) إلى «وإنّه لغفورٌ رحيم» (١٦٥).'},
+ {id:'s14',ln:'v-saff1-4',tr:1,t:'سورة الصف ١–٤',img:'qr/v-saff1-4.png',s:'«سبّحَ للهِ ما في السماواتِ وما في الأرض…»',e:'«…كأنّهم بنيانٌ مرصوص»',x:'الصورة من المذكرة الشاملة لأن المذكرة الثانية لم تضع هذا المقطع.'},
+ {id:'s56',ln:'v-saff56',tr:1,t:'سورة الصف ٥–٦',img:'qr/v-saff56.png',s:'«وإذ قالَ موسى لقومِهِ يا قومِ لمَ تؤذونَني…»',e:'«…قالوا هذا سحرٌ مبين»',x:''},
+ {id:'s79',ln:'v-saff79',t:'سورة الصف ٧–٩',img:'qr/v-saff79.png',s:'«ومن أظلمُ ممّن افترى على اللهِ الكذب…»',e:'«…ولو كرهَ المشركون»',x:'انتبه: آية ٨ تنتهي «ولو كره الكافرون» وآية ٩ تنتهي «ولو كره المشركون».'},
+ {id:'s1013',ln:'v-saff1013',t:'سورة الصف ١٠–١٣',img:'qr/v-saff1013.png',s:'«يا أيّها الذين آمنوا هل أدلّكم على تجارةٍ…»',e:'«…وبشّرِ المؤمنين»',x:''},
+ {id:'s1414',ln:'v-saff14',tr:1,t:'سورة الصف ١٤',img:'qr/v-saff14.png',s:'«يا أيّها الذين آمنوا كونوا أنصارَ الله…»',e:'«…فأصبحوا ظاهرين»',x:''}
 ];
+const LN={"v-anam": ["v-anam-1.png", "v-anam-2.png", "v-anam-3.png", "v-anam-4.png", "v-anam-5.png", "v-anam-6.png", "v-anam-7.png", "v-anam-8.png", "v-anam-9.png"], "v-saff1-4": ["v-saff1-4-1.png", "v-saff1-4-2.png", "v-saff1-4-3.png", "v-saff1-4-4.png", "v-saff1-4-5.png"], "v-saff56": ["v-saff56-1.png", "v-saff56-2.png", "v-saff56-3.png", "v-saff56-4.png", "v-saff56-5.png"], "v-saff79": ["v-saff79-1.png", "v-saff79-2.png", "v-saff79-3.png", "v-saff79-4.png"], "v-saff1013": ["v-saff1013-1.png", "v-saff1013-2.png", "v-saff1013-3.png", "v-saff1013-4.png", "v-saff1013-5.png"], "v-saff14": ["v-saff14-1.png", "v-saff14-2.png", "v-saff14-3.png"]};
 function paintAy(){const done=store.get('ay',{});
- $('#ayat').innerHTML=AY.map(a=>`<div class="card" id="ay-${a.id}"><h3>${a.t}</h3>
+ $('#ayat').innerHTML=AY.map(a=>`<div class="card" id="ay-${a.id}"><h3>${a.t}${a.tr?' <span class="pill">جاء في التجريبي</span>':''}</h3>
  <div class="dim">يبدأ: ${a.s}<br>ينتهي: ${a.e}</div>${a.x?`<div class="dim" style="color:var(--gold)">${a.x}</div>`:''}
- <div class="vimg" data-v="${a.id}"><img src="${a.img}" alt="آيات ${a.t}" loading="lazy"></div>
- <div class="row"><button class="btn" data-hide="${a.id}">غطِّ وسمّع</button><button class="btn ${done[a.id]?'done':''}" data-done="${a.id}">${done[a.id]?'سمّعتها ✓':'سمّعتها؟'}</button></div></div>`).join('');
+ <div class="lines" data-a="${a.id}">${LN[a.ln].map((f,k)=>`<div class="ln s2" data-k="${k}"><img src="qr/${f}" alt="سطر ${k+1}" loading="lazy"></div>`).join('')}</div>
+ <div class="row"><button class="btn" data-all="${a.id}" data-s="0">غطِّ الكل</button><button class="btn" data-all="${a.id}" data-s="2">اكشف الكل</button><button class="btn ${done[a.id]?'done':''}" data-done="${a.id}">${done[a.id]?'حفظتها ✓':'حفظتها؟'}</button></div></div>`).join('');
  const n=AY.filter(a=>done[a.id]).length;$('#ayp').style.width=(n/AY.length*100)+'%';$('#ayt').textContent=`${ar(n)} من ${ar(AY.length)} مقاطع`+(n===AY.length?' · ممتاز! 🌟':'');}
-$('#ayat').onclick=e=>{const h=e.target.closest('[data-hide]'),d=e.target.closest('[data-done]'),v=e.target.closest('.vimg');
- if(h){const el=document.querySelector(`.vimg[data-v="${h.dataset.hide}"]`);el.classList.toggle('hide');h.textContent=el.classList.contains('hide')?'اكشف الآيات':'غطِّ وسمّع';return}
- if(v&&v.classList.contains('hide')){v.classList.remove('hide');const b=document.querySelector(`[data-hide="${v.dataset.v}"]`);if(b)b.textContent='غطِّ وسمّع';return}
+$('#ayat').onclick=e=>{const l=e.target.closest('.ln'),al=e.target.closest('[data-all]'),d=e.target.closest('[data-done]');
+ if(l){const s=+(l.className.match(/s(\d)/)[1]);const ns=s===2?0:s+1;l.className='ln s'+ns;return}
+ if(al){document.querySelectorAll(`.lines[data-a="${al.dataset.all}"] .ln`).forEach(x=>x.className='ln s'+al.dataset.s);return}
  if(d){const s=store.get('ay',{});s[d.dataset.done]=!s[d.dataset.done];store.set('ay',s);paintAy()}};
 paintAy();
 

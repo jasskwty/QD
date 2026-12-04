@@ -489,6 +489,7 @@ html.lite .breath{animation:none}
 .lmr.nx{border:2px solid var(--acc)}.lmr.dn{opacity:.62}.lmy{display:flex;flex-direction:column;gap:2px;min-width:110px}.lmy b{font-size:1.1rem;text-align:right}.lmy small{color:var(--dim);font-size:.8rem}.lmy .lmn{color:var(--acc);font-weight:800}
 .lmb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lmb .ghost2{padding:8px 12px;font-size:.92rem}.lmb .ghost2 small{color:var(--dim);font-weight:600;font-size:.78rem}.lmq{padding:9px 14px!important;font-size:.95rem!important;width:auto!important}.lmq small{font-weight:600;opacity:.85}.lmc{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--dim)}
 .xlk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.xlk a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.xlk b{display:block;font-size:15px}.xlk small{color:var(--dim);font-size:12px}
+.xlk1{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--acc);color:#fff;border-radius:12px;padding:10px;margin:8px 0}
 </style>
 
 </head><body><header class="site" id="hdr"></header>
@@ -2646,8 +2647,9 @@ const SUBS={
  geo:{n:'الجيولوجيا',e:'🌍',k:'app',exam:'2026-12-28',c:'#C2410C'},
  bio:{n:'الأحياء',e:'🧬',k:'app',exam:'2026-12-30',c:'#16A34A'},
  eng:{n:'الإنجليزي',e:'🇬🇧',k:'app',docs:[['eng_bank',10],['eng_words',28]],pps:7,exam:'2026-12-31',c:'#6366F1',note:'الفاينل بدون تعبير وترجمة'},
- arabW:{n:'عربي: تعبير وتلخيص',e:'✍️',k:'task',units:4,exam:'2026-12-07',c:'#D97706',wk:1,write:1,how:'اكتب تعبير أو لخّص نص، وخل المعلم الذكي يصححه لك.'},
- engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:5,exam:'2026-12-09',c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.'}};
+ quran:{n:'القرآن الكريم',e:'📗',k:'task',units:6,exam:'2026-12-06',tm:'10:00',tmn:'الساعة ١٠ الصبح',parts:['احفظ الأنعام ١٦٠–١٦٥','احفظ الصف ١–٤','احفظ الصف ٥–٦','احفظ الصف ٧–٩','احفظ الصف ١٠–١٣','احفظ الصف ١٤ + المذكرة الثانية'],c:'#0F7A5F',how:'امتحان القرآن الأحد ٦ ديسمبر الساعة ١٠ الصبح. احفظ مقطعًا في كل جلسة (٦ مقاطع) من صفحة الحفظ والمراجعة.',link:'quran.html'},
+ arabW:{n:'عربي: تعبير وتلخيص',e:'✍️',k:'task',units:4,exam:'2026-12-07',c:'#D97706',wk:1,write:1,how:'اكتب تعبير أو لخّص نص، وخل المعلم الذكي يصححه لك.',link:'writing.html'},
+ engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:5,exam:'2026-12-09',c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.',link:'writing.html'}};
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const subStore=s=>s===SUBJ?store:rd('j_'+s);
@@ -2669,12 +2671,12 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
   const slots=[];const cnt={};
   const live=Object.keys(SUBS).filter(s=>{const e=examDate(s)||(SUBS[s].wk?'2026-12-08':null);return e&&e>k;});
   for(let i=0;i<cap;i++){let best=null,bs=-1;
-   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):2;if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
+   live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
    if(!best)break;cnt[best]=(cnt[best]||0)+1;const o=SUBS[best];let label,act;
    if(rem[best]>(o.k==='task'?0:2)){const n=cur[best]++;
     if(o.k==='app'){const u=units(best);const li=Math.min(u.next+n,APPL(best).length-1);label=`درس ${ar(li+1)}: ${APPL(best)[li].t}`;act={li};}
     else if(o.k==='pdf'){const u=units(best);const from=u.done+n*o.pps+1;const to=Math.min(u.total,from+o.pps-1);label=`صفحات ${ar(from)}–${ar(to)}`;act={pg:from};}
-    else {label=`جلسة ${ar(units(best).done+n+1)} من ${ar(o.units)}`;act={};}}
+    else {const ui=units(best).done+n;label=o.parts&&o.parts[ui]?o.parts[ui]:`جلسة ${ar(ui+1)} من ${ar(o.units)}`;act={};}}
    else{label=(atDay(examDate(best)||'2026-12-08')-d)/DAY<=1?'مراجعة نهائية + امتحان سابق':'مراجعة + أخطائي + امتحان سابق';act={rev:1};}
    rem[best]--;slots.push({s:best,label,act});}
   days.push({k,d:new Date(d),slots,exams:Object.keys(SUBS).filter(s=>examDate(s)===k)});}
@@ -2780,7 +2782,7 @@ function showBreak(){const s=SS();if(!s.brk)return;let d=$('#brk');if(!d){d=docu
   if($('#qm'))$('#qm').onclick=()=>{const s3=SS();if(s3.brk){s3.brk.end+=10*60000;SSw(s3);toast('زدت ١٠ دقايق للقراءة 📖');draw();}};};
  draw();clearInterval(d._t);d._t=setInterval(draw,1000);}
 /* ---------- study methods per subject: Pomodoro, Blurting, Feynman ---------- */
-const METH={arab:['pomo'],isl:['pomo'],eng:['pomo'],arabW:['pomo'],engW:['pomo'],math:['blurt'],phys:['blurt'],bio:['blurt','fey'],geo:['blurt','fey'],chem:['fey']};
+const METH={arab:['pomo'],isl:['pomo'],eng:['pomo'],quran:['pomo'],arabW:['pomo'],engW:['pomo'],math:['blurt'],phys:['blurt'],bio:['blurt','fey'],geo:['blurt','fey'],chem:['fey']};
 const hasM=(s,m)=>(METH[s]||[]).includes(m);
 const SLEN=s=>hasM(s,'pomo')?25:45;
 const MINFO={pomo:['🍅','بومودورو','٢٥ دقيقة تركيز كامل ← ٥ دقائق راحة. وبعد كل ٤ بومودورو استراحة طويلة مع وردك.'],blurt:['📝','التفريغ (Blurting)','بنهاية الجلسة تكتب كل شي تتذكره بدون ما تفتح الدرس، وبعدين أقارن لك وأطلع اللي نسيته.'],fey:['🧒','فاينمان','بنهاية كل درس تشرحه بكلماتك كأنك تعلّم طفل، وأكشف لك الثغرات عشان ترجع لها.']};
@@ -5862,7 +5864,7 @@ function pastQuiz(s,i){const e=PX[s]&&PX[s].x[i],Qs=typeof PXQ!=='undefined'&&PX
  runQuiz(Q,{title:`📜 امتحان ${lmYr(e[0])}`,nav:'subs',hash:`pq-${s}-${i}`,again:()=>pastQuiz(s,i),review:()=>pastReader(s,e[4]||e[2]),
   done:p=>{const d=rd('j_lmsc');d[s]=d[s]||{};d[s][i]=Math.max(d[s][i]||0,p);wr('j_lmsc',d);if(p>=50){const dn=LMDONE();dn[s]=dn[s]||{};dn[s][i]=1;wr('j_lm',dn);}}});}
 function taskPage(s){stopSay();nav.hidden=true;setH('t-'+s);markNav('subs');const o=SUBS[s];const u=units(s);
- app.innerHTML=`<div class="labhd"><h1>${o.e} ${o.n}</h1><p>${o.how}</p></div><div class="labbox"><div class="state mid">الجلسات المنجزة: ${ar(u.done)} من ${ar(u.total)}</div>
+ app.innerHTML=`<div class="labhd"><h1>${o.e} ${o.n}</h1><p>${o.how}</p></div><div class="labbox"><div class="state mid">الجلسات المنجزة: ${ar(u.done)} من ${ar(u.total)}</div>${o.link?`<a class="xlk1" href="${o.link}">${s==='quran'?'📖 افتح صفحة الحفظ والمراجعة':'✍️ افتح التعابير والترجمات من الامتحانات السابقة'}</a>`:''}
  ${s==='arabW'?`<div class="etp"><b>✍️ الموضوع (اكتب مقال بحدود ١٨ سطر):</b><select id="etp">${ESSAY_TOPICS.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><small>الخطة: مقدمة (٣ أسطر) ← ٣ فقرات عرض (٤ أسطر لكل وحدة، فكرة + مثال/دليل) ← خاتمة تبدأ بـ «وخلاصة القول». كل فقرة بسطر جديد.</small></div>`:''}
  ${o.write?`<textarea id="wt" rows="14" placeholder="${s==='engW'?'Write here...':'اكتب هني... (كل فقرة بسطر جديد)'}" ${s==='engW'?'dir="ltr"':''}></textarea><div class="row">${s==='arabW'?'<button class="big" id="eg">✅ صحح مقالي</button>':''}<button class="aib2" id="wg" hidden>✨ صحح لي بالذكاء</button></div><div id="eo"></div><div id="wo"></div>`:''}
  <button class="big" id="td">✅ خلصت هالجلسة</button></div>`;
@@ -5887,7 +5889,7 @@ function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const
  <div class="wkx"><b>📌 الأسبوع الجاي ما فيه دوام</b><small>الجدول صار ٧ جلسات بالأيام العادية، و٣ جلسات خفيفة بس بأيام الاختبارات (منها الأحد ٦ ديسمبر اختبار القرآن) عشان ترجع تعبان. عربي (تعبير وتلخيص) الاثنين ٧ ديسمبر، وإنجليزي (تعبير وترجمة) الأربعاء ٩ ديسمبر، الساعة ١٠:٠٠–١١:١٥.</small></div>
  <div class="dash" style="grid-template-columns:repeat(3,1fr)"><div class="dc"><div class="fl">⏱️</div><span><b>${ar(Math.round(mins/60*10)/10)} ساعة</b><small>مجموع تركيزك</small></span></div><div class="dc"><div class="fl">✅</div><span><b>${ar(doneToday)} جلسات اليوم</b><small>من ${ar(P[0]?P[0].slots.length:0)}</small></span></div><div class="dc"><div class="fl">🎯</div><span><b>${ar((s.log||[]).length)}</b><small>جلسة من البداية</small></span></div></div>
  <button class="big" id="sgo" style="margin:6px 0 14px">${s.cur?'كمّل جلستك ←':'ابدأ الجلسة الجاية الحين ←'}</button>
- <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}</span>`).join('')}</div>
+ <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}${SUBS[x].tmn?' · '+SUBS[x].tmn:''}</span>`).join('')}</div>
   <div class="pss">${d.slots.map((sl,i)=>`<span class="ps ${j===0&&i<doneToday?'dn':''}" style="--c:${SUBS[sl.s].c}"><i>${SUBS[sl.s].e}</i><b>${SUBS[sl.s].n}</b><small>${esc(sl.label)}</small></span>`).join('')||'<small class="why">راحة 😴</small>'}</div></div>`;}).join('')}</div>`;
  
  $('#sgo').onclick=()=>{const c=SS().cur;if(c)openSlot(c);else startSession(nextSlot());};window.scrollTo(0,0);}
@@ -5993,7 +5995,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&SS().cur&
 
 /* ================= JASSIM PERSONAL LAYER ================= */
 const ME={name:'جاسم',full:'جاسم القناعي',cls:'١١ع/٢'};
-const EXAMS=new Proxy({},{get:(t,k)=>{const s=SUBS[k];if(!s)return undefined;const e=examDate(k);return {d:new Date((e||'2026-12-08')+'T08:00:00+03:00'),n:s.n,e:s.e,day:e?new Date(e+'T12:00:00').toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'}):'حدد التاريخ'};},ownKeys:()=>Object.keys(SUBS).filter(k=>examDate(k)),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
+const EXAMS=new Proxy({},{get:(t,k)=>{const s=SUBS[k];if(!s)return undefined;const e=examDate(k);return {d:new Date((e||'2026-12-08')+'T'+(s.tm||'08:00')+':00+03:00'),n:s.n,e:s.e,day:e?new Date(e+'T12:00:00').toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'}):'حدد التاريخ'};},ownKeys:()=>Object.keys(SUBS).filter(k=>examDate(k)),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
 const OTHER=(()=>{const o=Object.keys(SUBS).filter(k=>k!==SUBJ&&examDate(k)&&examDate(k)>=kd(Date.now())).sort((a,b)=>examDate(a).localeCompare(examDate(b)));return o[0]||'geo';})();
 const MOT=['كل درس تخلصه اليوم، ما راح تحتاج تخاف منه بالامتحان.','مو لازم تكون مثالي، لازم بس تكمّل.','اللي علّم المعلمين بورشة، يقدر يفهم أي درس.','خمس وعشرين دقيقة تركيز أحسن من ثلاث ساعات تشتت.','تعبك الحين، راحتك يوم النتيجة.','ارجع لدفتر الأخطاء، هناك الدرجات المخفية.','درس واحد زيادة اليوم = سؤال مضمون بالامتحان.'];
 function otherStore(){return {};}
