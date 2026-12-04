@@ -2666,6 +2666,13 @@ function pct(s){const u=units(s);return u.total?Math.round(u.done/u.total*100):0
 function capacity(d){const k=kd(d),w=d.getDay();const exams=Object.keys(SUBS).filter(s=>examDate(s)===k);
  if(k==='2026-12-06')return 3;if(k>='2026-12-06')return exams.length?3:7;
  if(exams.length)return 3;return (w===5||w===6)?6:3;}
+/* lesson priority from past official exams: [lessonIndex, share%] */
+const PRI={chem:[[6,25.9],[5,25.9],[1,17.7],[4,14.3],[3,18.7],[0,8.4],[2,15]],
+ phys:[[3,22.1],[4,22.1],[0,21.3],[1,21.3],[5,17],[6,17],[2,9.4],[7,9.2],[8,8.5],[9,13.9]],
+ bio:[[0,25.4],[1,25.4],[4,19.9],[5,19.9],[2,14.4],[3,14.4],[6,30]],
+ geo:[[1,28.9],[2,28.9],[4,20.6],[3,20.4],[5,13.6],[6,10.2],[0,3.6]],
+ math:[[2,12.9],[5,11.8],[6,14.7],[8,11.1],[7,18.6],[9,6.4],[0,2.9],[3,3.2],[4,2.9],[1,0.7]]};
+function priOrder(s){const LL=APPL(s);const pr=PRI[s]||[];const seen=new Set(pr.map(x=>x[0]));return [...pr,...LL.map((_,i)=>[i,null]).filter(x=>!seen.has(x[0]))];}
 function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-31');const rem={},cur={};const days=[];
  Object.keys(SUBS).forEach(s=>{const u=units(s);rem[s]=u.left+(SUBS[s].k==='task'?0:2);cur[s]=0;});
  const sess=rd('j_sess');const doneToday=(sess.log||[]).filter(x=>x.d===kd(Date.now())).length;
@@ -2676,8 +2683,8 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
    live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl)*((FP&&FP.w&&FP.w[s])||1)*(dl<=3?1:(({math:100,chem:80,phys:80,arab:80,eng:80,arabW:80,engW:80,bio:60,geo:60,isl:40})[s]||40)/80);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
    if(!best)break;cnt[best]=(cnt[best]||0)+1;const o=SUBS[best];let label,act;
    if(rem[best]>(o.k==='task'?0:2)){const n=cur[best]++;
-    if(o.k==='app'){const u=units(best);const li=Math.min(u.next+n,APPL(best).length-1);label=`درس ${ar(li+1)}: ${APPL(best)[li].t}`;act={li};}
-    else if(o.k==='pdf'){const u=units(best);const from=u.done+n*o.pps+1;const to=Math.min(u.total,from+o.pps-1);label=`صفحات ${ar(from)}–${ar(to)}`;act={pg:from};}
+    if(o.k==='app'){const st=subStore(best);const ord=priOrder(best).filter(x=>!(st['p'+x[0]]>=1));const it=ord[Math.min(n,ord.length-1)]||[units(best).next,null];const li=it[0];label=`درس ${ar(li+1)}: ${APPL(best)[li].t}${it[1]?` · ⭐ ${ar(it[1])}٪ من الامتحان`:''}`;act={li};}
+    else if(o.k==='pdf'){const u=units(best);const from=u.done+n*o.pps+1;const to=Math.min(u.total,from+o.pps-1);label=`صفحات ${ar(from)}–${ar(to)}`;if(PRI[best]){const it=PRI[best][(u.done/o.pps+n|0)%PRI[best].length];label=`${APPL(best)[it[0]].t} · ⭐ ${ar(it[1])}٪ من الامتحان`;}act={pg:from};}
     else {const ui=units(best).done+n;label=o.parts&&o.parts[ui]?o.parts[ui]:`جلسة ${ar(ui+1)} من ${ar(o.units)}`;act={};}}
    else{label=(atDay(examDate(best)||'2026-12-08')-d)/DAY<=1?'مراجعة نهائية + امتحان سابق':'مراجعة + أخطائي + امتحان سابق';act={rev:1};}
    rem[best]--;slots.push({s:best,label,act});}
