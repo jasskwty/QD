@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مراجعة القرآن</title>
+<meta name="theme-color" content="#0F5C4A">
+<style>
+:root{--bg:#F7F4EE;--card:#FFFFFF;--ink:#1D2320;--dim:#6E7671;--line:#E6E0D4;--acc:#0F7A5F;--acc2:#E7F4EF;--gold:#B7862B;--gold2:#FBF3E2;--ok:#15803D;--okb:#E8F6EC;--bad:#C2410C;--badb:#FDEFE7;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101513;--card:#17201C;--ink:#ECF1EE;--dim:#98A39D;--line:#26322D;--acc:#4CC79F;--acc2:#163028;--gold:#E2B45A;--gold2:#2A2416;--ok:#4ADE80;--okb:#14281B;--bad:#FB923C;--badb:#2D1C12;--sh:none}}
+:root[data-theme="dark"]{--bg:#101513;--card:#17201C;--ink:#ECF1EE;--dim:#98A39D;--line:#26322D;--acc:#4CC79F;--acc2:#163028;--gold:#E2B45A;--gold2:#2A2416;--ok:#4ADE80;--okb:#14281B;--bad:#FB923C;--badb:#2D1C12;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header.top{background:linear-gradient(160deg,#0F5C4A,#0F7A5F 60%,#1F8F6E);color:#fff;padding:22px 16px 18px}
+header.top .wrap{padding-bottom:0}
+.back{color:#D9F2E9;text-decoration:none;font-size:15px}
+h1{margin:6px 0 2px;font-size:26px;line-height:1.35}
+.sub{opacity:.9;font-size:15px}
+.cd{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;font-size:15px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none;padding-top:16px}
+section.on{display:block}
+h2{font-size:21px;margin:18px 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.note{background:var(--gold2);border-color:transparent}
+.tip{background:var(--acc2);border-color:transparent}
+.dim{color:var(--dim);font-size:15px}
+.pill{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:14px;margin-inline-start:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat{background:var(--acc2);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--acc)}
+.stat span{font-size:14px;color:var(--dim)}
+ol,ul{padding-inline-start:22px;margin:6px 0}
+li{margin:3px 0}
+.vimg{position:relative;border-radius:12px;overflow:hidden;background:#fff;margin:8px 0;border:1px solid var(--line)}
+.vimg img{display:block;width:100%;height:auto;transition:filter .25s}
+.vimg.hide img{filter:blur(9px)}
+.vimg.hide::after{content:"اضغط على الصورة لتظهر الآيات";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#0F5C4A;font-weight:700;background:rgba(255,255,255,.35)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--acc);color:#fff}
+.btn.done{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.qa{border-top:1px dashed var(--line);padding:10px 0}
+.qa:first-of-type{border-top:0}
+.q{font-weight:600}
+.a{margin-top:4px;color:var(--acc);display:none}
+.qa.open .a{display:block}
+.rv{font-size:13px;color:var(--dim);border:0;background:none;padding:0 4px;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.qa.open .rv{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;font:inherit;font-size:15px;cursor:pointer}
+.opt.r{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--dim)}
+.qa.ans .why{display:block}
+.tf-t{color:var(--ok);font-weight:700}.tf-f{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.big{font-size:20px;font-weight:700;color:var(--gold)}
+.score{position:sticky;bottom:12px;margin-top:14px;background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.score button{background:#fff;color:var(--acc);border:0;border-radius:10px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer}
+.k{font-weight:700}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="index.html">→ رجوع للموقع</a>
+<h1>مراجعة القرآن الكريم</h1>
+<div class="sub">الصف الحادي عشر · الفصل الأول · الأنعام ١٦٠–١٦٥ وسورة الصف ١–١٤</div>
+<div class="cd" id="cd">الامتحان: الأحد</div>
+</div></header>
+
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap">
+
+<!-- ============ ابدأ هنا ============ -->
+<section id="s-start">
+<div class="card tip">
+<h3>نفَس عميق يا جاسم 🌿</h3>
+<div>حفظك ممتاز، وهذا وحده نص الامتحان تقريبًا. الباقي أسئلة قصيرة مكررة، وكلها في هذه الصفحة. راجعها بهدوء وأنت جاهز بإذن الله.</div>
+</div>
+
+<div class="card">
+<h3>شكل الامتحان <span class="pill">حسب الامتحان التجريبي</span></h3>
+<div class="grid3">
+<div class="stat"><b>٥٠</b><span>الحفظ (٤ مقاطع × ١٢٫٥)</span></div>
+<div class="stat"><b>٥</b><span>التجويد</span></div>
+<div class="stat"><b>٥</b><span>الحقائق والمفاهيم</span></div>
+</div>
+<div class="dim" style="margin-top:8px">المجموع ٦٠. في التجريبي جاء الحفظ: الأنعام ١٦٤–١٦٥، الصف ١–٤، الصف ٥–٦، الصف ١٤. الامتحان الحقيقي قد يختار مقاطع أخرى، فسمّع الكل.</div>
+</div>
+
+<div class="card">
+<h3>خطة خفيفة لليومين</h3>
+<ol>
+<li><span class="k">اليوم:</span> سمّع كل مقطع من تبويب «الآيات» (غطِّ الصورة وسمّع، ثم اكشف وصحّح). بعدها اقرأ «المذكرة الثانية» كاملة.</li>
+<li><span class="k">السبت:</span> «التجويد بسرعة» + «المعاني» ثم «اختبر نفسك» حتى تصل ١٠٠٪.</li>
+<li><span class="k">ليلة الامتحان:</span> «التجريبي» مرة واحدة + تسميع سريع للمقاطع. ونم بدري.</li>
+</ol>
+<div class="dim">انتبه في الكتابة: الرسم العثماني مو مطلوب، لكن انتبه للكلمات اللي تتلخبط عادة: «خلائف»، «يبلوكم»، «آتاكم»، «بنيان مرصوص»، «مصدقًا»، «بالبينات»، «ليطفئوا»، «متم نوره»، «تنجيكم»، «مساكن طيبة»، «الحواريين».</div>
+</div>
+
+<div class="card note"><b>تذكير من المذكرة نفسها:</b> «المراجعة لا تغني عن الكتاب».</div>
+</section>
+
+<!-- ============ الآيات ============ -->
+<section id="s-ayat">
+<div class="card tip">طريقة التسميع: اضغط «غطِّ وسمّع»، سمّع المقطع بصوتك أو اكتبه على ورقة، ثم اضغط على الصورة لتكشفها وتصحّح. إذا خلصت اضغط «سمّعتها ✓».</div>
+<div id="ayat"></div>
+<div class="card"><b>تقدّمك في التسميع</b><div class="prog"><i id="ayp"></i></div><div class="dim" id="ayt"></div></div>
+</section>
+
+<!-- ============ المذكرة الثانية ============ -->
+<section id="s-memo">
+<div class="card tip">هذه <b>«مراجعة امتحان القرآن الكريم للصف الحادي عشر»</b> كاملة، كل سؤال فيها. فكّر بالجواب أولًا ثم اضغط «اكشف».
+<div class="row" style="margin-top:8px"><button class="btn" data-openall="s-memo">اكشف الكل</button><button class="btn" data-closeall="s-memo">أخفِ الكل</button></div></div>
+<div id="memo"></div>
+</section>
+
+<!-- ============ التجريبي ============ -->
+<section id="s-trial">
+<div class="card tip">الامتحان التجريبي (مدرسة التميّز النموذجية ٢٠٢٦–٢٠٢٧) مع نموذج إجابته.
+<div class="row" style="margin-top:8px"><button class="btn" data-openall="s-trial">اكشف الكل</button><button class="btn" data-closeall="s-trial">أخفِ الكل</button></div></div>
+<div id="trial"></div>
+</section>
+
+<!-- ============ التجويد ============ -->
+<section id="s-taj">
+<div class="card">
+<h3>مخارج الحروف: <span class="big">١٧</span> مخرجًا في <span class="big">٥</span> أعضاء</h3>
+<table>
+<tr><th>العضو</th><th>ما يخرج منه</th></tr>
+<tr><td><b>١. الجوف</b><div class="dim">الخلاء الداخل في الفم والحلق</div></td><td>حروف المد الثلاثة (ا، و، ي) وتسمى <b>جوفية / هوائية</b></td></tr>
+<tr><td><b>٢. الحلق</b></td><td>أقصاه: الهمزة والهاء · وسطه: العين والحاء · <b>أدناه: الغين والخاء</b></td></tr>
+<tr><td><b>٣. اللسان</b><div class="dim">١٠ مخارج، ١٨ حرفًا</div></td><td>ق، ك (لهويتان) · ج ش ي (وسط اللسان) · ض (حافة اللسان) · <b>ل ن ر (ذلقية)</b> · ط د ت (نطعية) · ص ز س (أسلية) · ظ ذ ث (لثوية)</td></tr>
+<tr><td><b>٤. الشفتان</b></td><td>الفاء، ثم <b>الباء</b> والميم والواو (شفوية)</td></tr>
+<tr><td><b>٥. الخيشوم</b></td><td>الغُنّة</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>القلقلة</h3>
+<ul>
+<li><b>تعريفها:</b> اضطراب يحدث في مخرج الحرف عند النطق به ساكنًا حتى يُسمع له نبرة قوية.</li>
+<li><b>حروفها خمسة:</b> «قطب جد» (ق ط ب ج د).</li>
+<li><b>سببها:</b> ما في حروفها من جهر وشدة.</li>
+<li><b>متى؟</b> إذا كان الحرف ساكنًا أصلًا أو ساكنًا بسبب الوقف.</li>
+<li><b>مرتبتان:</b> صغرى (وسط الكلمة، ساكن غير موقوف عليه، مثل: أفتطمعون) · كبرى (آخر الكلمة عند الوقف، وأقواها في المشدد مثل: الحقّ، أحد).</li>
+<li><b>كيفيتها:</b> المذهب المختار وعليه العمل أنها تميل إلى الفتح مطلقًا.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>التفخيم والترقيق</h3>
+<ul>
+<li><b>التفخيم:</b> تسمين صوت الحرف عند النطق به حتى يمتلئ الفم بصداه.</li>
+<li><b>الترقيق:</b> تنحيف صوت الحرف عند النطق به فلا يمتلئ الفم بصداه.</li>
+<li><b>تفخم دائمًا:</b> حروف الاستعلاء <b>السبعة</b> «خص ضغط قظ». أقواها حروف الإطباق (ص ض ط ظ)، وأعلاها الطاء وأدناها الخاء.</li>
+<li><b>ترقق دائمًا:</b> باقي الحروف (١٩ حرفًا) ما عدا الألف واللام والراء.</li>
+<li><b>لها وجهان:</b> الألف، واللام (في لفظ الجلالة فقط)، والراء.</li>
+<li><b>الألف:</b> تفخم بعد حرف مفخم (الضالين، طاغين)، وترقق بعد حرف مرقق.</li>
+<li><b>لام لفظ الجلالة:</b> تفخم بعد فتح أو ضم (عبدُ الله، إنَّ الله) · وترقق بعد كسر (بِالله، اتقِ الله).</li>
+<li><b>مراتب التفخيم الخمس:</b> المفتوح بعده ألف (طائف) ← المفتوح بلا ألف (غير) ← المضموم (ضُربت) ← الساكن (فاصْبر) ← المكسور (خِتامه).</li>
+</ul>
+</div>
+
+<div class="card tip">
+<h3>جمل تحفظها بالحرف</h3>
+<ul>
+<li><b>المخرج:</b> محل خروج الحرف وتمييزه عن غيره.</li>
+<li><b>الجوف:</b> الخلاء الداخل في الفم والحلق.</li>
+<li>مخارج الحروف ١٧ · أعضاؤها ٥ · الاستعلاء ٧ · القلقلة ٥.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ المعاني ============ -->
+<section id="s-mean">
+<div class="card tip">أهم المعاني والإرشادات من المذكرة الكبيرة، مقطعًا مقطعًا.</div>
+<div id="mean"></div>
+</section>
+
+<!-- ============ اختبر نفسك ============ -->
+<section id="s-quiz">
+<div class="card tip">كل أسئلة الاختيار والصح والخطأ من المذكرة الثانية والتجريبي، مع أسئلة معانٍ. اختر الجواب وسترى التصحيح فورًا.</div>
+<div id="quiz"></div>
+<div class="score"><span id="sc">٠ / ٠</span><button id="qreset">ابدأ من جديد</button></div>
+</section>
+
+<footer>بالتوفيق يا جاسم · المصدر: مذكرة «مراجعة امتحان القرآن»، الامتحان التجريبي، ومذكرة القرآن الشاملة</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const store={get(k,d){try{const v=localStorage.getItem('qr_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('qr_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* countdown */
+(function(){const ex=new Date(2026,11,6);const t=new Date();t.setHours(0,0,0,0);const d=Math.round((ex-t)/864e5);
+$('#cd').textContent=d>1?`الامتحان: الأحد · باقي ${ar(d)} أيام`:d===1?'الامتحان: بكرة الأحد 💪':d===0?'الامتحان اليوم، بالتوفيق 🤍':'الامتحان: الأحد';})();
+
+/* tabs */
+const TABS=[['s-start','ابدأ هنا'],['s-ayat','الآيات'],['s-memo','المذكرة الثانية'],['s-trial','التجريبي'],['s-taj','التجويد بسرعة'],['s-mean','المعاني'],['s-quiz','اختبر نفسك']];
+$('#tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" data-t="${id}">${n}</button>`).join('');
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));store.set('tab',id);}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){show(b.dataset.t);window.scrollTo({top:0})}};
+
+/* ---------- الآيات ---------- */
+const AY=[
+ {id:'anam',t:'سورة الأنعام ١٦٠–١٦٥',img:'qr/v-anam.png',s:'«مَن جاءَ بالحسنةِ فلهُ عشرُ أمثالِها…»',e:'«…إنّ ربّك سريعُ العقابِ وإنّه لغفورٌ رحيم»',x:'في التجريبي جاء: من «قل أغيرَ اللهِ أبغي ربًّا» (١٦٤) إلى «وإنّه لغفورٌ رحيم» (١٦٥).'},
+ {id:'s14',t:'سورة الصف ١–٤',img:'qr/v-saff1-4.png',s:'«سبّحَ للهِ ما في السماواتِ وما في الأرض…»',e:'«…كأنّهم بنيانٌ مرصوص»',x:'جاء في التجريبي. الصورة من المذكرة الشاملة لأن المذكرة الثانية لم تضع هذا المقطع.'},
+ {id:'s56',t:'سورة الصف ٥–٦',img:'qr/v-saff56.png',s:'«وإذ قالَ موسى لقومِهِ يا قومِ لمَ تؤذونَني…»',e:'«…قالوا هذا سحرٌ مبين»',x:'جاء في التجريبي.'},
+ {id:'s79',t:'سورة الصف ٧–٩',img:'qr/v-saff79.png',s:'«ومن أظلمُ ممّن افترى على اللهِ الكذب…»',e:'«…ولو كرهَ المشركون»',x:'انتبه: آية ٨ تنتهي «ولو كره الكافرون» وآية ٩ تنتهي «ولو كره المشركون».'},
+ {id:'s1013',t:'سورة الصف ١٠–١٣',img:'qr/v-saff1013.png',s:'«يا أيّها الذين آمنوا هل أدلّكم على تجارةٍ…»',e:'«…وبشّرِ المؤمنين»',x:''},
+ {id:'s1414',t:'سورة الصف ١٤',img:'qr/v-saff14.png',s:'«يا أيّها الذين آمنوا كونوا أنصارَ الله…»',e:'«…فأصبحوا ظاهرين»',x:'جاء في التجريبي.'}
+];
+function paintAy(){const done=store.get('ay',{});
+ $('#ayat').innerHTML=AY.map(a=>`<div class="card" id="ay-${a.id}"><h3>${a.t}</h3>
+ <div class="dim">يبدأ: ${a.s}<br>ينتهي: ${a.e}</div>${a.x?`<div class="dim" style="color:var(--gold)">${a.x}</div>`:''}
+ <div class="vimg" data-v="${a.id}"><img src="${a.img}" alt="آيات ${a.t}" loading="lazy"></div>
+ <div class="row"><button class="btn" data-hide="${a.id}">غطِّ وسمّع</button><button class="btn ${done[a.id]?'done':''}" data-done="${a.id}">${done[a.id]?'سمّعتها ✓':'سمّعتها؟'}</button></div></div>`).join('');
+ const n=AY.filter(a=>done[a.id]).length;$('#ayp').style.width=(n/AY.length*100)+'%';$('#ayt').textContent=`${ar(n)} من ${ar(AY.length)} مقاطع`+(n===AY.length?' · ممتاز! 🌟':'');}
+$('#ayat').onclick=e=>{const h=e.target.closest('[data-hide]'),d=e.target.closest('[data-done]'),v=e.target.closest('.vimg');
+ if(h){const el=document.querySelector(`.vimg[data-v="${h.dataset.hide}"]`);el.classList.toggle('hide');h.textContent=el.classList.contains('hide')?'اكشف الآيات':'غطِّ وسمّع';return}
+ if(v&&v.classList.contains('hide')){v.classList.remove('hide');const b=document.querySelector(`[data-hide="${v.dataset.v}"]`);if(b)b.textContent='غطِّ وسمّع';return}
+ if(d){const s=store.get('ay',{});s[d.dataset.done]=!s[d.dataset.done];store.set('ay',s);paintAy()}};
+paintAy();
+
+/* ---------- Q&A blocks ---------- */
+const T='<span class="tf-t">✓ صح</span>',F='<span class="tf-f">✗ خطأ</span>';
+function qa(q,a){return `<div class="qa"><div class="q">${q} <button class="rv">اكشف</button></div><div class="a">${a}</div></div>`}
+function block(title,items,pre){return `<div class="card"><h3>${title}</h3>${pre?`<div class="dim">${pre}</div>`:''}${items.map(x=>qa(x[0],x[1])).join('')}</div>`}
+
+const MEMO=[
+ ['المصطلحات','',[
+  ['التفخيم','تسمين صوت الحرف عند النطق به حتى يمتلئ الفم بصداه.'],
+  ['الترقيق','تنحيف صوت الحرف عند النطق به فلا يمتلئ الفم بصداه.'],
+  ['القلقلة','اضطراب يحدث في مخرج الحرف عند النطق به ساكنًا حتى يُسمع له نبرة قوية.'],
+  ['المخرج','محل خروج الحرف وتمييزه عن غيره.'],
+  ['الجوف','الخلاء الداخل في الفم والحلق.']]],
+ ['اختر الإجابة الصحيحة (تجويد)','',[
+  ['١. تسمى حروف المد الثلاثة (و، ا، ي): <span class="dim">(ذلقية · جوفية · حلقية · نطعية)</span>','جوفية'],
+  ['٢. من الحروف التي تخرج من الشفتين: <span class="dim">(النون · الباء · الدال · القاف)</span>','الباء'],
+  ['٣. «خص ضغط قظ» تسمى حروف: <span class="dim">(الإطباق · المد · القلقلة · الاستعلاء)</span>','الاستعلاء'],
+  ['٤. تسمى (اللام والنون والراء) حروفًا: <span class="dim">(نطعية · ذلقية · جوفية · حلقية)</span>','ذلقية'],
+  ['٥. «قطب جد» تسمى حروف: <span class="dim">(القلقلة · المد · الإطباق · الاستعلاء)</span>','القلقلة']]],
+ ['صحّح ما تحته خط','',[
+  ['١. مخارج الحروف <u>١٩</u> مخرجًا.','<b>١٧</b> مخرجًا'],
+  ['٢. الألف من الحروف التي يجوز فيها <u>التفخيم</u>.','<b>التفخيم والترقيق</b>'],
+  ['٣. «خص ضغط قظ» هي حروف الاستعلاء <u>الستة</u>.','<b>السبعة</b>'],
+  ['٤. القلقلة تكون في <u>سبعة</u> أحرف.','<b>خمسة</b>'],
+  ['٥. مخرج حرف الميم هو <u>الحلق</u>.','<b>الشفتان</b>']]],
+ ['لمخارج الحروف خمسة أعضاء، عدّدها','',[
+  ['ما هي الأعضاء الخمسة؟','١. الجوف ٢. اللسان ٣. الشفتان ٤. الخيشوم ٥. الحلق']]],
+ ['أكمل الفراغ','',[
+  ['١. كل ما في الكون ..... بحمد الله تعالى.','يسبّح'],
+  ['٢. من معجزات موسى عليه السلام اليد البيضاء و .....','العصا'],
+  ['٣. يجب على ..... القتال في صفوف متراصة لا فرجة فيها.','المجاهدين'],
+  ['٤. من معجزات عيسى عليه السلام ..... وإبراء الأكمه.','إحياء الموتى'],
+  ['٥. أرسل الله رسوله بـ ..... ودين الحق.','الهدى']]],
+ ['اختر الإجابة الصحيحة (حقائق)','',[
+  ['١. ملة إبراهيم عليه السلام: <span class="dim">(اليهودية · النصرانية · الإسلام)</span>','الإسلام'],
+  ['٢. قال تعالى: «يا أيها الذين آمنوا لم تقولون» تتحدث الآية عن صفة من صفات: <span class="dim">(المنافقين · المسلمين · المشركين)</span>','المنافقين'],
+  ['٣. الحواريون هم أنصار: <span class="dim">(عيسى · موسى · محمد)</span>','عيسى عليه السلام']]],
+ ['ضع ✓ أو ✗','',[
+  ['١. مضاعفة الحسنات والسيئات عدلًا من الله تعالى.',F+' · الحسنة تضاعف <b>فضلًا</b>، والسيئة بمثلها <b>عدلًا</b>.'],
+  ['٢. المنافق أشد خطرًا على الإسلام والمسلمين من الكفار.',T],
+  ['٣. الحواريون هم أنصار الرسول ﷺ.',F+' · هم أنصار <b>عيسى</b> عليه السلام.'],
+  ['٤. من أفضل أنواع التجارة الرابحة الإيمان بالله والجهاد في سبيله.',T],
+  ['٥. الدين الإسلامي محفوظ بأمر الله لأنه خاتم الأديان.',T],
+  ['٦. من أعظم الجرائم وأشدها الكذب على الله.',T],
+  ['٧. المقت هو الإسراع في المشي ورفع الصوت.',F+' · المقت: <b>أشد أنواع البغض</b>.'],
+  ['زاغوا معناها: مالوا عن الحق.',T],
+  ['٨. آيات القرآن الكريم لم تربط بين الإيمان والعمل.',F+' · ربطت بينهما: «تؤمنون بالله ورسوله <b>وتجاهدون</b>».'],
+  ['٩. الهداية لا يستحقها الظالمون.',T],
+  ['١٠. من علامات الساعة دعوة عيسى عليه السلام إلى الإسلام.',T]]]
+];
+$('#memo').innerHTML=MEMO.map(([t,p,i])=>block(t,i,p)).join('');
+
+const TRIAL=[
+ ['السؤال الأول: الحفظ (٥٠ درجة، ٤ × ١٢٫٥)','أكمل الآيات:',[
+  ['أ) الأنعام: من «قل أغيرَ الله أبغي ربًّا» …','إلى «وإنّه لغفورٌ رحيم» (الآيتان ١٦٤–١٦٥). سمّعها من تبويب الآيات.'],
+  ['ب) الصف: «سبّح لله ما في السماوات وما في الأرض» …','إلى «كأنهم بنيانٌ مرصوص» (١–٤).'],
+  ['ج) الصف: «وإذ قال موسى لقومه يا قوم لم تؤذونني» …','إلى «قالوا هذا سحرٌ مبين» (٥–٦).'],
+  ['د) الصف: «يا أيها الذين آمنوا كونوا أنصار الله» …','إلى «فأصبحوا ظاهرين» (١٤).']]],
+ ['السؤال الثاني: التجويد (٥ درجات)','أ) اختر الإجابة الصحيحة:',[
+  ['١. يخرج من أدنى الحلق: <span class="dim">(العين والحاء · الهمز والهاء · الغين والخاء)</span>','الغين والخاء'],
+  ['٢. عدد مخارج الحروف: <span class="dim">(سبعة عشر · ثلاثة وثلاثون · واحد وعشرون)</span>','سبعة عشر'],
+  ['٣. تخرج الغنة من: <span class="dim">(الخيشوم · الحلق · الجوف)</span>','الخيشوم'],
+  ['٤. حروف القلقلة مجموعة في: <span class="dim">(فر من لب · قطب جد · لن عمر)</span>','قطب جد'],
+  ['ب) ١. الحروف التي تفخم دائمًا مجموعة في: خص ضغط قظ.',T],
+  ['٢. ترقق لام اسم الجلالة (الله) إذا وقعت بعد فتح أو ضم.',F+' · <b>تفخم</b> بعد الفتح والضم، وترقق بعد الكسر.'],
+  ['٣. محل خروج الحرف وتمييزه عن غيره يسمى بمخرج الحرف.',T],
+  ['٤. تخرج حروف المد الثلاثة من اللسان.',F+' · تخرج من <b>الجوف</b>.'],
+  ['٥. الخلاء الداخل في الفم والحلق يسمى بالجوف.',T],
+  ['٦. تفخم الألف إذا وقعت بعد حرف مفخم.',T]]],
+ ['السؤال الثالث: الحقائق والمفاهيم (٥ درجات)','أ) اختر الإجابة الصحيحة:',[
+  ['١. من رحمة الله بعباده أن جعل الحسنة بـ: <span class="dim">(عشر أمثالها · خمسة أمثالها · سبعة أمثالها)</span>','عشر أمثالها'],
+  ['٢. النبي الذي بشّر بمحمد ﷺ في سورة الصف: <span class="dim">(عيسى · يوسف · سليمان)</span>','عيسى عليه السلام'],
+  ['٣. ملة إبراهيم عليه السلام هي: <span class="dim">(الإسلام · اليهودية · المسيحية)</span>','الإسلام'],
+  ['٤. من معجزات موسى عليه السلام: <span class="dim">(إحياء الموتى · القرآن · العصا)</span>','العصا'],
+  ['ب) ١. من أشد أنواع الظلم: الكذب على الله.',T],
+  ['٢. الإخلاص في التوحيد والعبادة لا يضاعف الحسنات.',F],
+  ['٣. يؤيد الله المؤمنين وينصرهم على أعدائهم.',T],
+  ['٤. الله عز وجل سريع العقاب للعاصي وغفور رحيم للطائع.',T],
+  ['٥. عدالة الله تتجلى يوم القيامة بإعطاء كل إنسان حقه.',T],
+  ['٦. الدين الإسلامي محفوظ بأمر الله لأنه خاتم الأديان.',T]]]
+];
+$('#trial').innerHTML=TRIAL.map(([t,p,i])=>block(t,i,p)).join('');
+
+const MEAN=[
+ ['الأنعام ١٦٠–١٦٥',[
+  ['من جاء بالحسنة فله عشر أمثالها','تضاعف الحسنة عشرًا وقد تصل إلى سبعمائة ضعف <b>فضلًا</b> من الله، والسيئة بمثلها <b>عدلًا</b>.'],
+  ['وهم لا يُظلمون','لا يُنقصون من جزائهم شيئًا.'],
+  ['دينًا قِيَمًا','دينًا مستقيمًا لا عوج فيه.'],
+  ['ملة إبراهيم حنيفًا','دين الحنيفية السمحة، وما كان إبراهيم مشركًا. (ملة إبراهيم = الإسلام)'],
+  ['صلاتي ونسكي ومحياي ومماتي لله','صلاتي وذبحي وحياتي ووفاتي وكل طاعاتي خالصة لله.'],
+  ['ولا تزر وازرة وزر أخرى','لا يحمل أحد ذنب أحد.'],
+  ['فينبئكم','فيخبركم.'],
+  ['خلائف الأرض','خلفًا للأمم السابقة.'],
+  ['ورفع بعضكم فوق بعض درجات','خالف بين أحوالكم في الغنى والفقر والعلم والجهل.'],
+  ['ليبلوكم','ليختبركم فيما أعطاكم.'],
+  ['سريع العقاب… غفور رحيم','شديد العقاب لمن عصاه، غفور رحيم لمن أطاعه.']]],
+ ['الصف ١–٤',[
+  ['نوع السورة وعدد آياتها','مدنية، ١٤ آية.'],
+  ['سبب النزول','قال المسلمون: لو علمنا أحب الأعمال إلى الله لبذلنا فيه أموالنا وأنفسنا، فلما فُرض الجهاد كرهه بعضهم.'],
+  ['سبّح لله','نزّهه وقدّسه ومجّده كل ما في السماوات والأرض.'],
+  ['العزيز · الحكيم','الغالب في ملكه القوي · الذي لا يفعل إلا ما تقتضيه الحكمة.'],
+  ['لِمَ تقولون ما لا تفعلون','لماذا يناقض قولكم فعلكم؟ (استفهام توبيخ)'],
+  ['كبُر مقتًا','المقت: أشد أنواع البغض.'],
+  ['صفًّا','مصفوفين أمام الأعداء.'],
+  ['بنيان مرصوص','ملصق بعضه ببعض لا فرجة فيه.']]],
+ ['الصف ٥–٦',[
+  ['لِمَ تؤذونني','لِمَ تفعلون ما يؤذيني؟ (قالوا عن موسى إنه «آدر» لأنه لم يكن يغتسل معهم)'],
+  ['زاغوا','مالوا عن الحق.'],
+  ['الفاسقين','الخارجين عن طاعة الله.'],
+  ['يا قوم / يا بني إسرائيل','موسى قال «يا قوم» لأنه منهم، وعيسى قال «يا بني إسرائيل» لأنه ليس منهم.'],
+  ['مصدّقًا لما بين يديّ','مؤيدًا ومعترفًا بما نزل قبلي من التوراة.'],
+  ['اسمه أحمد','محمد ﷺ. قال ﷺ: «أنا دعوة أبي إبراهيم وبشارة عيسى».'],
+  ['البيّنات','الحجج والمعجزات الدالة على صدق رسالته.']]],
+ ['الصف ٧–٩',[
+  ['ومن أظلم ممن افترى على الله الكذب','لا أحد أشد ظلمًا منه. (أعظم الجرائم الكذب على الله)'],
+  ['والله لا يهدي القوم الظالمين','لا يوفقهم للهدى بسبب ظلمهم.'],
+  ['نور الله','دين الله وشرعه.'],
+  ['بأفواههم','بطعنهم فيه بالقول إنه سحر وكهانة.'],
+  ['والله متمّ نوره','مظهر دينه وناشره بين العالمين.'],
+  ['الهدى ودين الحق','القرآن والملة الإسلامية.'],
+  ['ليظهره على الدين كله','ليعليه على الأديان كلها.'],
+  ['ترشد الآيات','الدين الإسلامي محفوظ بأمر الله لأنه خاتم الأديان · حرمان الظلمة والكذابين من الهداية · النصر لله ورسله.']]],
+ ['الصف ١٠–١٣ (التجارة الرابحة)',[
+  ['سبب النزول','قال بعض الصحابة: لوددنا أن نعلم أي التجارات أحب إلى الله فنتجر فيها.'],
+  ['هل أدلّكم على تجارة','هل أرشدكم؟ (استفهام للعرض والتشويق)'],
+  ['تنجيكم من عذاب أليم','تخلّصكم من عذاب مؤلم شديد.'],
+  ['التجارة الرابحة','الإيمان بالله ورسوله والجهاد بالمال والنفس.'],
+  ['أنواع الجهاد','جهاد النفس · جهاد مع الخلق بترك الطمع والرحمة بهم · جهاد أعداء الله بالنفس والمال.'],
+  ['يغفر لكم ذنوبكم','يسترها ويمحوها (جواب «تؤمنون… وتجاهدون»).'],
+  ['مساكن طيبة · جنات عدن','جيدة حسنة · جنات إقامة دائمة.'],
+  ['وأخرى تحبونها','النصر على الأعداء وفتح مكة وفارس والروم.'],
+  ['وبشّر المؤمنين','أمر للرسول ﷺ أن يبشرهم.']]],
+ ['الصف ١٤ (أنصار الله)',[
+  ['أنصار الله','أنصار دينه ورسله. (النداء الثاني للمؤمنين في السورة)'],
+  ['الحواريون','أصفياء عيسى عليه السلام وأنصاره، وكانوا اثني عشر رجلًا.'],
+  ['من أنصاري إلى الله','من أعواني لنصر دين الله؟'],
+  ['فأيّدنا','فقوّينا ونصرنا.'],
+  ['عدوّهم','الطائفة الكافرة.'],
+  ['فأصبحوا ظاهرين','صاروا غالبين منتصرين.'],
+  ['ترشد الآية','التربية بالقدوة · يؤيد الله المؤمنين · من علامات الساعة دعوة عيسى إلى الإسلام.']]]
+];
+$('#mean').innerHTML=MEAN.map(([t,i])=>`<div class="card"><h3>${t}</h3><table>${i.map(x=>`<tr><td style="width:38%"><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join('')}</table></div>`).join('');
+
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rv');if(r){r.closest('.qa').classList.add('open');return}
+ const q=e.target.closest('#s-memo .qa .q, #s-trial .qa .q');if(q&&!e.target.closest('.opt')){q.parentElement.classList.toggle('open');return}
+ const o=e.target.closest('[data-openall]');if(o){document.querySelectorAll('#'+o.dataset.openall+' .qa').forEach(x=>x.classList.add('open'));return}
+ const c=e.target.closest('[data-closeall]');if(c){document.querySelectorAll('#'+c.dataset.closeall+' .qa').forEach(x=>x.classList.remove('open'))}
+});
+
+/* ---------- quiz ---------- */
+const TF=['صح ✓','خطأ ✗'];
+const QZ=[
+ ['تسمى حروف المد الثلاثة (و، ا، ي):',['ذلقية','جوفية','حلقية','نطعية'],1],
+ ['من الحروف التي تخرج من الشفتين:',['النون','الباء','الدال','القاف'],1],
+ ['«خص ضغط قظ» تسمى حروف:',['الإطباق','المد','القلقلة','الاستعلاء'],3],
+ ['تسمى (اللام والنون والراء) حروفًا:',['نطعية','ذلقية','جوفية','حلقية'],1],
+ ['«قطب جد» تسمى حروف:',['القلقلة','المد','الإطباق','الاستعلاء'],0],
+ ['يخرج من أدنى الحلق:',['العين والحاء','الهمز والهاء','الغين والخاء'],2],
+ ['عدد مخارج الحروف:',['سبعة عشر','ثلاثة وثلاثون','واحد وعشرون','تسعة عشر'],0],
+ ['عدد أعضاء مخارج الحروف:',['ثلاثة','خمسة','سبعة'],1],
+ ['تخرج الغنة من:',['الخيشوم','الحلق','الجوف'],0],
+ ['حروف القلقلة مجموعة في:',['فر من لب','قطب جد','لن عمر'],1],
+ ['عدد حروف الاستعلاء:',['ستة','سبعة','خمسة'],1],
+ ['مخرج حرف الميم:',['الحلق','اللسان','الشفتان'],2],
+ ['الألف من الحروف التي يجوز فيها:',['التفخيم فقط','الترقيق فقط','التفخيم والترقيق'],2],
+ ['لام لفظ الجلالة في «بِاللهِ»:',['تفخم','ترقق'],1,'ترقق لأنها بعد كسر.'],
+ ['لام لفظ الجلالة في «إنَّ اللهَ»:',['تفخم','ترقق'],0,'تفخم لأنها بعد فتح.'],
+ ['ملة إبراهيم عليه السلام:',['اليهودية','النصرانية','الإسلام'],2],
+ ['«يا أيها الذين آمنوا لم تقولون…» تتحدث عن صفة من صفات:',['المنافقين','المسلمين','المشركين'],0],
+ ['الحواريون هم أنصار:',['عيسى','موسى','محمد ﷺ'],0],
+ ['من رحمة الله بعباده أن جعل الحسنة بـ:',['عشر أمثالها','خمسة أمثالها','سبعة أمثالها'],0],
+ ['النبي الذي بشّر بمحمد ﷺ في سورة الصف:',['عيسى','يوسف','سليمان'],0],
+ ['من معجزات موسى عليه السلام:',['إحياء الموتى','القرآن','العصا'],2],
+ ['من معجزات عيسى عليه السلام:',['العصا','إحياء الموتى وإبراء الأكمه','اليد البيضاء'],1],
+ ['معنى «زاغوا»:',['مالوا عن الحق','هربوا','كذبوا'],0],
+ ['معنى «المقت»:',['الإسراع في المشي','أشد أنواع البغض','رفع الصوت'],1],
+ ['معنى «مرصوص»:',['ملصق لا فرجة فيه','عالٍ مرتفع','قديم'],0],
+ ['معنى «ليبلوكم»:',['ليختبركم','ليعطيكم','ليرفعكم'],0],
+ ['معنى «فأيّدنا»:',['فقوّينا ونصرنا','فأرسلنا','فهدينا'],0],
+ ['المراد بـ«نور الله»:',['الشمس','دين الله وشرعه','الملائكة'],1],
+ ['معنى «ظاهرين»:',['غالبين منتصرين','واضحين','خارجين'],0],
+ ['سورة الصف:',['مكية ١٤ آية','مدنية ١٤ آية','مدنية ١٢ آية'],1],
+ ['مضاعفة الحسنات والسيئات عدلًا من الله تعالى.',TF,1,'الحسنة تضاعف فضلًا، والسيئة بمثلها عدلًا.'],
+ ['المنافق أشد خطرًا على الإسلام والمسلمين من الكفار.',TF,0],
+ ['الحواريون هم أنصار الرسول ﷺ.',TF,1,'هم أنصار عيسى عليه السلام.'],
+ ['من أفضل أنواع التجارة الرابحة الإيمان بالله والجهاد في سبيله.',TF,0],
+ ['الدين الإسلامي محفوظ بأمر الله لأنه خاتم الأديان.',TF,0],
+ ['من أعظم الجرائم وأشدها الكذب على الله.',TF,0],
+ ['المقت هو الإسراع في المشي ورفع الصوت.',TF,1,'المقت أشد أنواع البغض.'],
+ ['آيات القرآن الكريم لم تربط بين الإيمان والعمل.',TF,1,'ربطت: «تؤمنون… وتجاهدون».'],
+ ['الهداية لا يستحقها الظالمون.',TF,0],
+ ['من علامات الساعة دعوة عيسى عليه السلام إلى الإسلام.',TF,0],
+ ['ترقق لام اسم الجلالة إذا وقعت بعد فتح أو ضم.',TF,1,'تفخم بعد الفتح والضم.'],
+ ['تخرج حروف المد الثلاثة من اللسان.',TF,1,'تخرج من الجوف.'],
+ ['محل خروج الحرف وتمييزه عن غيره يسمى المخرج.',TF,0],
+ ['الخلاء الداخل في الفم والحلق يسمى بالجوف.',TF,0],
+ ['تفخم الألف إذا وقعت بعد حرف مفخم.',TF,0],
+ ['الإخلاص في التوحيد والعبادة لا يضاعف الحسنات.',TF,1],
+ ['يؤيد الله المؤمنين وينصرهم على أعدائهم.',TF,0],
+ ['الله سريع العقاب للعاصي وغفور رحيم للطائع.',TF,0],
+ ['عدالة الله تتجلى يوم القيامة بإعطاء كل إنسان حقه.',TF,0]
+];
+let qs={};
+function paintQ(){qs=store.get('qz',{});
+ $('#quiz').innerHTML=QZ.map((x,i)=>{const pick=qs[i];const ans=pick!=null;
+  return `<div class="card qa ${ans?'ans':''}" data-q="${i}"><div class="q">${ar(i+1)}. ${x[0]}</div><div class="opts">${x[1].map((o,j)=>`<button class="opt ${ans&&j===x[2]?'r':''} ${ans&&j===pick&&j!==x[2]?'w':''}" data-o="${j}">${o}</button>`).join('')}</div>${x[3]?`<div class="why">${x[3]}</div>`:''}</div>`}).join('');
+ score();}
+function score(){const n=Object.keys(qs).length,ok=Object.entries(qs).filter(([i,p])=>QZ[i][2]===p).length;
+ $('#sc').textContent=`${ar(ok)} صح من ${ar(n)} · باقي ${ar(QZ.length-n)}`+(n===QZ.length?(ok===n?' · كامل! 🌟':' · راجع الأحمر'):'');}
+$('#quiz').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;const c=o.closest('[data-q]');const i=+c.dataset.q;if(qs[i]!=null)return;
+ qs[i]=+o.dataset.o;store.set('qz',qs);const x=QZ[i];c.classList.add('ans');
+ c.querySelectorAll('.opt').forEach((b,j)=>{if(j===x[2])b.classList.add('r');else if(j===qs[i])b.classList.add('w')});score();};
+$('#qreset').onclick=()=>{store.set('qz',{});paintQ();document.getElementById('s-quiz').scrollIntoView()};
+paintQ();
+
+show(store.get('tab','s-start'));
+</script>
+</body>
+</html>

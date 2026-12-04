@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تعابير وترجمات</title>
+<meta name="theme-color" content="#7A3E0F">
+<style>
+:root{--bg:#F7F4EE;--card:#FFFFFF;--ink:#1D2320;--dim:#6E7671;--line:#E6E0D4;--acc:#0F7A5F;--acc2:#E7F4EF;--gold:#B7862B;--gold2:#FBF3E2;--ok:#15803D;--okb:#E8F6EC;--bad:#C2410C;--badb:#FDEFE7;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101513;--card:#17201C;--ink:#ECF1EE;--dim:#98A39D;--line:#26322D;--acc:#4CC79F;--acc2:#163028;--gold:#E2B45A;--gold2:#2A2416;--ok:#4ADE80;--okb:#14281B;--bad:#FB923C;--badb:#2D1C12;--sh:none}}
+:root[data-theme="dark"]{--bg:#101513;--card:#17201C;--ink:#ECF1EE;--dim:#98A39D;--line:#26322D;--acc:#4CC79F;--acc2:#163028;--gold:#E2B45A;--gold2:#2A2416;--ok:#4ADE80;--okb:#14281B;--bad:#FB923C;--badb:#2D1C12;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header.top{background:linear-gradient(160deg,#7A3E0F,#0F7A5F 60%,#1F8F6E);color:#fff;padding:22px 16px 18px}
+header.top .wrap{padding-bottom:0}
+.back{color:#D9F2E9;text-decoration:none;font-size:15px}
+h1{margin:6px 0 2px;font-size:26px;line-height:1.35}
+.sub{opacity:.9;font-size:15px}
+.cd{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 14px;font-size:15px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none;padding-top:16px}
+section.on{display:block}
+h2{font-size:21px;margin:18px 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.note{background:var(--gold2);border-color:transparent}
+.tip{background:var(--acc2);border-color:transparent}
+.dim{color:var(--dim);font-size:15px}
+.pill{display:inline-block;background:var(--acc2);color:var(--acc);border-radius:999px;padding:1px 10px;font-size:14px;margin-inline-start:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.stat{background:var(--acc2);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:24px;color:var(--acc)}
+.stat span{font-size:14px;color:var(--dim)}
+ol,ul{padding-inline-start:22px;margin:6px 0}
+li{margin:3px 0}
+.vimg{position:relative;border-radius:12px;overflow:hidden;background:#fff;margin:8px 0;border:1px solid var(--line)}
+.vimg img{display:block;width:100%;height:auto;transition:filter .25s}
+.vimg.hide img{filter:blur(9px)}
+.vimg.hide::after{content:"اضغط على الصورة لتظهر الآيات";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A3E0F;font-weight:700;background:rgba(255,255,255,.35)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:10px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--acc);color:#fff}
+.btn.done{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.qa{border-top:1px dashed var(--line);padding:10px 0}
+.qa:first-of-type{border-top:0}
+.q{font-weight:600}
+.a{margin-top:4px;color:var(--acc);display:none}
+.qa.open .a{display:block}
+.rv{font-size:13px;color:var(--dim);border:0;background:none;padding:0 4px;cursor:pointer;font:inherit;font-size:13px;text-decoration:underline}
+.qa.open .rv{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:5px 12px;font:inherit;font-size:15px;cursor:pointer}
+.opt.r{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.w{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--dim)}
+.qa.ans .why{display:block}
+.tf-t{color:var(--ok);font-weight:700}.tf-f{color:var(--bad);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:start;vertical-align:top}
+th{color:var(--dim);font-weight:600}
+.big{font-size:20px;font-weight:700;color:var(--gold)}
+.score{position:sticky;bottom:12px;margin-top:14px;background:var(--acc);color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.score button{background:#fff;color:var(--acc);border:0;border-radius:10px;padding:4px 12px;font:inherit;font-size:15px;cursor:pointer}
+.k{font-weight:700}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
+</style>
+<style>
+header.top{background:linear-gradient(160deg,#7A3E0F,#B45309 60%,#D97706)}
+.en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.ar-t{font-size:17px}
+.tag{display:inline-block;background:var(--gold2);color:var(--gold);border-radius:999px;padding:0 10px;font-size:13px;margin-inline-start:6px}
+.rep{background:var(--badb);color:var(--bad)}
+.mine{border-inline-start:4px solid var(--gold)}
+.passage{background:var(--soft,var(--acc2));border-radius:12px;padding:10px 14px;font-size:16px}
+details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="index.html">→ رجوع للموقع</a>
+<h1>التعابير والتلخيص والترجمة</h1>
+<div class="sub">كل ما جاء في الامتحانات السابقة الموجودة عندك، مع الإجابات النموذجية</div>
+<div class="cd">العربي (تعبير وتلخيص): الاثنين ٧/١٢ · الإنجليزي (تعبير وترجمة): الأربعاء ٩/١٢</div>
+</div></header>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<!-- ===== Arabic summary ===== -->
+<section id="s-ats">
+<div class="card tip"><b>التلخيص (٥ درجات)</b>: «لخّص النص الآتي في حدود الثلث؛ مراعيًا الأسس الفنية اللازمة للتلخيص». هذا هو نص امتحان ٢٠٢٢–٢٠٢٣ مع محاوره الرسمية.</div>
+<div class="card">
+<h3>نص الامتحان: الوقت <span class="tag">٢٠٢٢–٢٠٢٣</span></h3>
+<div class="passage ar-t">
+<p>إن الوقت هو رأس المال الحقيقي للإنسان، وأثمن ما يملكه؛ لأنه مظلة لكل علم وعمل، وهو مورد نادر يملكه جميع البشر، لا يمكن تجميعه، سريع الانقضاء، ما فات منه لا يرجع ولا يُعوَّض أبدًا، فالوقت أساس الحياة. ولهذا قال ابن القيم -رحمه الله-: "العارف ابن وقته، فإن أضاعه ضاعت عليه مصالحه كلها، ولم يستدركه؛ فما كان من وقته لله وبالله فهو حياته وعمره، وغير ذلك ليس محسوبًا من حياته".</p>
+<p>والوقت لا يُباع ولا يُشترى ولا يؤجَّر في الحقيقة، بل يمكن استثماره وحسن توظيفه وإدارته، وقليل من الناس مَن يحسن استخدام الوقت فيما هو مطلوب منه عن طريق استثماره على نحو فعّال، ومحاولة تقليل الوقت الضائع هدرًا من دون فائدة، على عكس أكثرهم يهدرونه في أمور لا جدوى منها.</p>
+<p>ولقد أوصى الإسلام أتباعه أن الوقت مسؤولية كبرى، وأن المسلم مُساءَل أمام الله عن هذه المسؤولية، فلقد روى الترمذي وابن حبان أن رسول الله ﷺ قال: "لا تزول قدما عبد يوم القيامة حتى يُسأل عن أربعة: عن عمره فيمَ أفناه؟ وعن جسده فيمَ أبلاه؟ وعن علمه ماذا عمل فيه؟ وعن ماله من أين اكتسبه؟ وفيمَ أنفقه؟". وضرب الرسول ﷺ المثل في الحرص على الوقت والبعد عما لا ينفع، فكان ﷺ لا يمضي له وقت دون عمل لله تعالى، فإذا دخل إلى منزله جزّأ وقته ثلاثة أجزاء: لله، ولأهله، وجزءًا لنفسه.</p>
+<div class="dim">من كتاب (ومضات في الإسلام، د. محمد راتب، بتصرف)</div>
+</div>
+<div class="qa"><div class="q">ما محاور التلخيص في نموذج الإجابة؟ <button class="rv">اكشف</button></div><div class="a">
+أ- الوقت أغلى ما يملكه الإنسان.<br>ب- الحرص على استغلال الوقت بما ينفعه.<br>ج- تأكيد الإسلام أهمية الوقت وحسن استثماره.</div></div>
+<div class="qa"><div class="q">كيف تُوزَّع الدرجات الخمس؟ <button class="rv">اكشف</button></div><div class="a">
+استيفاء الفكر: ٣ درجات · التزام القدر المطلوب (الثلث): درجة · التخلص من أسلوب الكاتب: درجة.<br>ويُخصم عن كل خطأ (نحوًا أو هجاءً أو ترقيمًا) ربع درجة.</div></div>
+</div>
+
+<div class="card mine">
+<h3>تلخيص نموذجي <span class="tag">مقترح من عندي، مبني على المحاور الرسمية</span></h3>
+<div class="ar-t">يُعدّ الوقت أغلى ما يملكه الإنسان، فهو أساس الحياة ومورد نادر لا يُعوَّض ما مضى منه. لذلك ينبغي للإنسان أن يحرص على استثماره وحسن إدارته فيما ينفعه، لا أن يضيّعه فيما لا فائدة منه كما يفعل كثير من الناس. وقد أكّد الإسلام أهمية الوقت، فجعله مسؤولية يُسأل عنها المسلم يوم القيامة، وكان النبي ﷺ قدوة في تنظيم وقته بين ربه وأهله ونفسه.</div>
+<div class="dim" style="margin-top:6px">قرابة ٦٥ كلمة، والنص نحو ٢٢٠ كلمة، يعني في حدود الثلث.</div>
+</div>
+
+<div class="card">
+<h3>خطوات التلخيص في ٥ نقاط</h3>
+<ol>
+<li>اقرأ النص مرتين، وحدد فكرة كل فقرة (غالبًا فقرة = محور).</li>
+<li>عُدّ كلمات النص تقريبًا واقسمها على ٣، هذا حدّك.</li>
+<li>اكتب بأسلوبك أنت، لا تنقل جُمل الكاتب (عليها درجة كاملة).</li>
+<li>احذف الأمثلة والأقوال والأحاديث والتكرار، واكتفِ بالفكرة التي تدل عليها.</li>
+<li>اكتب فقرة واحدة مترابطة (لذلك، كما، وقد، إضافة إلى ذلك)، وراجع الهمزات والترقيم.</li>
+</ol>
+<div class="dim">هذه قواعد عامة للتلخيص، وليست منقولة من نموذج الإجابة.</div>
+</div>
+</section>
+
+<!-- ===== Arabic essay ===== -->
+<section id="s-ate">
+<div class="card tip"><b>التعبير (١٢ درجة)</b>: «اكتب في واحد من الموضوعين الآتيين ما لا يقل عن (١٨ سطرًا) مراعيًا الأسس الفنية، واستيفاء الفِكَر وتسلسلها، وسلامة اللغة، وجودة الأسلوب، وعلامات الترقيم».</div>
+<div class="card">
+<h3>معايير التصحيح</h3>
+<div class="grid3">
+<div class="stat"><b>٣</b><span>الأسس الفنية</span></div>
+<div class="stat"><b>٦</b><span>استيفاء الفِكَر ووضوحها وترابطها</span></div>
+<div class="stat"><b>٣</b><span>فصاحة التعبير وجودة الأسلوب</span></div>
+</div>
+<div class="dim" style="margin-top:8px">يُخصم عن كل خطأ (نحوًا أو هجاءً أو ترقيمًا) ربع درجة، بما لا يزيد على درجتين، ولا يُحسب الخطأ المكرر.</div>
+<div class="note card" style="margin:10px 0 0"><b>ملاحظة مهمة:</b> امتحان ٢٠٢٢–٢٠٢٣ طلب «تعليقًا»، لكن على ورقة الإجابة النموذجية ملاحظة بخط اليد: «المطلوب المقال». تأكد من معلمك هل المطلوب هذه السنة مقال أم تعليق.</div>
+</div>
+
+<div class="card">
+<h3>مواضيع امتحان ٢٠٢٢–٢٠٢٣</h3>
+<div class="qa"><div class="q">١. ابتعاد الشباب عن الأعمال الحرفية والتجاؤهم إلى الأعمال المكتبية ظاهرة تستحق الدراسة والبحث. <button class="rv">مخطط مقترح</button></div><div class="a">
+<b>مقدمة:</b> العمل شرف وقيمة، وتغيّر نظرة الشباب إلى المهن اليدوية.<br>
+<b>أسباب الظاهرة:</b> النظرة الاجتماعية للمهن اليدوية، الرغبة في الراحة والوجاهة، الرواتب والضمانات في الوظائف المكتبية.<br>
+<b>آثارها:</b> الاعتماد على العمالة الوافدة، ضياع الحِرف التراثية، بطالة مقنّعة في المكاتب.<br>
+<b>الحلول:</b> تغيير النظرة بالتوعية، دعم المشاريع الصغيرة، التعليم المهني، القدوة (الأنبياء عملوا بأيديهم).<br>
+<b>خاتمة:</b> رأيك ودعوة الشباب إلى العمل المنتج أيًّا كان.
+<div class="dim">المخطط مقترح من عندي.</div></div></div>
+<div class="qa"><div class="q">٢. قال الشاعر: «وَاحفَظ صَديقَكَ في المَواطِنِ كُلِّها ... وَعَلَيكَ بِالمَرءِ الَّذي لا يَكذِبُ» <button class="rv">مخطط مقترح</button></div><div class="a">
+<b>مقدمة:</b> شرح البيت: حفظ الصديق في كل موقف، واختيار الصادق.<br>
+<b>قيمة الصداقة:</b> الصديق سند في الشدة، ومرآة لصاحبه.<br>
+<b>صفات الصديق الحق:</b> الصدق، الأمانة، الوفاء، النصيحة.<br>
+<b>كيف نحفظ الصديق:</b> كتم السر، الدفاع عنه في غيبته، الوقوف معه في المحن، التغاضي عن الزلات.<br>
+<b>خاتمة:</b> الصديق الصادق كنز، فأحسِن الاختيار وأحسِن الوفاء.
+<div class="dim">المخطط مقترح من عندي.</div></div></div>
+</div>
+
+<div class="card">
+<h3>مواضيع تدريب موجودة في الموقع</h3>
+<ul>
+<li>الكتاب نافذة العقل على العالم، به تُبنى الأمم وترتقي العقول، وهو خير رفيق للإنسان في كل زمان.</li>
+<li>للمسجد مكانة عظيمة في نفوس المسلمين، فهو مدرسة دينية تربوية ثقافية قديمًا وحديثًا.</li>
+<li>اللغة هوية الأمة ومرآتها، تعكس حضارتها وثقافتها وتنقل تاريخها وتحفظ تراثها.</li>
+</ul>
+<div class="dim">اكتب أي موضوع في قسم «عربي: تعبير وتلخيص» في الموقع، والمصحح يعطيك درجة من ١٢.</div>
+<div class="row" style="margin-top:8px"><a class="btn fill" href="index.html">افتح المصحح في الموقع</a></div>
+</div>
+
+<div class="card">
+<h3>هيكل سريع للمقال</h3>
+<ol>
+<li><b>مقدمة</b> (٣–٤ أسطر): مدخل عام يمهّد للموضوع.</li>
+<li><b>العرض</b> (١٢ سطرًا تقريبًا): ٣ فِكَر، كل فكرة في فقرة، مع دليل (آية، حديث، بيت شعر، مثال من الواقع).</li>
+<li><b>الخاتمة</b> (٣ أسطر): خلاصة ورأيك أو توصية.</li>
+</ol>
+<div class="dim">هذا هيكل عام للتدريب، وليس من نموذج الإجابة.</div>
+</div>
+</section>
+
+<!-- ===== English writing ===== -->
+<section id="s-ew">
+<div class="card tip"><b>الكتابة (١٢٠ درجة)</b>: مقال أو تقرير من <b>١٤ جملة (١٦٠ كلمة)</b>، فيه مقدمة وفقرتان وخاتمة. المخطط (Outline) عليه ٢٠ درجة.</div>
+<div class="card">
+<h3>معايير التصحيح <span class="tag"><bdi>2023–2024</bdi></span></h3>
+<div class="en">Exposition of ideas &amp; coherence 60 · Paragraphing &amp; number of sentences 10 · Spelling 10 · Grammar 10 · Handwriting/format 10 = 100 + Outline 20.<br>−20 for changing the format · Off-point topic / outline = ZERO · −5 from the outline if its ideas are not used.</div>
+</div>
+<div id="ew"></div>
+</section>
+
+<!-- ===== English translation ===== -->
+<section id="s-et">
+<div class="card tip"><b>الترجمة (٣٠ درجة، ٢×١٥)</b>: حوار عربي من سطرين تترجمه إلى إنجليزي سليم. ترجم على ورقة أولًا، ثم اكشف الإجابة النموذجية الرسمية.
+<div class="row" style="margin-top:8px"><button class="btn" data-openall="s-et">اكشف الكل</button><button class="btn" data-closeall="s-et">أخفِ الكل</button></div></div>
+<div class="card note"><b>لاحظ التكرار:</b> الديوانية جاءت ٣ مرات، القهوة العربية مرتين، والكتابة مرتين، والمقاهي مرة. احفظ مفرداتها.</div>
+<div id="et"></div>
+<div class="card">
+<h3>مفردات تتكرر</h3>
+<table>
+<tr><td>ديوانية / تجمع غير رسمي</td><td class="en">Diwaniya / an informal (social) gathering</td></tr>
+<tr><td>التقاليد الكويتية</td><td class="en">Kuwaiti traditions</td></tr>
+<tr><td>يلعب دورًا اجتماعيًا وسياسيًا</td><td class="en">plays a social and political role</td></tr>
+<tr><td>تعزيز الروابط بين العائلات</td><td class="en">reinforcing ties among families</td></tr>
+<tr><td>القهوة العربية / الهيل</td><td class="en">Arabian coffee (Qahwa) / cardamom</td></tr>
+<tr><td>رائحة وطعم مميزان</td><td class="en">distinctive aroma (fragrance) and taste</td></tr>
+<tr><td>تمدهم بالطاقة</td><td class="en">provides them with energy</td></tr>
+<tr><td>توثيق ونقل المعلومات</td><td class="en">to document and pass on information</td></tr>
+<tr><td>منذ أكثر من خمسة آلاف سنة</td><td class="en">for over / more than five thousand years</td></tr>
+<tr><td>معك حق / هذا صحيح</td><td class="en">Right you are. / That's true. / That's right.</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ===== English summary ===== -->
+<section id="s-es">
+<div class="card tip"><b>التلخيص (٦٠ درجة)</b>: فقرة من <b>أربع جمل فقط</b> بأسلوبك. المحتوى ٣٠ · إعادة الصياغة ٢٠ · الإملاء والقواعد ٥ · الشكل ٥. النسخ الحرفي = صفر، وجملة زائدة −٥، وجملتان فأكثر −١٠.
+<div class="dim">جدول المدرسة يقول الأربعاء «تعبير وترجمة»، فالتلخيص قد لا يأتي، لكنه هنا للاحتياط.</div></div>
+<div id="es"></div>
+</section>
+
+<footer>المصدر: امتحانات الإنجليزي ٢٠١٥–٢٠٢٤ (٨ امتحانات) وامتحان العربي ٢٠٢٢–٢٠٢٣ مع نماذج الإجابة. ما كُتب عليه «مقترح» من عندي.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem('wr_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wr_'+k,JSON.stringify(v))}catch(e){}}};
+const TABS=[['s-ats','تلخيص عربي'],['s-ate','تعبير عربي'],['s-ew','English Writing'],['s-et','Translation'],['s-es','English Summary']];
+$('#tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" data-t="${id}">${n}</button>`).join('');
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));store.set('tab',id);}
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){show(b.dataset.t);window.scrollTo({top:0})}};
+
+const EW=[
+ ['2023–2024','Descriptive','“Festivals are the rhythm of life that brings joy to our souls.”<br>Plan and write an essay of 14 sentences (160 words) describing the preparations of a festival people celebrate in Kuwait and the activities that take place.',['Intro: festivals in Kuwait (e.g. National &amp; Liberation Days, 25–26 February).','Body 1 – preparations: flags, lights, decorating houses and streets, buying clothes in the national colours.','Body 2 – activities: parades on the Gulf Road, fireworks, water fights, visiting family, Kuwait Towers.','Conclusion: unity, pride and joy.']],
+ ['2022–2023','Descriptive','“As long as you have a mobile phone, you are not alone.”<br>You are planning to buy a new mobile because your old one is out of date. Plan and write an essay of 14 sentences (160 words) describing how the new mobile looks like in terms of size, colour and shape and mentioning its features, applications and functions.',['Intro: why my old phone is out of date.','Body 1 – looks: size, colour, shape, screen.','Body 2 – features, apps and functions: camera, battery, maps, banking, study apps.','Conclusion: why I will use it wisely.']],
+ ['2021–2022','Descriptive','“People meet in different places, at different times and for different reasons.”<br>Plan and write an essay of 14 sentences (160 words) about your favourite meeting place, describing what it looks like, the surrounding atmosphere and the things that you can do there.',['Intro: my favourite meeting place (e.g. a café / the diwaniya).','Body 1 – what it looks like.','Body 2 – the atmosphere and things we do there.','Conclusion: why I love it.']],
+ ['2019–2020','Descriptive','“Celebrations are some of the most important aspects of our culture.”<br>You attended a wonderful family gathering which was given on a happy occasion. Plan and write an essay of not less than 14 sentences (160 words) describing the event in terms of the place, the people, and the activities you enjoyed.',['Intro: the occasion (e.g. a graduation or a wedding).','Body 1 – the place and the people.','Body 2 – the activities I enjoyed.','Conclusion: feelings and the value of family gatherings.']],
+ ['2018–2019','Descriptive','“You met with your friends at a famous restaurant in the City.”<br>Plan and write an essay of not less than 14 sentences (160 words) describing the wonderful food and the relaxing atmosphere of this restaurant.',['Intro: the restaurant and why we went.','Body 1 – the wonderful food.','Body 2 – the relaxing atmosphere.','Conclusion: a memorable day.']],
+ ['2017–2018','Report','A lot of people use social networks such as WhatsApp, Instagram and Telegram to socialise with other people. Yet, these networks made people stop socialising with real people around them.<br>Plan and write a report of 14 sentences (160 words) on the importance of social networks, how they can be misused and recommend ways to make them more useful.',['Intro: social networks are everywhere.','Body 1 – importance: communication, news, learning, business.','Body 2 – misuse: addiction, isolation, rumours, wasting time.','Conclusion – recommendations: limit time, check facts, meet people face to face.']],
+ ['2016–2017','Report','People like going to different meeting places to escape the stress and difficulties of modern life.<br>Plan and write a report of (14 sentences – 160 words) about your favourite meeting place, stating your reasons.',['Intro: modern life is stressful.','Body 1 – my favourite meeting place and what it is like.','Body 2 – my reasons for going there.','Conclusion.']],
+ ['2015–2016','Report (12 sentences)','When you look at your life, the greatest happiness is family happiness. Family celebrations like graduation days, newborn babies, birthdays and weddings are good opportunities for family members to get together and share happiness.<br>Plan and write a report of (12 sentences) about an event your family once celebrated.<br><i>Guide ideas: the importance of such occasions to family members · the preparations for these celebrations · the feelings of people attending the celebrations.</i>',['Intro: the importance of family occasions.','Body 1 – the preparations.','Body 2 – the feelings of the people attending.','Conclusion.']]
+];
+$('#ew').innerHTML=`<div class="card note"><b>لاحظ:</b> أغلب المواضيع <b>وصفية</b> عن المناسبات والاحتفالات وأماكن الالتقاء والتقنية. جهّز فقرة جاهزة عن الاحتفالات وفقرة عن مكان مفضل، تنفعك في أكثر من موضوع.</div>`+EW.map(([y,k,t,o])=>`<div class="card"><h3><bdi>${y}</bdi> <span class="tag">${k}</span></h3><div class="en">${t}</div>
+<details><summary>Suggested outline (مقترح من عندي)</summary><ul class="en">${o.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`).join('');
+
+const ET=[
+ ['2023–2024','سعد: تعتبر الديوانية جزءًا مهمًا في التقاليد الكويتية.<br>حمد: معك حق. كما أنها تلعب دورًا اجتماعيًا وسياسيًا هامًا في المجتمع.','Saad: The Diwaniyah is considered an important part of the Kuwaiti traditions.<br>Hamad: Right you are. It also plays an important social and political role in the society.',1],
+ ['2022–2023','عبدالله: لماذا يفضل الكثير من الناس شرب القهوة العربية؟<br>أحمد: لأن لها رائحة وطعمًا مميزين، وتمدهم بالطاقة.','Abdullah: Why do a lot of people prefer to drink the Arabian coffee?<br>Ahmed: Because it has distinctive fragrance (aroma / smell) and taste and it provides them with energy.',1],
+ ['2021–2022','بدر: بدأ الناس الكتابة منذ أكثر من خمسة آلاف سنة.<br>سالم: هذا صحيح، فقد طوّر الناس الكتابة لتوثيق ونقل المعلومات.','Bader: People began writing more than five thousand years ago.<br>Salim: That’s true. People have developed writing to document and pass on information.',1],
+ ['2019–2020','أحمد: الديوانية هي تجمع غير رسمي للرجال لمناقشة الأمور الرياضية والأدبية والسياسية.<br>علي: وهي تلعب دورًا جوهريًا لتعزيز الروابط القوية بين العائلات في الكويت.','Ahmad: Diwaniya is an informal gathering for men to discuss sports, literature and political issues.<br>Ali: And it plays a vital role in reinforcing strong ties among families in Kuwait.',1],
+ ['2018–2019','سعد: الديوانيات هي تجمعات اجتماعية غير رسمية في الكويت.<br>حمد: نعم. يلتقي الرجال فيها لمناقشة أمور عديدة مثل الأعمال التجارية والقضايا الاجتماعية وكذلك الرياضة.','Saad: Diwaniyas are informal social gatherings in Kuwait.<br>Hamad: Yes. Men meet there to discuss many things such as business, social issues and sports.',1],
+ ['2017–2018','سلمى: هل تعلم أن المقاهي قديمًا كانت أماكن مبهجة بها رفوف كتب ومرايا وأثاث جيد؟<br>حسن: نعم، فقد كانت أماكن هادئة يتحدث الناس فيها بلطف مع بعضهم البعض.','Salma: Do you know that coffee houses in the past were pleasant places with bookshelves, mirrors and good furniture?<br>Hassan: Yes, they were calm places where people talked cordially to each other.',1],
+ ['2016–2017','سلمى: لا زالت البشرية تمارس الكتابة منذ ما يربو على خمسة آلاف عام.<br>ماجدة: نعم، وقد تم تطوير الكتابة لتسجيل وتمرير المعلومات.','Salma: Human beings have been writing for over five thousand years.<br>Majda: That’s right. Writing has been developed to document and pass on information.',1],
+ ['2015–2016','مرام: لماذا تفضلين القهوة العربية؟<br>سارة: لأن الهيل يجعلها ذات طعم ورائحة مميزة.','Maram: Why do you prefer Arabian coffee / Qahwa?<br>Sara: Because cardamom gives it distinctive taste and fragrance.',1],
+ ['2017–2018 · into Arabic','Japanese people are known for their intelligence, good manners, and strong health. But what is it about Japan’s culture that makes the Japanese so remarkably successful? We believe the answer may lie in Japan’s education system.','يشتهر اليابانيون بذكائهم وأخلاقهم الحسنة وصحتهم الجيدة. ولكن ما الذي يوجد في الثقافة اليابانية فيجعلهم ناجحين بهذا الشكل الملحوظ؟ نعتقد أن الجواب قد يكون في نظام التعليم الياباني.',0],
+ ['2016–2017 · into Arabic','Some of the results might even shock us – when we realise, for instance, how much time we spend watching television and how little time remains for the people closest to us. By using the time-schedule techniques, you can improve your ability to function more effectively – even when time is tight and pressures are high.','بعض النتائج قد تصدمنا -عندما ندرك، على سبيل المثال، كم من الوقت نقضيه في مشاهدة التلفاز، وضآلة الوقت الذي يتبقى لأقرب الناس إلينا. وباستخدام تقنيات الجدول الزمني، يمكنك تحسين قدرتك على العمل بشكل أكثر فاعلية -حتى عندما يكون الوقت ضيقًا والضغوط كثيرة.',0],
+ ['2015–2016 · into Arabic','Read anything at school, regardless of whether you find it interesting or not. Reading expands your vocabulary. Even a "boring" text can teach you new words. Having a larger vocabulary store will help you better express yourself. You will be able to speak, write, and think more efficiently.','اقرأ أي شيء في المدرسة سواء وجدته شيقًا أم لا. القراءة تزيد من حصيلة مفرداتك، حتى النص الممل يمكنك أن تتعلم منه كلمات جديدة. عندما تمتلك حصيلة أكبر من المفردات فإنك تستطيع أن تعبر بطريقة أحسن، فيكون بمقدورك أن تتحدث، وتكتب، وتفكر بطريقة أكثر فعالية.',0]
+];
+$('#et').innerHTML=ET.map(([y,q,a,toEn])=>`<div class="card qa"><h3><bdi>${y}</bdi></h3><div class="q ${toEn?'ar-t':'en'}">${q}</div><button class="rv" style="margin-top:6px">اكشف الإجابة النموذجية</button><div class="a ${toEn?'en':'ar-t'}">${a}</div></div>`).join('');
+
+const ES=[
+ ['2023–2024','What are the solutions for children’s unnecessary use of mobiles?',['limiting screen time','encouraging outdoor activities','setting up specific areas at home where no technology is allowed / promoting face-to-face communication','using technology potentials to guide children towards educational content']],
+ ['2022–2023','Why is practising art useful for children?',['promoting creativity and imagination','helping them grow into individual thinkers','providing a way to express their emotions and feelings','helping them learn about the world around them']],
+ ['2021–2022','What are the benefits of eating fruit and vegetables?',['contain many vitamins and minerals that are important for health','help reduce the risk of heart diseases such as high blood pressure','lower cholesterol and body fat, which helps maintain a healthy weight','boost the immune system, which helps protect from some diseases']],
+ ['2019–2020','Why do we want to achieve success?',['being part of our life plans / bringing positive feelings','the benefits of achieving certain goals','adding value to us / the taste of winning','pushing us towards further goals / making up for past failures']],
+ ['2018–2019','How can you manage your time effectively?',['be well organized','be clear with your goals and objectives in life','prioritize your tasks, manage your workload and hit deadlines','never delay work: when you start a task, finish it']],
+ ['2017–2018','What are the goals of the first three years of school in Japan?',['developing children’s character, not judging their knowledge','teaching them to respect other people','teaching them to be gentle to animals and nature','learning to be generous, kind and empathetic']],
+ ['2016–2017','What are the different ways that help improve time management skills?',['prioritize your tasks','set a realistic deadline and stick to it','start your day early','take a break when you are free for 10–15 minutes; reward yourself for meeting a difficult challenge (take a walk, listen to some music…)']],
+ ['2015–2016','The importance of reading to the state of mind (not less than 4 sentences)',['It has a calming effect.','It can lower your stress levels.','It helps you relax.','You can escape from your troubles for a moment when you read.']]
+];
+$('#es').innerHTML=ES.map(([y,q,ids])=>`<div class="card qa"><h3><bdi>${y}</bdi></h3><div class="q en">${q}</div><button class="rv" style="margin-top:6px">اكشف الأفكار المطلوبة</button><div class="a"><ul class="en">${ids.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+document.addEventListener('click',e=>{
+ const r=e.target.closest('.rv');if(r){r.closest('.qa').classList.add('open');return}
+ const o=e.target.closest('[data-openall]');if(o){document.querySelectorAll('#'+o.dataset.openall+' .qa').forEach(x=>x.classList.add('open'));return}
+ const c=e.target.closest('[data-closeall]');if(c){document.querySelectorAll('#'+c.dataset.closeall+' .qa').forEach(x=>x.classList.remove('open'))}
+});
+show(store.get('tab','s-ats'));
+</script>
+</body>
+</html>
