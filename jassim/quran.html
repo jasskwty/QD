@@ -88,7 +88,38 @@ th{color:var(--dim);font-weight:600}
 [hidden]{display:none!important}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 </style>
-<script>if(window.self!==window.top)document.documentElement.classList.add('emb')</script><style>.emb .back{display:none}.emb header.top{padding-top:14px}</style></head>
+<script>if(window.self!==window.top)document.documentElement.classList.add('emb')</script><style>.emb .back{display:none}.emb header.top{padding-top:14px}</style><style>
+.lx{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.lxh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--dim)}.lxp{flex:1;height:6px;border-radius:4px;background:var(--line);overflow:hidden}.lxp i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.lxs h2{margin:10px 0 4px;font-size:21px}.lxs .sub{color:var(--dim);font-size:14px;margin-bottom:8px}
+.lxnav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}.lxnav .btn{flex:1}
+.an{opacity:0;transform:translateY(12px);animation:anIn .55s forwards}@keyframes anIn{to{opacity:1;transform:none}}
+.zn{display:grid;gap:8px}.zone{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:8px 10px;cursor:pointer}.zone b{min-width:78px}.zone .lt{display:flex;gap:6px;flex-wrap:wrap}
+.zone.on{border-color:var(--acc);background:var(--acc2)}.lt span{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:var(--gold2);font-size:20px;font-weight:700;padding:0 6px;opacity:0;transform:scale(.3)}.zone.on .lt span{animation:pop .4s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.svgw{display:flex;justify-content:center}.svgw svg{max-width:100%;height:auto}
+.throat .lv{fill:var(--line);transition:fill .3s}.throat .lv.on{fill:var(--acc)}
+.qlq{display:flex;gap:10px;justify-content:center;margin:14px 0;font-size:40px;font-weight:700}.qlq span{display:inline-block;animation:bounce 1s infinite;color:var(--acc)}
+@keyframes bounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}50%{transform:translateY(0)}60%{transform:translateY(-5px)}}
+.shake{display:inline-block;animation:shk .45s 3;color:var(--bad)}@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-4px) rotate(-4deg)}75%{transform:translateX(4px) rotate(4deg)}}
+.word{font-size:38px;text-align:center;margin:10px 0;font-weight:700}
+.meter{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px}.meter i{display:block;height:14px;border-radius:7px;background:var(--acc);width:0;animation:grow 1s forwards}@keyframes grow{to{width:var(--w)}}
+.fatl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.fatl span{font-size:30px;font-weight:900;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--bad);color:#fff;transform:scale(.4);animation:inflate .6s forwards}
+@keyframes inflate{60%{transform:scale(1.2)}to{transform:scale(1)}}
+.thin{font-size:30px;color:var(--dim);font-weight:300}
+.ladder{display:grid;gap:6px}.ladder div{display:flex;align-items:center;gap:8px}.ladder i{display:block;height:24px;border-radius:8px;background:var(--bad);width:0;animation:grow .8s forwards}.ladder small{min-width:150px}
+.tog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.tog button{font:inherit;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.tog button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lam{font-size:44px;text-align:center;margin:8px 0;transition:all .4s}.lam .L{display:inline-block;transition:all .5s}.lam.fat .L{color:var(--bad);font-weight:900;transform:scale(1.35)}.lam.thin2 .L{color:var(--acc);font-weight:300;transform:scale(.9)}
+.verdict{text-align:center;font-weight:700;min-height:1.5em}
+.flip{perspective:800px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fc{height:96px;cursor:pointer}.fc>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}.fc.on>div{transform:rotateY(180deg)}
+.fc .f,.fc .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;padding:6px;font-size:14px}.fc .f{background:var(--gold2);font-weight:700;font-size:16px}.fc .bk{background:var(--acc2);transform:rotateY(180deg)}
+.scale{display:flex;justify-content:space-around;align-items:flex-end;height:150px;margin:10px 0}.scale div{text-align:center}.scale i{display:block;width:70px;border-radius:10px 10px 0 0;margin:0 auto;height:0;animation:hgt 1.2s forwards}@keyframes hgt{to{height:var(--h)}}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;width:240px;margin:10px auto}.wall i{height:22px;background:var(--gold);border-radius:3px;opacity:0;transform:translateY(-40px);animation:drop .4s forwards}@keyframes drop{to{opacity:1;transform:none}}
+.eqn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0}.eqn span{padding:8px 12px;border-radius:12px;background:var(--acc2);font-weight:700}.eqn em{font-style:normal;font-size:22px;color:var(--gold)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vs>div{border-radius:14px;padding:10px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.lxq .qq{margin-top:12px;padding:12px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}.lxq .qo{display:grid;gap:6px;margin-top:8px}.lxq button.o{font:inherit;text-align:right;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.lxq button.ok{border-color:var(--ok);background:var(--okb)}.lxq button.no{border-color:var(--bad);background:var(--badb)}.lxq .wy{margin-top:8px}
+</style></head>
 <body>
 <header class="top"><div class="wrap">
 <a class="back" href="index.html">→ رجوع للموقع</a>
@@ -210,6 +241,10 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 </div>
 </section>
 
+<!-- ============ افهمها ============ -->
+<section id="s-learn"><div class="card tip">شرح التجويد والمعاني خطوة خطوة بالرسوم المتحركة. بعد كل شريحة سؤال سريع تتأكد فيه إنك فهمت.</div>
+<div class="lx"><div class="lxh"><span id="lxn"></span><div class="lxp" id="lxp"></div></div><div id="lxs" class="lxs"></div>
+<div class="lxq" id="lxq"></div><div class="lxnav"><button class="btn" id="lxb">→ السابق</button><button class="btn" id="lxr">↻ عيد الحركة</button><button class="btn fill" id="lxf">التالي ←</button></div></div></section>
 <!-- ============ المعاني ============ -->
 <section id="s-mean">
 <div class="card tip">أهم المعاني والإرشادات من المذكرة الكبيرة، مقطعًا مقطعًا.</div>
@@ -236,7 +271,7 @@ const store={get(k,d){try{const v=localStorage.getItem('qr_'+k);return v==null?d
 $('#cd').textContent=d>1?`الامتحان: الأحد الساعة ١٠ الصبح · باقي ${ar(d)} أيام`:d===1?'الامتحان: بكرة الأحد الساعة ١٠ الصبح 💪':d===0?'الامتحان اليوم، بالتوفيق 🤍':'الامتحان: الأحد الساعة ١٠ الصبح';})();
 
 /* tabs */
-const TABS=[['s-start','ابدأ هنا'],['s-ayat','الآيات'],['s-memo','المذكرة الثانية'],['s-trial','التجريبي'],['s-taj','التجويد بسرعة'],['s-mean','المعاني'],['s-quiz','اختبر نفسك']];
+const TABS=[['s-start','ابدأ هنا'],['s-ayat','الآيات'],['s-learn','افهمها 🎬'],['s-memo','المذكرة الثانية'],['s-trial','التجريبي'],['s-taj','التجويد بسرعة'],['s-mean','المعاني'],['s-quiz','اختبر نفسك']];
 $('#tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" data-t="${id}">${n}</button>`).join('');
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));store.set('tab',id);}
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){show(b.dataset.t);window.scrollTo({top:0})}};
@@ -508,5 +543,108 @@ paintQ();
 
 show(store.get('tab','s-start'));
 </script>
-</body>
+<script>
+(function(){
+const D=(i)=>`style="animation-delay:${i*.18}s"`;
+const SL=[
+{t:'🎯 التجويد في الامتحان كم؟',h:`<div class="sub">السؤال الثاني: التجويد = ٥ درجات من ٦٠، والسؤال الثالث: الحقائق والمفاهيم (المعاني) = ٥ درجات.</div>
+<div class="vs"><div class="an" ${D(1)}><div style="font-size:40px">١٧</div>مخرج للحروف</div><div class="an" ${D(2)}><div style="font-size:40px">٥</div>أعضاء</div><div class="an" ${D(3)}><div style="font-size:40px">٧</div>حروف الاستعلاء «خص ضغط قظ»</div><div class="an" ${D(4)}><div style="font-size:40px">٥</div>حروف القلقلة «قطب جد»</div></div>
+<p class="an" ${D(5)}>هالأربع أرقام لحالها تجيب لك أسئلة. احفظها كذا: <b>١٧ · ٥ · ٧ · ٥</b>.</p>`,
+ q:['عدد مخارج الحروف:',['خمسة','سبعة عشر','سبعة'],1,'١٧ مخرجًا، موزعة على ٥ أعضاء.']},
+{t:'👄 المخرج: من وين يطلع الحرف؟',h:`<div class="sub"><b>المخرج:</b> محل خروج الحرف وتمييزه عن غيره. والأعضاء خمسة. اضغط على كل عضو تشوف حروفه.</div>
+<div class="zn" id="zn">${[['١. الجوف','الخلاء الداخل في الفم والحلق',['ا','و','ي']],['٢. الحلق','أقصاه، وسطه، أدناه',['ء','ه','ع','ح','غ','خ']],['٣. اللسان','١٠ مخارج، ١٨ حرفًا',['ق','ك','ج','ش','ي','ض','ل','ن','ر','ط','د','ت','ص','ز','س','ظ','ذ','ث']],['٤. الشفتان','',['ف','ب','م','و']],['٥. الخيشوم','الغنة',['ــنّ']]].map((z,i)=>`<div class="zone an" ${D(i)} data-z="${i}"><b>${z[0]}<br><small class="dim">${z[1]}</small></b><div class="lt">${z[2].map((c,j)=>`<span style="animation-delay:${j*.07}s">${c}</span>`).join('')}</div></div>`).join('')}</div>
+<p class="an" ${D(6)}>حروف المد الثلاثة (ا و ي) تطلع من <b>الجوف</b>، عشان كذا اسمها <b>جوفية</b> أو هوائية، مو من اللسان.</p>`,
+ init(el){const zs=el.querySelectorAll('.zone');let i=0;const t=setInterval(()=>{if(!document.body.contains(el)||i>=zs.length)return clearInterval(t);zs[i++].classList.add('on');},900);el.querySelector('#zn').onclick=e=>{const z=e.target.closest('.zone');if(!z)return;z.classList.remove('on');void z.offsetWidth;z.classList.add('on');};},
+ q:['تسمى حروف المد الثلاثة (و، ا، ي):',['ذلقية','جوفية','حلقية'],1,'تخرج من الجوف (الخلاء الداخل في الفم والحلق)، فاسمها جوفية.']},
+{t:'🗣️ الحلق: ثلاث طوابق',h:`<div class="sub">تخيل الحلق عمارة من ٣ طوابق. أبعد طابق عن الفم = <b>أقصى</b>، وأقرب طابق للفم = <b>أدنى</b>.</div>
+<div class="svgw"><svg class="throat" viewBox="0 0 300 230" width="300"><text x="150" y="18" text-anchor="middle" font-size="13" fill="currentColor">👄 الفم (فوق)</text>
+<rect class="lv" data-l="2" x="60" y="30" width="180" height="55" rx="12"/><text x="150" y="65" text-anchor="middle" font-size="18" font-weight="700">أدناه: غ خ</text>
+<rect class="lv" data-l="1" x="60" y="95" width="180" height="55" rx="12"/><text x="150" y="130" text-anchor="middle" font-size="18" font-weight="700">وسطه: ع ح</text>
+<rect class="lv" data-l="0" x="60" y="160" width="180" height="55" rx="12"/><text x="150" y="195" text-anchor="middle" font-size="18" font-weight="700">أقصاه: ء هـ</text>
+<circle id="thb" cx="35" cy="188" r="10" fill="var(--gold)"/></svg></div>
+<p class="an" ${D(3)}>الصوت يطلع من تحت لفوق: <b>ء هـ</b> من أعمق نقطة، بعدين <b>ع ح</b>، وآخر شي <b>غ خ</b> قريب من الفم.</p>`,
+ init(el){const lv=el.querySelectorAll('.lv');const b=el.querySelector('#thb');const ys=[188,123,58];let i=0;const t=setInterval(()=>{if(!document.body.contains(el))return clearInterval(t);lv.forEach(x=>x.classList.toggle('on',+x.dataset.l===i));b.setAttribute('cy',ys[i]);i=(i+1)%3;},1100);},
+ q:['يخرج من أدنى الحلق:',['العين والحاء','الهمز والهاء','الغين والخاء'],2,'أدنى = أقرب للفم، وهو طابق الغين والخاء.']},
+{t:'👅 اللسان والشفتان',h:`<div class="sub">اللسان أكبر عضو: <b>١٠ مخارج و١٨ حرفًا</b>. احفظ أسماء المجموعات اللي تجي بالامتحان:</div>
+${[['ل ن ر','ذلقية','طرف اللسان (ذلق اللسان)'],['ط د ت','نطعية',''],['ص ز س','أسلية',''],['ظ ذ ث','لثوية',''],['ق ك','لهويتان',''],['ف ب م و','شفوية','من الشفتين']].map((g,i)=>`<div class="zone on an" ${D(i)}><b>${g[1]}</b><div class="lt">${g[0].split(' ').map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('')}
+<p class="an" ${D(7)}>حيلة: «<b>ذلقية</b>» = <b>لنر</b>، و«<b>الباء</b>» تطلع من <b>الشفتين</b>، مو من اللسان.</p>`,
+ q:['تسمى (اللام والنون والراء) حروفًا:',['نطعية','ذلقية','جوفية'],1,'ل ن ر تخرج من ذلق اللسان (طرفه)، فاسمها ذلقية.']},
+{t:'🏀 القلقلة: الحرف ينطط',h:`<div class="sub"><b>القلقلة:</b> اضطراب يحدث في مخرج الحرف عند النطق به <b>ساكنًا</b> حتى يُسمع له نبرة قوية.</div>
+<div class="qlq">${'ق ط ب ج د'.split(' ').map((c,i)=>`<span style="animation-delay:${i*.15}s">${c}</span>`).join('')}</div>
+<p class="an" ${D(1)}>حروفها خمسة: «<b>قطب جد</b>». وسببها اللي فيها من <b>جهر وشدة</b>، يعني الصوت محبوس وقوي فيطلع بنطة.</p>
+<p class="an" ${D(2)}><b>متى؟</b> لما الحرف يكون <b>ساكن</b>، ساكن أصلًا أو ساكن عشان وقفت عليه.</p>
+<div class="an" ${D(3)}><div class="meter"><span>صغرى</span><i style="--w:40%"></i></div><div class="sub">وسط الكلمة: أفْ<b>تْ</b>طمعون (الطاء)</div>
+<div class="meter"><span>كبرى</span><i style="--w:100%"></i></div><div class="word">أَحَ<span class="shake">دْ</span></div><div class="sub" style="text-align:center">آخر الكلمة لما تقف، وأقواها في المشدد مثل: الحقّ</div></div>
+<p class="an" ${D(4)}>وكيفيتها: تميل إلى <b>الفتح</b> مطلقًا (المذهب المختار).</p>`,
+ q:['«قطب جد» تسمى حروف:',['القلقلة','الإطباق','الاستعلاء'],0,'قطب جد = القلقلة (٥ حروف)، وخص ضغط قظ = الاستعلاء (٧ حروف).']},
+{t:'🎈 التفخيم والترقيق: سمين ونحيف',h:`<div class="sub"><b>التفخيم:</b> تسمين صوت الحرف حتى يمتلئ الفم بصداه. <b>الترقيق:</b> تنحيفه فلا يمتلئ الفم بصداه.</div>
+<p class="an" ${D(1)}><b>تفخم دائمًا</b>: حروف الاستعلاء <b>السبعة</b> «خص ضغط قظ»، كأنها بالونات تنتفخ:</p>
+<div class="fatl">${'خ ص ض غ ط ق ظ'.split(' ').map((c,i)=>`<span style="animation-delay:${.4+i*.15}s">${c}</span>`).join('')}</div>
+<p class="an" ${D(5)}>أقواها حروف <b>الإطباق</b> (ص ض ط ظ)، و<b>أعلاها الطاء</b> و<b>أدناها الخاء</b>.</p>
+<p class="an" ${D(6)}><b>ترقق دائمًا:</b> باقي الحروف (١٩ حرفًا) <span class="thin">ب ت س م ...</span></p>
+<p class="an" ${D(7)}><b>لها وجهان:</b> الألف، واللام (في لفظ الجلالة بس)، والراء.</p>`,
+ q:['عدد حروف الاستعلاء:',['ستة','سبعة','خمسة'],1,'خ ص ض غ ط ق ظ = ٧. وإذا قالوا «الستة» في صحح الخطأ، فالصح «السبعة».']},
+{t:'🪜 مراتب التفخيم الخمس',h:`<div class="sub">نفس الحرف المفخم يتغير تفخيمه حسب حركته. من الأقوى للأضعف:</div>
+<div class="ladder">${[['المفتوح بعده ألف','طائف',100],['المفتوح بلا ألف','غير',82],['المضموم','ضُربت',64],['الساكن','فاصْبر',46],['المكسور','خِتامه',28]].map((m,i)=>`<div><small>${i+1}. ${m[0]} <b>(${m[1]})</b></small><i style="--w:${m[2]}%;animation-delay:${i*.25}s"></i></div>`).join('')}</div>
+<p class="an" ${D(6)}>حيلة: <b>فتحة + ألف</b> أفخم شي، و<b>الكسرة</b> أضعف شي، لأن الكسرة تنزل الصوت.</p>`,
+ q:['أقوى مراتب التفخيم:',['المكسور','المفتوح بعده ألف','الساكن'],1,'المفتوح بعده ألف مثل «طائف» هو الأقوى، والمكسور الأضعف.']},
+{t:'☝️ لام لفظ الجلالة: شوف اللي قبلها',h:`<div class="sub">اللام في «الله» تتبع الحركة اللي قبلها. اضغط على كل مثال:</div>
+<div class="tog" id="lg"><button data-k="u">عبدُ الله</button><button data-k="f">إنَّ الله</button><button data-k="k">بِالله</button><button data-k="k2">اتقِ الله</button></div>
+<div class="lam" id="lm">ا<span class="L">لل</span>ه</div><div class="verdict" id="lv">اختر مثال</div>
+<p class="an" ${D(1)}><b>فتح أو ضم قبلها ← تفخم</b> (الصوت يطلع ثقيل). <b>كسر قبلها ← ترقق</b>.</p>`,
+ init(el){const g=el.querySelector('#lg'),lm=el.querySelector('#lm'),v=el.querySelector('#lv');const M={u:['ضمة قبلها ← تفخم 🎈','fat'],f:['فتحة قبلها ← تفخم 🎈','fat'],k:['كسرة قبلها ← ترقق 🪶','thin2'],k2:['كسرة قبلها ← ترقق 🪶','thin2']};
+  const go=k=>{g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));lm.className='lam '+M[k][1];v.textContent=M[k][0];};g.onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.k);};let i=0;const ks=['u','k','f','k2'];const t=setInterval(()=>{if(!document.body.contains(el)||i>=4)return clearInterval(t);go(ks[i++]);},1300);},
+ q:['لام لفظ الجلالة في «بِاللهِ»:',['تفخم','ترقق'],1,'قبلها كسرة (بِـ)، والكسر يرقق اللام.']},
+{t:'🪞 الألف: تقلد اللي قبلها',h:`<div class="sub">الألف ما لها رأي، تقلّد الحرف اللي قبلها مثل الظل.</div>
+<div class="word an" ${D(1)}><span style="color:var(--bad);font-weight:900">ضا</span>لين · <span style="color:var(--bad);font-weight:900">طا</span>غين</div>
+<p class="an" ${D(2)}>بعد حرف <b>مفخم</b> (ض، ط) ← الألف <b>تفخم</b>.</p><p class="an" ${D(3)}>بعد حرف <b>مرقق</b> ← الألف <b>ترقق</b>.</p>
+<p class="an" ${D(4)}>عشان كذا الألف «يجوز فيها <b>التفخيم والترقيق</b>»، مو التفخيم بس.</p>`,
+ q:['الألف من الحروف التي يجوز فيها:',['التفخيم فقط','الترقيق فقط','التفخيم والترقيق'],2,'تتبع الحرف اللي قبلها: تفخم بعد المفخم وترقق بعد المرقق.']},
+{t:'⚖️ الأنعام: الحسنة بعشر',h:`<div class="sub">«من جاء بالحسنة فله عشر أمثالها، ومن جاء بالسيئة فلا يجزى إلا مثلها»</div>
+<div class="scale"><div><i style="--h:130px;background:var(--ok)"></i><b>حسنة ×١٠</b><br><small>وقد تصل ٧٠٠ ضعف</small></div><div><i style="--h:14px;background:var(--bad);animation-delay:.6s"></i><b>سيئة ×١</b></div></div>
+<p class="an" ${D(3)}>الحسنة تتضاعف <b>فضلًا</b> من الله، والسيئة بمثلها <b>عدلًا</b>. ولا يُظلمون: ما ينقص من جزائهم شي.</p>
+<p class="an" ${D(4)}><b>دينًا قيمًا:</b> مستقيم بلا عوج · <b>ملة إبراهيم حنيفًا</b> = الإسلام · <b>ولا تزر وازرة وزر أخرى:</b> ما أحد يشيل ذنب أحد.</p>`,
+ q:['من رحمة الله بعباده أن جعل الحسنة بـ:',['عشر أمثالها','خمسة أمثالها','سبعة أمثالها'],0,'فضلًا منه، والسيئة بمثلها عدلًا.']},
+{t:'🧱 الصف ١–٤: بنيان مرصوص',h:`<div class="sub">سورة الصف <b>مدنية، ١٤ آية</b>. المسلمين قالوا: لو نعرف أحب الأعمال لله سويناه، ولما انفرض الجهاد كرهه بعضهم، فنزلت: «لِمَ تقولون ما لا تفعلون».</div>
+<div class="wall">${Array.from({length:24},(_,i)=>`<i style="animation-delay:${.3+i*.06}s"></i>`).join('')}</div>
+<p class="an" ${D(5)}><b>بنيان مرصوص:</b> ملصق بعضه ببعض <b>لا فرجة فيه</b>، مثل هالجدار. وكذا لازم يكون صف المجاهدين.</p>
+<p class="an" ${D(6)}><b>كبر مقتًا:</b> المقت = <b>أشد أنواع البغض</b> · <b>سبّح لله:</b> نزّهه · <b>العزيز:</b> الغالب · <b>الحكيم:</b> ما يفعل إلا بحكمة.</p>`,
+ q:['معنى «مرصوص»:',['ملصق لا فرجة فيه','عالٍ مرتفع','قديم'],0,'زي الجدار: الطوب لاصق ببعض بلا فراغ.']},
+{t:'🧔 الصف ٥–٦: موسى وعيسى',h:`<div class="vs"><div class="an" ${D(1)}><div style="font-size:30px">🪄</div><b>موسى</b><br>«يا <b>قوم</b>» لأنه منهم<br><small>آذوه وقالوا عنه «آدر»</small><br><small>معجزاته: العصا واليد البيضاء</small></div>
+<div class="an" ${D(2)}><div style="font-size:30px">✨</div><b>عيسى</b><br>«يا <b>بني إسرائيل</b>» لأنه مو منهم<br><small>بشّر بنبي اسمه <b>أحمد</b> ﷺ</small><br><small>معجزاته: إحياء الموتى وإبراء الأكمه</small></div></div>
+<p class="an" ${D(3)}><b>زاغوا:</b> مالوا عن الحق · <b>الفاسقين:</b> الخارجين عن طاعة الله · <b>مصدقًا لما بين يدي:</b> مؤيد للتوراة · <b>البينات:</b> الحجج والمعجزات.</p>`,
+ q:['النبي الذي بشّر بمحمد ﷺ في سورة الصف:',['موسى','عيسى','سليمان'],1,'قال ﷺ: «أنا دعوة أبي إبراهيم وبشارة عيسى».']},
+{t:'💡 الصف ٧–٩: نور الله ما ينطفي',h:`<div class="word an" ${D(1)}>🕯️ ← 😮‍💨 ← <span style="color:var(--gold)">☀️</span></div>
+<p class="an" ${D(2)}><b>يريدون ليطفئوا نور الله بأفواههم:</b> نور الله = <b>دينه وشرعه</b>، وبأفواههم = بكلامهم إنه سحر وكهانة. مثل واحد ينفخ على الشمس!</p>
+<p class="an" ${D(3)}><b>والله متم نوره:</b> مظهر دينه وناشره · <b>الهدى ودين الحق:</b> القرآن والإسلام · <b>ليظهره:</b> يعليه على كل الأديان.</p>
+<p class="an" ${D(4)}><b>ومن أظلم ممن افترى على الله الكذب:</b> ما في أحد أظلم منه، والله ما يهدي الظالمين.</p>`,
+ q:['المراد بـ«نور الله»:',['الشمس','دين الله وشرعه','الملائكة'],1,'نور الله هنا دينه وشرعه، والكفار يبون يطفونه بكلامهم.']},
+{t:'💰 الصف ١٠–١٣: التجارة الرابحة',h:`<div class="sub">«هل أدلكم على تجارة تنجيكم من عذاب أليم» (استفهام للعرض والتشويق)</div>
+<div class="eqn"><span class="an" ${D(1)}>الإيمان بالله ورسوله</span><em class="an" ${D(2)}>+</em><span class="an" ${D(3)}>الجهاد بالمال والنفس</span><em class="an" ${D(4)}>=</em><span class="an" ${D(5)}>مغفرة الذنوب</span><em class="an" ${D(6)}>+</em><span class="an" ${D(7)}>جنات عدن</span><em class="an" ${D(8)}>+</em><span class="an" ${D(9)}>نصر وفتح قريب</span></div>
+<p class="an" ${D(10)}><b>جنات عدن:</b> إقامة دائمة · <b>وأخرى تحبونها:</b> النصر وفتح مكة وفارس والروم · <b>أنواع الجهاد:</b> جهاد النفس، وجهاد مع الخلق، وجهاد أعداء الله.</p>`,
+ q:['التجارة الرابحة في سورة الصف هي:',['التجارة بالأموال','الإيمان بالله ورسوله والجهاد بالمال والنفس','بناء المساكن'],1,'رأس مالها الإيمان والجهاد، وربحها المغفرة والجنة والنصر.']},
+{t:'🛡️ الصف ١٤: أنصار الله',h:`<div class="sub">النداء الثاني للمؤمنين في السورة: «كونوا أنصار الله»</div>
+<div class="word an" ${D(1)}>✨ ← 👥×١٢ ← 🏆</div>
+<p class="an" ${D(2)}><b>الحواريون:</b> أصفياء عيسى وأنصاره، وكانوا <b>١٢ رجلًا</b> · <b>من أنصاري إلى الله:</b> من أعواني لنصر دين الله؟</p>
+<p class="an" ${D(3)}><b>فأيدنا:</b> فقوّينا ونصرنا · <b>فأصبحوا ظاهرين:</b> غالبين منتصرين.</p>
+<p class="an" ${D(4)}>ترشد الآية: التربية بالقدوة · الله يؤيد المؤمنين · من علامات الساعة دعوة عيسى إلى الإسلام.</p>`,
+ q:['الحواريون هم أنصار:',['عيسى','موسى','محمد ﷺ'],0,'أصفياء عيسى عليه السلام، وكانوا اثني عشر رجلًا.']},
+{t:'🃏 اقلب البطاقة',h:`<div class="sub">اضغط على الكلمة، تنقلب وتطلع معناها. حاول تقول المعنى قبل لا تضغط.</div>
+<div class="flip">${[['زاغوا','مالوا عن الحق'],['المقت','أشد أنواع البغض'],['ليبلوكم','ليختبركم'],['فأيدنا','فقوّينا ونصرنا'],['ظاهرين','غالبين منتصرين'],['خلائف الأرض','خلفًا للأمم السابقة'],['فينبئكم','فيخبركم'],['قيمًا','مستقيمًا لا عوج فيه'],['سبّح','نزّه وقدّس'],['البينات','الحجج والمعجزات']].map(x=>`<div class="fc"><div><div class="f">${x[0]}</div><div class="bk">${x[1]}</div></div></div>`).join('')}</div>`,
+ init(el){el.querySelector('.flip').onclick=e=>{const c=e.target.closest('.fc');c&&c.classList.toggle('on');};}}
+];
+let cur=+(localStorage.getItem('qr_lx')||0);if(!(cur<SL.length))cur=0;
+const S=document.getElementById('lxs'),Q=document.getElementById('lxq');
+function draw(){const s=SL[cur];try{localStorage.setItem('qr_lx',cur)}catch(e){}
+ document.getElementById('lxn').textContent=(cur+1)+' / '+SL.length;document.getElementById('lxp').innerHTML=`<i style="width:${(cur+1)/SL.length*100}%"></i>`;
+ S.innerHTML=`<h2>${s.t}</h2>${s.h}`;s.init&&s.init(S);
+ Q.innerHTML=s.q?`<div class="qq"><b>❓ ${s.q[0]}</b><div class="qo">${s.q[1].map((o,i)=>`<button class="o" data-i="${i}">${o}</button>`).join('')}</div><div class="wy"></div></div>`:'';
+ if(s.q)Q.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const bs=Q.querySelectorAll('.o');if(bs[0].disabled)return;bs.forEach(x=>x.disabled=true);const ok=+b.dataset.i===s.q[2];bs[s.q[2]].classList.add('ok');if(!ok)b.classList.add('no');
+  Q.querySelector('.wy').innerHTML=(ok?'<b style="color:var(--ok)">صح! 👏</b> ':'<b style="color:var(--bad)">غلط.</b> ✅ الصح: <b>'+s.q[1][s.q[2]]+'</b>. ')+'💡 '+s.q[3];});
+ document.getElementById('lxb').disabled=cur===0;document.getElementById('lxf').textContent=cur===SL.length-1?'خلصت 🎉':'التالي ←';}
+document.getElementById('lxb').onclick=()=>{if(cur>0){cur--;draw();window.scrollTo(0,0);}};
+document.getElementById('lxf').onclick=()=>{if(cur<SL.length-1){cur++;draw();window.scrollTo(0,0);}else{cur=0;draw();}};
+document.getElementById('lxr').onclick=draw;draw();
+})();
+</script></body>
 </html>
