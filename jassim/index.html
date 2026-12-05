@@ -490,7 +490,7 @@ html.lite .breath{animation:none}
 .lmb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lmb .ghost2{padding:8px 12px;font-size:.92rem}.lmb .ghost2 small{color:var(--dim);font-weight:600;font-size:.78rem}.lmq{padding:9px 14px!important;font-size:.95rem!important;width:auto!important}.lmq small{font-weight:600;opacity:.85}.lmc{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--dim)}
 .xlk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.xlk a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.xlk b{display:block;font-size:15px}.xlk small{color:var(--dim);font-size:12px}
 .xlk1{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--acc);color:#fff;border-radius:12px;padding:10px;margin:8px 0}
-.qfr{position:fixed;left:0;right:0;width:100%;border:0;background:var(--bg);z-index:5}
+.qdone{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:var(--ok,#16a34a);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}.qdone small{opacity:.85;margin-inline-start:4px}.qfr{position:fixed;left:0;right:0;width:100%;border:0;background:var(--bg);z-index:5}
 </style>
 
 </head><body><header class="site" id="hdr"></header>
@@ -5883,6 +5883,7 @@ function embedPage(k){stopSay();nav.hidden=true;setH(k);markNav('');
  f.onload=()=>{try{const t=document.documentElement.dataset.theme;if(t)f.contentDocument.documentElement.dataset.theme=t;}catch(e){}};
  f.srcdoc=QPAGES[k];fit();addEventListener('resize',fit);setTimeout(fit,300);scrollTo(0,0);}
 function taskPage(s){stopSay();nav.hidden=true;setH('t-'+s);markNav('subs');const o=SUBS[s];const u=units(s);
+ if(s==='quran'){embedPage('quran');const b=document.createElement('button');b.className='qdone';b.innerHTML=`✅ خلصت هالجلسة <small>${ar(u.done)}/${ar(u.total)}</small>`;app.appendChild(b);b.onclick=()=>{const t=rd('j_task');t[s]=(t[s]||0)+1;wr('j_task',t);toast('👏 تمام');subjects();};return;}
  app.innerHTML=`<div class="labhd"><h1>${o.e} ${o.n}</h1><p>${o.how}</p></div><div class="labbox"><div class="state mid">الجلسات المنجزة: ${ar(u.done)} من ${ar(u.total)}</div>${o.link?`<a class="xlk1" href="#${o.link}">${s==='quran'?'📖 افتح صفحة الحفظ والمراجعة':'✍️ افتح التعابير والترجمات من الامتحانات السابقة'}</a>`:''}
  ${s==='arabW'?`<div class="etp"><b>✍️ الموضوع (اكتب مقال بحدود ١٨ سطر):</b><select id="etp">${ESSAY_TOPICS.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><small>الخطة: مقدمة (٣ أسطر) ← ٣ فقرات عرض (٤ أسطر لكل وحدة، فكرة + مثال/دليل) ← خاتمة تبدأ بـ «وخلاصة القول». كل فقرة بسطر جديد.</small></div>`:''}
  ${o.write?`<textarea id="wt" rows="14" placeholder="${s==='engW'?'Write here...':'اكتب هني... (كل فقرة بسطر جديد)'}" ${s==='engW'?'dir="ltr"':''}></textarea><div class="row">${s==='arabW'?'<button class="big" id="eg">✅ صحح مقالي</button>':''}<button class="aib2" id="wg" hidden>✨ صحح لي بالذكاء</button></div><div id="eo"></div><div id="wo"></div>`:''}
