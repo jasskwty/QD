@@ -71,7 +71,7 @@ th{color:var(--dim);font-weight:600}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
-</style>
+.simp{background:var(--okb);border-radius:12px;padding:10px 12px;font-weight:600}</style>
 <style>
 header.top{background:linear-gradient(160deg,#7A3E0F,#B45309 60%,#D97706)}
 .en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:17px}
@@ -212,23 +212,28 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:15px}
 
 <!-- ===== English translation ===== -->
 <section id="s-et">
-<div class="card tip"><b>الترجمة (٣٠ درجة، ٢×١٥)</b>: حوار عربي من سطرين تترجمه إلى إنجليزي سليم. ترجم على ورقة أولًا، ثم اكشف الإجابة النموذجية الرسمية.
+<div class="card tip"><b>الترجمة (٣٠ درجة، ٢×١٥)</b>: حوار عربي من سطرين تترجمه إلى إنجليزي سليم. ترجم على ورقة أولًا، ثم اكشف <b>الترجمة السهلة</b> (كلمات بسيطة بمستوى A2–B1). والنموذج الرسمي موجود تحتها إذا بغيته.
 <div class="row" style="margin-top:8px"><button class="btn" data-openall="s-et">اكشف الكل</button><button class="btn" data-closeall="s-et">أخفِ الكل</button></div></div>
 <div class="card note"><b>لاحظ التكرار:</b> الديوانية جاءت ٣ مرات، القهوة العربية مرتين، والكتابة مرتين، والمقاهي مرة. احفظ مفرداتها.</div>
 <div id="et"></div>
 <div class="card">
-<h3>مفردات تتكرر</h3>
+<h3>مفردات تتكرر (بالكلمات السهلة)</h3>
 <table>
-<tr><td>ديوانية / تجمع غير رسمي</td><td class="en">Diwaniya / an informal (social) gathering</td></tr>
+<tr><td>ديوانية / تجمع غير رسمي</td><td class="en">Diwaniya / an informal meeting</td></tr>
 <tr><td>التقاليد الكويتية</td><td class="en">Kuwaiti traditions</td></tr>
-<tr><td>يلعب دورًا اجتماعيًا وسياسيًا</td><td class="en">plays a social and political role</td></tr>
-<tr><td>تعزيز الروابط بين العائلات</td><td class="en">reinforcing ties among families</td></tr>
-<tr><td>القهوة العربية / الهيل</td><td class="en">Arabian coffee (Qahwa) / cardamom</td></tr>
-<tr><td>رائحة وطعم مميزان</td><td class="en">distinctive aroma (fragrance) and taste</td></tr>
-<tr><td>تمدهم بالطاقة</td><td class="en">provides them with energy</td></tr>
-<tr><td>توثيق ونقل المعلومات</td><td class="en">to document and pass on information</td></tr>
-<tr><td>منذ أكثر من خمسة آلاف سنة</td><td class="en">for over / more than five thousand years</td></tr>
-<tr><td>معك حق / هذا صحيح</td><td class="en">Right you are. / That's true. / That's right.</td></tr>
+<tr><td>يلعب دورًا اجتماعيًا وسياسيًا</td><td class="en">has a social and political role</td></tr>
+<tr><td>تعزيز الروابط بين العائلات</td><td class="en">making strong relationships between families</td></tr>
+<tr><td>القهوة العربية / الهيل</td><td class="en">Arabic coffee / cardamom</td></tr>
+<tr><td>رائحة وطعم مميزان</td><td class="en">a special smell and taste</td></tr>
+<tr><td>تمدهم بالطاقة</td><td class="en">gives them energy</td></tr>
+<tr><td>توثيق ونقل المعلومات</td><td class="en">to keep (record) and share information</td></tr>
+<tr><td>منذ أكثر من خمسة آلاف سنة</td><td class="en">more than five thousand years ago</td></tr>
+<tr><td>معك حق / هذا صحيح</td><td class="en">You are right. / That is true.</td></tr>
+<tr><td>يناقش / يتحدث عن</td><td class="en">talk about</td></tr>
+<tr><td>مهم جدًا / جوهري</td><td class="en">very important</td></tr>
+<tr><td>يفضّل</td><td class="en">like … more / prefer</td></tr>
+<tr><td>المقاهي قديمًا</td><td class="en">cafés in the past</td></tr>
+<tr><td>بلطف</td><td class="en">nicely / kindly</td></tr>
 </table>
 </div>
 </section>
@@ -264,19 +269,19 @@ $('#ew').innerHTML=`<div class="card note"><b>لاحظ:</b> أغلب الموا�
 <details><summary>Suggested outline (مقترح من عندي)</summary><ul class="en">${o.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`).join('');
 
 const ET=[
- ['2023–2024','سعد: تعتبر الديوانية جزءًا مهمًا في التقاليد الكويتية.<br>حمد: معك حق. كما أنها تلعب دورًا اجتماعيًا وسياسيًا هامًا في المجتمع.','Saad: The Diwaniyah is considered an important part of the Kuwaiti traditions.<br>Hamad: Right you are. It also plays an important social and political role in the society.',1],
- ['2022–2023','عبدالله: لماذا يفضل الكثير من الناس شرب القهوة العربية؟<br>أحمد: لأن لها رائحة وطعمًا مميزين، وتمدهم بالطاقة.','Abdullah: Why do a lot of people prefer to drink the Arabian coffee?<br>Ahmed: Because it has distinctive fragrance (aroma / smell) and taste and it provides them with energy.',1],
- ['2021–2022','بدر: بدأ الناس الكتابة منذ أكثر من خمسة آلاف سنة.<br>سالم: هذا صحيح، فقد طوّر الناس الكتابة لتوثيق ونقل المعلومات.','Bader: People began writing more than five thousand years ago.<br>Salim: That’s true. People have developed writing to document and pass on information.',1],
- ['2019–2020','أحمد: الديوانية هي تجمع غير رسمي للرجال لمناقشة الأمور الرياضية والأدبية والسياسية.<br>علي: وهي تلعب دورًا جوهريًا لتعزيز الروابط القوية بين العائلات في الكويت.','Ahmad: Diwaniya is an informal gathering for men to discuss sports, literature and political issues.<br>Ali: And it plays a vital role in reinforcing strong ties among families in Kuwait.',1],
- ['2018–2019','سعد: الديوانيات هي تجمعات اجتماعية غير رسمية في الكويت.<br>حمد: نعم. يلتقي الرجال فيها لمناقشة أمور عديدة مثل الأعمال التجارية والقضايا الاجتماعية وكذلك الرياضة.','Saad: Diwaniyas are informal social gatherings in Kuwait.<br>Hamad: Yes. Men meet there to discuss many things such as business, social issues and sports.',1],
- ['2017–2018','سلمى: هل تعلم أن المقاهي قديمًا كانت أماكن مبهجة بها رفوف كتب ومرايا وأثاث جيد؟<br>حسن: نعم، فقد كانت أماكن هادئة يتحدث الناس فيها بلطف مع بعضهم البعض.','Salma: Do you know that coffee houses in the past were pleasant places with bookshelves, mirrors and good furniture?<br>Hassan: Yes, they were calm places where people talked cordially to each other.',1],
- ['2016–2017','سلمى: لا زالت البشرية تمارس الكتابة منذ ما يربو على خمسة آلاف عام.<br>ماجدة: نعم، وقد تم تطوير الكتابة لتسجيل وتمرير المعلومات.','Salma: Human beings have been writing for over five thousand years.<br>Majda: That’s right. Writing has been developed to document and pass on information.',1],
- ['2015–2016','مرام: لماذا تفضلين القهوة العربية؟<br>سارة: لأن الهيل يجعلها ذات طعم ورائحة مميزة.','Maram: Why do you prefer Arabian coffee / Qahwa?<br>Sara: Because cardamom gives it distinctive taste and fragrance.',1],
+ ['2023–2024','سعد: تعتبر الديوانية جزءًا مهمًا في التقاليد الكويتية.<br>حمد: معك حق. كما أنها تلعب دورًا اجتماعيًا وسياسيًا هامًا في المجتمع.','Saad: The Diwaniyah is considered an important part of the Kuwaiti traditions.<br>Hamad: Right you are. It also plays an important social and political role in the society.',1,'Saad: The Diwaniya is an important part of Kuwaiti traditions.<br>Hamad: You are right. It also has an important social and political role in society.'],
+ ['2022–2023','عبدالله: لماذا يفضل الكثير من الناس شرب القهوة العربية؟<br>أحمد: لأن لها رائحة وطعمًا مميزين، وتمدهم بالطاقة.','Abdullah: Why do a lot of people prefer to drink the Arabian coffee?<br>Ahmed: Because it has distinctive fragrance (aroma / smell) and taste and it provides them with energy.',1,'Abdullah: Why do many people like to drink Arabic coffee?<br>Ahmed: Because it has a special smell and taste, and it gives them energy.'],
+ ['2021–2022','بدر: بدأ الناس الكتابة منذ أكثر من خمسة آلاف سنة.<br>سالم: هذا صحيح، فقد طوّر الناس الكتابة لتوثيق ونقل المعلومات.','Bader: People began writing more than five thousand years ago.<br>Salim: That’s true. People have developed writing to document and pass on information.',1,'Bader: People started writing more than five thousand years ago.<br>Salem: That is true. People made writing better to keep and share information.'],
+ ['2019–2020','أحمد: الديوانية هي تجمع غير رسمي للرجال لمناقشة الأمور الرياضية والأدبية والسياسية.<br>علي: وهي تلعب دورًا جوهريًا لتعزيز الروابط القوية بين العائلات في الكويت.','Ahmad: Diwaniya is an informal gathering for men to discuss sports, literature and political issues.<br>Ali: And it plays a vital role in reinforcing strong ties among families in Kuwait.',1,'Ahmad: The Diwaniya is an informal meeting for men to talk about sports, literature and politics.<br>Ali: And it has a very important role in making strong relationships between families in Kuwait.'],
+ ['2018–2019','سعد: الديوانيات هي تجمعات اجتماعية غير رسمية في الكويت.<br>حمد: نعم. يلتقي الرجال فيها لمناقشة أمور عديدة مثل الأعمال التجارية والقضايا الاجتماعية وكذلك الرياضة.','Saad: Diwaniyas are informal social gatherings in Kuwait.<br>Hamad: Yes. Men meet there to discuss many things such as business, social issues and sports.',1,'Saad: Diwaniyas are informal social meetings in Kuwait.<br>Hamad: Yes. Men meet there to talk about many things like business, social problems and sports.'],
+ ['2017–2018','سلمى: هل تعلم أن المقاهي قديمًا كانت أماكن مبهجة بها رفوف كتب ومرايا وأثاث جيد؟<br>حسن: نعم، فقد كانت أماكن هادئة يتحدث الناس فيها بلطف مع بعضهم البعض.','Salma: Do you know that coffee houses in the past were pleasant places with bookshelves, mirrors and good furniture?<br>Hassan: Yes, they were calm places where people talked cordially to each other.',1,'Salma: Did you know that cafés in the past were happy places with bookshelves, mirrors and nice furniture?<br>Hassan: Yes, they were quiet places, and people talked nicely to each other there.'],
+ ['2016–2017','سلمى: لا زالت البشرية تمارس الكتابة منذ ما يربو على خمسة آلاف عام.<br>ماجدة: نعم، وقد تم تطوير الكتابة لتسجيل وتمرير المعلومات.','Salma: Human beings have been writing for over five thousand years.<br>Majda: That’s right. Writing has been developed to document and pass on information.',1,'Salma: People have been writing for more than five thousand years.<br>Majda: Yes, and people made writing better to record and share information.'],
+ ['2015–2016','مرام: لماذا تفضلين القهوة العربية؟<br>سارة: لأن الهيل يجعلها ذات طعم ورائحة مميزة.','Maram: Why do you prefer Arabian coffee / Qahwa?<br>Sara: Because cardamom gives it distinctive taste and fragrance.',1,'Maram: Why do you like Arabic coffee more?<br>Sara: Because cardamom gives it a special taste and smell.'],
  ['2017–2018 · into Arabic','Japanese people are known for their intelligence, good manners, and strong health. But what is it about Japan’s culture that makes the Japanese so remarkably successful? We believe the answer may lie in Japan’s education system.','يشتهر اليابانيون بذكائهم وأخلاقهم الحسنة وصحتهم الجيدة. ولكن ما الذي يوجد في الثقافة اليابانية فيجعلهم ناجحين بهذا الشكل الملحوظ؟ نعتقد أن الجواب قد يكون في نظام التعليم الياباني.',0],
  ['2016–2017 · into Arabic','Some of the results might even shock us – when we realise, for instance, how much time we spend watching television and how little time remains for the people closest to us. By using the time-schedule techniques, you can improve your ability to function more effectively – even when time is tight and pressures are high.','بعض النتائج قد تصدمنا -عندما ندرك، على سبيل المثال، كم من الوقت نقضيه في مشاهدة التلفاز، وضآلة الوقت الذي يتبقى لأقرب الناس إلينا. وباستخدام تقنيات الجدول الزمني، يمكنك تحسين قدرتك على العمل بشكل أكثر فاعلية -حتى عندما يكون الوقت ضيقًا والضغوط كثيرة.',0],
  ['2015–2016 · into Arabic','Read anything at school, regardless of whether you find it interesting or not. Reading expands your vocabulary. Even a "boring" text can teach you new words. Having a larger vocabulary store will help you better express yourself. You will be able to speak, write, and think more efficiently.','اقرأ أي شيء في المدرسة سواء وجدته شيقًا أم لا. القراءة تزيد من حصيلة مفرداتك، حتى النص الممل يمكنك أن تتعلم منه كلمات جديدة. عندما تمتلك حصيلة أكبر من المفردات فإنك تستطيع أن تعبر بطريقة أحسن، فيكون بمقدورك أن تتحدث، وتكتب، وتفكر بطريقة أكثر فعالية.',0]
 ];
-$('#et').innerHTML=ET.map(([y,q,a,toEn])=>`<div class="card qa"><h3><bdi>${y}</bdi></h3><div class="q ${toEn?'ar-t':'en'}">${q}</div><button class="rv" style="margin-top:6px">اكشف الإجابة النموذجية</button><div class="a ${toEn?'en':'ar-t'}">${a}</div></div>`).join('');
+$('#et').innerHTML=ET.map(([y,q,a,toEn,sm])=>`<div class="card qa"><h3><bdi>${y}</bdi></h3><div class="q ${toEn?'ar-t':'en'}">${q}</div><button class="rv" style="margin-top:6px">${sm?'اكشف الترجمة السهلة':'اكشف الإجابة النموذجية'}</button><div class="a">${sm?`<div class="en simp">${sm}</div><details style="margin-top:8px"><summary class="dim">النموذج الرسمي (كلماته أصعب)</summary><div class="en">${a}</div></details>`:`<div class="${toEn?'en':'ar-t'}">${a}</div>`}</div></div>`).join('');
 
 const ES=[
  ['2023–2024','What are the solutions for children’s unnecessary use of mobiles?',['limiting screen time','encouraging outdoor activities','setting up specific areas at home where no technology is allowed / promoting face-to-face communication','using technology potentials to guide children towards educational content']],
