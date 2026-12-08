@@ -2573,7 +2573,7 @@ let AI=null,AIimg=false,aiState='wait';const aiWait=[];
  document.documentElement.classList.toggle('has-ai',aiState==='on');aiWait.splice(0).forEach(f=>f());})();
 const onAI=f=>aiState==='wait'?aiWait.push(f):f();
 window.__jAI=()=>({AI,aiState,md});
-window.__setKey=async(key)=>{wr('jai',{prov:'gemini',model:'gemini-2.5-flash',key});AI=keyAI();aiState='on';document.documentElement.classList.add('has-ai');return AI('قل «هلا جاسم، أنا شغال ✅» بس.',{});};
+window.__setKey=async(key)=>{wr('jai',{prov:'gemini',model:'gemini-3.5-flash',key});AI=keyAI();aiState='on';document.documentElement.classList.add('has-ai');return AI('قل «هلا جاسم، أنا شغال ✅» بس.',{});};
 const KB=(()=>{let o='';L.forEach((l,i)=>{o+=`\n## درس ${i+1}: ${l.t} (${l.s})\n`;l.slides.forEach(s=>{o+=`- ${s.t}: ${plain(s.x)}${s.b?' | التعريف: '+plain(s.b):''}${s.k?' | '+s.k.map(plain).join(' | '):''}\n`;});
  o+='أسئلة البنك: '+l.quiz.map(q=>q.k==='mc'?`${q.q} ← ${q.o[q.a]}`:q.k==='tf'?`${q.q} ← ${q.a?'صح':'خطأ'}${q.w?' ('+q.w+')':''}`:`${q.q} ← ${q.a}`).join(' ؛ ')+'\n';});return o;})();
 const RULES=`أنت «المعلم الذكي» الخاص لمادة ${SUBN} للصف الحادي عشر علمي في الكويت، الفترة الأولى. الطالب اسمه جاسم القناعي (صف ١١ع/٢)، وهذا موقعه الخاص. ناديه باسمه أحياناً، وشجعه بصدق وبدون مبالغة، وامتحانه ${SUBJ==='geo'?'الاثنين ٢٨ ديسمبر':'الأربعاء ٣٠ ديسمبر'}. تكلم باللهجة الكويتية البسيطة مثل مدرس خصوصي ودود وصبور، لكن التعاريف والمصطلحات العلمية اكتبها بالفصحى مثل الكتاب.
@@ -5968,7 +5968,7 @@ function keyAI(){const call=async(input,opt={})=>{const k=AIK();const turns=toTu
     let text='';for await(const ev of st){if(ev.type==='content_block_delta'&&ev.delta.type==='text_delta'){text+=ev.delta.text;opt.onText&&opt.onText({text,delta:ev.delta.text});}}
     const fin=await st.finalMessage();if(fin.stop_reason==='refusal')throw {code:'refused'};if(!text)throw {code:'empty_completion'};return {text,truncated:fin.stop_reason==='max_tokens'};}
    const contents=turns.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[...(i===turns.length-1&&imgs.length?imgs.map(x=>({inline_data:{mime_type:x.type,data:x.data}})):[]),{text:m.content}]}));
-   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${k.model||'gemini-2.5-flash'}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k.key},body:JSON.stringify({contents}),signal:opt.signal});
+   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${(!k.model||/gemini-2/.test(k.model))?'gemini-3.5-flash':k.model}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k.key},body:JSON.stringify({contents}),signal:opt.signal});
    const j=await r.json();if(!r.ok)throw {code:r.status===429?'rate_limited':r.status===400||r.status===403?'bad_key':'upstream_error',message:j.error&&j.error.message};
    const text=((j.candidates||[])[0]||{}).content?.parts?.map(p=>p.text||'').join('')||'';if(!text)throw {code:'empty_completion'};opt.onText&&opt.onText({text,delta:text});return {text,truncated:false};}
   catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};if(e&&e.code)throw e;const st=e&&e.status;throw {code:st===401||st===403?'bad_key':st===429?'rate_limited':'upstream_error',message:String(e&&e.message||e)};}};
@@ -5978,7 +5978,7 @@ function aiKeyBox(){const k=AIK();return `<div class="sbox"><b>✨ الذكاء 
  <div class="row"><select id="kp"><option value="gemini" ${k.prov!=='claude'?'selected':''}>Gemini (مجاني)</option><option value="claude" ${k.prov==='claude'?'selected':''}>Claude (مدفوع)</option></select><select id="km"></select></div>
  <input id="kk" type="password" placeholder="الصق المفتاح هني" value="${k.key?'••••••••':''}" dir="ltr" autocomplete="off"><div class="row"><button class="big" id="ks">احفظ وجرّب</button>${k.key?'<button class="ghost2" id="kx">امسح المفتاح</button>':''}</div><span class="why" id="kr"></span>
  <small class="hint">🔑 <b>مفتاح Gemini مجاني:</b> ادخل aistudio.google.com/apikey بحساب قوقل، اضغط Create API key، وانسخه هني.<br>🔑 <b>Claude:</b> من console.anthropic.com (مدفوع).<br>لا ترسل المفتاح لأحد.</small></div>`;}
-function bindKeyBox(d){const kp=d.querySelector('#kp'),km=d.querySelector('#km');const M={gemini:[['gemini-2.5-flash','Gemini 2.5 Flash (سريع ومجاني)']],claude:[['claude-opus-5-5','Claude Opus 5.5 (الأقوى)'],['claude-haiku-5-5','Claude Haiku 5.5 (الأرخص)']]};
+function bindKeyBox(d){const kp=d.querySelector('#kp'),km=d.querySelector('#km');const M={gemini:[['gemini-3.5-flash','Gemini 3.5 Flash (سريع ومجاني)']],claude:[['claude-opus-5-5','Claude Opus 5.5 (الأقوى)'],['claude-haiku-5-5','Claude Haiku 5.5 (الأرخص)']]};
  const fill=()=>{const k=AIK();km.innerHTML=M[kp.value].map(([v,t])=>`<option value="${v}" ${k.model===v?'selected':''}>${t}</option>`).join('');};fill();kp.onchange=fill;
  d.querySelector('#ks').onclick=async()=>{const v=d.querySelector('#kk').value.trim();const k=AIK();const key=v&&!v.startsWith('••')?v:k.key;if(!key){toast('الصق المفتاح');return;}wr('jai',{prov:kp.value,model:km.value,key});
   const r=d.querySelector('#kr');r.textContent='يجرب...';AI=keyAI();aiState='on';document.documentElement.classList.add('has-ai');
