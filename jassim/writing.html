@@ -242,7 +242,7 @@ $('#qkks').onclick=async()=>{const k=$('#qkkey').value.trim(),r=$('#qkkr');if(!k
 const escq=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 async function mark(prompt,out,btn){const j=getAI();if(!j){out.textContent='⚠️ المصحح الذكي مو شغال هني. افتح الصفحة من الموقع الرئيسي (أو حط مفتاح Gemini من ⚙️).';return}
  btn.disabled=true;out.textContent='يصحح…';
- try{const r=await j.AI(prompt,{onText:({text})=>{out.innerHTML=j.md?j.md(text):escq(text)}});out.innerHTML=j.md?j.md(r.text):escq(r.text)}catch(e){out.textContent='صار خطأ بالتصحيح، جرّب مرة ثانية.'}btn.disabled=false}
+ try{const r=await j.AI(prompt,{onText:({text})=>{out.innerHTML=j.md?j.md(text):escq(text)}});out.innerHTML=j.md?j.md(r.text):escq(r.text)}catch(e){out.textContent=(e&&e.code==='rate_limited'?'قوقل زحمة الحين، انتظر دقيقة وجرّب.':e&&e.code==='bad_key'?'المفتاح فيه مشكلة، حطه من جديد.':'صار خطأ بالتصحيح، جرّب مرة ثانية.')+(e&&e.message?' ('+String(e.message).slice(0,90)+')':'')}btn.disabled=false}
 let tri=store.get('tri',Math.floor(Math.random()*TRX.length));
 function showTr(){const x=TRX[tri%TRX.length];$('#trn').textContent=x[0]+' · '+'('+(tri%TRX.length+1)+'/'+TRX.length+')';$('#trq').innerHTML=escq(x[1])+'<br>'+escq(x[2]);$('#tra').value=store.get('tra'+tri,'');$('#trr').textContent=''}
 showTr();
