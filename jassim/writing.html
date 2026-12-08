@@ -71,7 +71,15 @@ th{color:var(--dim);font-weight:600}
 .prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
 footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
-.simp{background:var(--okb);border-radius:12px;padding:10px 12px;font-weight:600}.sbq{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}.sbq .q .en{font-weight:700}ul.simp{margin:6px 0;padding-inline-start:22px;direction:ltr;text-align:left}</style>
+.simp{background:var(--okb);border-radius:12px;padding:10px 12px;font-weight:600}.sbq{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}.sbq .q .en{font-weight:700}ul.simp{margin:6px 0;padding-inline-start:22px;direction:ltr;text-align:left}.qk textarea{width:100%;min-height:92px;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);direction:ltr;text-align:left;resize:vertical}
+.qk label{display:block;font-weight:700;margin:12px 0 4px}.qk label small{font-weight:400;color:var(--dim)}
+.qk .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.qk .big{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.qk .ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer}
+.qk .arq{direction:rtl;font-size:18px;line-height:1.8;background:var(--gold2);border-radius:12px;padding:10px 14px}
+.qk .topic{font-size:30px;font-weight:800;color:var(--acc);direction:ltr;text-align:center;padding:6px 0}
+.qk .res{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--acc2);white-space:pre-wrap;line-height:1.7}
+.qk .res:empty{display:none}.qk .cnt{color:var(--dim);font-size:13px;direction:rtl}
+</style>
 <style>
 header.top{background:linear-gradient(160deg,#7A3E0F,#B45309 60%,#D97706)}
 .en{direction:ltr;text-align:left;font-family:Georgia,"Times New Roman",serif;font-size:17px}
@@ -100,6 +108,23 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:15px}
 
 
 <!-- ===== English writing ===== -->
+<section id="s-qk" class="qk">
+<div class="card tip"><b>⚡ تدريب سريع قبل الامتحان</b>: تترجم أو تكتب، والذكاء يصحح لك ويقول لك وين الصح ووين الغلط.<div id="qkai" class="dim" style="margin-top:6px"></div></div>
+<div class="card"><h3>١. الترجمة</h3><div class="dim" id="trn"></div><div class="arq" id="trq"></div>
+<label for="tra">ترجمتك بالإنجليزي</label><textarea id="tra" placeholder="Ahmed: ...&#10;Ali: ..."></textarea>
+<div class="row"><button class="big" id="trc">✅ صحح ترجمتي</button><button class="ghost" id="trs">اكشف الترجمة السهلة</button><button class="ghost" id="trx">جملة ثانية ↻</button></div>
+<div class="res" id="trr"></div></div>
+<div class="card"><h3>٢. التعبير</h3><div class="dim">الموضوع:</div><div class="topic" id="ett"></div>
+<div class="row" style="justify-content:center;margin-top:0"><button class="ghost" id="etx">موضوع ثاني ↻</button></div>
+<label for="e1">Introduction <small>(٢–٣ جمل)</small></label><textarea id="e1"></textarea>
+<label for="e2">Body 1 <small>(٤–٥ جمل)</small></label><textarea id="e2"></textarea>
+<label for="e3">Body 2 <small>(٤–٥ جمل)</small></label><textarea id="e3"></textarea>
+<label for="e4">Conclusion <small>(٢–٣ جمل)</small></label><textarea id="e4"></textarea>
+<div class="cnt" id="ecn"></div>
+<div class="row"><button class="big" id="etc">✅ صحح تعبيري</button><button class="ghost" id="etclr">امسح وابدأ من جديد</button></div>
+<div class="res" id="etr"></div></div>
+</section>
+
 <section id="s-ew">
 <div class="card tip"><b>الكتابة (١٢٠ درجة)</b>: مقال أو تقرير من <b>١٤ جملة (١٦٠ كلمة)</b>، فيه مقدمة وفقرتان وخاتمة. المخطط (Outline) عليه ٢٠ درجة.</div>
 <div class="card">
@@ -155,9 +180,9 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:15px}
 <script>
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem('wr_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('wr_'+k,JSON.stringify(v))}catch(e){}}};
-const TABS=[['s-ew','English Writing'],['s-et','Set Book + Translation'],['s-es','English Summary']];
+const TABS=[['s-qk','⚡ تدريب سريع'],['s-ew','English Writing'],['s-et','Set Book + Translation'],['s-es','English Summary']];
 $('#tabs').innerHTML=TABS.map(([id,n])=>`<button class="tab" data-t="${id}">${n}</button>`).join('');
-function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));store.set('tab',id);}
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===id));store.set('tab2',id);}
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){show(b.dataset.t);window.scrollTo({top:0})}};
 
 const EW=[
@@ -200,12 +225,39 @@ const ES=[
 ];
 $('#es').innerHTML=ES.map(([y,q,ids])=>`<div class="card qa"><h3><bdi>${y}</bdi></h3><div class="q en">${q}</div><button class="rv" style="margin-top:6px">اكشف الأفكار المطلوبة</button><div class="a"><ul class="en">${ids.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 
+
+/* ===== quick practice ===== */
+const TRX=[["Unit 1 — Festivals", "أحمد: تلعب المهرجانات دورًا كبيرًا في زيادة عدد الزائرين للدولة.", "علي: فهي تساعد في زيادة الدخل القومي للدولة.", "Ahmed: Festivals help bring more visitors to the country.", "Ali: They also help the country earn more money."], ["Unit 1 — Festivals", "فهد: يرعى مهرجان القرين الثقافي المواهب الكويتية الشابة ويكرّم الفنانين من كل أنحاء الخليج العربي.", "عمر: بالتأكيد فهو يتخلله العديد من الحفلات الموسيقية، والمعارض وغيرها من الفعاليات الفنية.", "Fahad: The Qurain Cultural Festival supports young Kuwaiti talents and welcomes artists from all over the Arabian Gulf.", "Omar: Yes. It has many music shows, art exhibitions, and other art events."], ["Unit 1 — Festivals", "سالم: يعتبر مهرجان هلا فبراير من أكثر الاحتفالات إبهارًا في الكويت.", "محمد: لقد أصبح المهرجان خلال عقد من الزمان ظاهرة قومية تخلق شعورًا بالوطنية لدى الكويتيين.", "Salem: Hala February Festival is one of the most beautiful festivals in Kuwait.", "Mohammed: In ten years, the festival became a national event. It makes Kuwaitis feel proud of their country."], ["Unit 1 — Festivals", "علي: يذهب الناس إلى الحج لأنه ركن من أركان الإسلام الخمسة.", "حمد: وهناك سبب آخر وهو الحصول على مغفرة الله.", "Ali: People go to Hajj because it is one of the five pillars of Islam.", "Hamad: Another reason is to ask Allah to forgive them."], ["Unit 2 — Family", "فهد: في أي المناسبات يلتقي عادة أفراد الأسرة؟", "سعد: يتقابل أفراد الأسرة عادة في حفلات أعياد الميلاد والزفاف والتخرج.", "Fahad: When do family members usually meet?", "Saad: Family members usually meet at birthday, wedding, and graduation parties."], ["Unit 2 — Family", "فهد: هل احتفلتم بعودة الجدة من الحج مؤخرًا؟", "سعد: نعم قمنا بتزيين البيت ودعونا العديد من الأقارب والأصدقاء.", "Fahad: Did you celebrate your grandmother's return from Hajj recently?", "Saad: Yes. We decorated the house and invited many relatives and friends."], ["Unit 2 — Family", "هيا: نجتمع عادة في بيت جدي مساء يوم الجمعة.", "حصة: نعم – فهي عادة كويتية أصيلة يتواصل فيها مختلف الأجيال من أفراد الأسرة.", "Haya: We usually meet at our grandfather's house every Friday evening.", "Hessa: Yes. It is a special Kuwaiti custom where family members of different ages meet and spend time together."], ["Unit 3 — Coffee, Tea & Diwaniyah", "علي: أعجب الناس بطعم القهوة لأن لها مذاقًا طيبًا كما أنها تعطي طاقة.", "أحمد: لذلك يذهب الشباب إلى المقاهي لشرب القهوة ولقضاء وقت ممتع وللحديث مع بعضهم البعض.", "Ali: People like coffee because it tastes good and gives them energy.", "Ahmad: That is why young people go to cafés to drink coffee, have a good time, and talk to each other."], ["Unit 3 — Coffee, Tea & Diwaniyah", "فهد: تعتبر الديوانية جزءًا مهمًا في التقاليد الكويتية لأنها تقوي الروابط الأسرية.", "جابر: كما أنها تلعب دورًا اجتماعيًا وسياسيًا هامًا في المجتمع.", "Fahad: The Diwaniyah is an important part of Kuwaiti traditions because it makes family ties stronger.", "Jaber: It also has an important social and political role in society."], ["Unit 3 — Coffee, Tea & Diwaniyah", "سلوى: هناك العديد من المناسبات التي يُعد فيها الشاي ويُقدم في المجتمع الصيني.", "شهد: هذا صحيح وذلك إما لإظهار الاحترام أو لتقديم الاعتذار للآخرين أو في حفلات الزواج.", "Salwa: In Chinese society, people make and serve tea on many occasions.", "Shahd: That is right. They do this to show respect, say sorry, or celebrate weddings."], ["Unit 3 — Coffee, Tea & Diwaniyah", "جاسر: الكثير من رجال الأعمال يحتاجون للدخول إلى الإنترنت.", "سالم: نعم، وذلك لكي يبحثوا عن أحدث أخبار الأعمال ويستمعوا لأحدث التطورات العلمية.", "Jasser: Many business people need to use the Internet.", "Salem: They use it to find the latest business news and learn about the latest science news."], ["Unit 4 — Listening & Communication", "فهد: لا يوجد شيء أفضل من الاستماع لحكمة الآخرين.", "علي: هذا صحيح لتنمية الحكمة لدينا وتحسين مهارة التواصل.", "Fahad: Nothing is better than listening to other people's wise words.", "Ali: That is right. It helps us become wiser and communicate better."], ["Unit 4 — Listening & Communication", "سالم: يجب ألا تتحكم في المحادثة ولا أن تقاطع المحاور.", "سامي: أكيد لتحقيق الإنصات الفعال عند مواجهة أي نوع من التواصل.", "Salem: You should not control the conversation or interrupt the speaker.", "Sami: Yes. This helps you listen well in every conversation."], ["Unit 4 — Listening & Communication", "راشد: يتضمن التواصل بشكل فعال عددًا من نقاط القوة المحددة، وخاصة مهارات الاستماع.", "خالد: نعم هذا صحيح. إن الاستماع الجيد يساعدك على رؤية العالم من خلال الآخرين.", "Rashid: Good communication needs some important skills, especially listening skills.", "Khalid: Yes, that is right. Good listening helps you understand the world from other people's point of view."], ["Unit 4 — Listening & Communication", "فهد: يعتقد معظم خبراء التواصل أن الدفاعية تسبب مشاكل الاتصال.", "حسين: لكن المستمع الماهر يقوم بالتعديلات اللازمة أثناء محادثاته.", "Fahad: Most communication experts think that being defensive causes problems when people talk.", "Hussein: But a good listener makes the needed changes during conversations."], ["Unit 5 — Writing", "هدى: سيؤثر تطوير أجهزة الحاسوب على استخدام الناس للأقلام والأوراق.", "سلوى: هذا صحيح فسيستخدم الناس الرسائل الإلكترونية بدلًا من الرسائل التقليدية.", "Huda: Better computers will change the way people use pens and paper.", "Salwa: That is right. People will use emails instead of normal letters."], ["Unit 5 — Writing", "سالم: استخدم الناس في الماضي الصور التوضيحية كشكل من أشكال الكتابة بدلًا من الحروف.", "خالد: لأنه كان من السهل جدًا على أي شخص فهم معانيها.", "Salem: In the past, people used pictures to write instead of letters.", "Khalid: This was because anyone could understand what the pictures meant."], ["Unit 5 — Writing", "منى: تعتبر الأحرف العربية ثاني أكثر الأبجديات استخدامًا في العالم.", "سعاد: نعم، إنها لغة مميزة فهي تكتب من اليمين إلى الشمال وتحتوي على ثمانية وعشرين حرفًا.", "Mona: The Arabic alphabet is the second most used alphabet in the world.", "Su'ad: Yes. It is a special language. We write it from right to left, and it has 28 letters."], ["Unit 5 — Writing", "صفاء: ما الذي يجمع بين الكتابة العربية والصينية؟", "حنان: أعتقد أن كلاهما يعتبر شكلًا من أشكال الفن الثمين ووسيلة تواصل عملية.", "Safaa: What is the same about Arabic and Chinese writing?", "Hanan: I think both are valuable forms of art and useful ways to communicate."], ["Unit 5 — Writing", "أحمد: في العصور القديمة، طوّر الناس نوعًا من الكتابة لتوثيق المعلومات ونقلها.", "سامي: نعم وكانت الكتابة الأولى على شكل رسوم بيانية بدلًا من الحروف.", "Ahmed: In the past, people made writing to record and share information.", "Sami: Yes. The first writing used pictures instead of letters."], ["Unit 6 — Mobile Phones", "أحمد: يمكن أن تكون الهواتف المحمولة مفيدة جدًا أو ضارة جدًا اعتمادًا على الطريقة التي يستخدمها الناس.", "علي: أتفق تمامًا، يجب استخدامها بكل حرص.", "Ahmed: Mobile phones can be very useful or very harmful. It depends on how people use them.", "Ali: I totally agree. We must use them carefully."], ["Unit 6 — Mobile Phones", "أحمد: من المزايا الرائعة للهواتف المحمولة أنها تبقينا على اتصال مع كل من نحب.", "علي: بالنسبة لي، هذه أهم ميزة.", "Ahmed: One great thing about mobile phones is that they keep us in touch with everyone we love.", "Ali: For me, this is the most important thing."], ["Unit 6 — Mobile Phones", "أحمد: يجب على كل شخص توخي الحذر أثناء استخدام الهاتف المحمول لأنه قد يصرفهم عن العالم الحقيقي.", "علي: هذا صحيح، فيجب مراعاة مدة استخدامه.", "Ahmed: Everyone should be careful when using a mobile phone because it may take their attention away from the real world.", "Ali: That is right. We should think about how much time we spend using it."]];
+const TOPICS=['Festivals','Family Celebrations','Meeting Places','Good Listening','Writing','Mobile Phones'];
+function getAI(){try{const j=parent!==window&&parent.__jAI&&parent.__jAI();if(j&&j.aiState==='on'&&j.AI)return j}catch(e){}return null}
+$('#qkai').textContent=getAI()?'✨ المصحح الذكي شغال.':'⚠️ المصحح الذكي يحتاج الموقع الرئيسي: افتح هالصفحة من الموقع، وإذا ما اشتغل اضغط ⚙️ فوق وحط مفتاح Gemini المجاني.';
+const escq=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function mark(prompt,out,btn){const j=getAI();if(!j){out.textContent='⚠️ المصحح الذكي مو شغال هني. افتح الصفحة من الموقع الرئيسي (أو حط مفتاح Gemini من ⚙️).';return}
+ btn.disabled=true;out.textContent='يصحح…';
+ try{const r=await j.AI(prompt,{onText:({text})=>{out.innerHTML=j.md?j.md(text):escq(text)}});out.innerHTML=j.md?j.md(r.text):escq(r.text)}catch(e){out.textContent='صار خطأ بالتصحيح، جرّب مرة ثانية.'}btn.disabled=false}
+let tri=store.get('tri',Math.floor(Math.random()*TRX.length));
+function showTr(){const x=TRX[tri%TRX.length];$('#trn').textContent=x[0]+' · '+'('+(tri%TRX.length+1)+'/'+TRX.length+')';$('#trq').innerHTML=escq(x[1])+'<br>'+escq(x[2]);$('#tra').value=store.get('tra'+tri,'');$('#trr').textContent=''}
+showTr();
+$('#tra').oninput=e=>store.set('tra'+tri,e.target.value);
+$('#trx').onclick=()=>{let n;do{n=Math.floor(Math.random()*TRX.length)}while(n===tri&&TRX.length>1);tri=n;store.set('tri',tri);showTr()};
+$('#trs').onclick=()=>{const x=TRX[tri%TRX.length];$('#trr').innerHTML='<b>الترجمة السهلة:</b><div dir="ltr" style="text-align:left">'+escq(x[3])+'<br>'+escq(x[4])+'</div>'};
+$('#trc').onclick=e=>{const x=TRX[tri%TRX.length],v=$('#tra').value.trim();if(!v){$('#trr').textContent='اكتب ترجمتك أول.';return}
+ mark(`You are a kind English teacher in Kuwait marking a grade 11 student (level A2–B1) on a translation from Arabic to English.\nArabic:\n${x[1]}\n${x[2]}\nA good simple answer (other correct wordings are fine): \n${x[3]}\n${x[4]}\nStudent's translation:\n${v}\n\nReply in simple Kuwaiti Arabic, short. For EACH sentence of the student write one line starting with ✅ (correct, meaning is right even if words differ) or ❌ (wrong). For ❌ quote the wrong part, give the correct English, and one short reason in Arabic. Don't punish different correct wording. Then a final line: الدرجة: X/10.`,$('#trr'),e.target)};
+let eti=store.get('eti',0);const EK=['e1','e2','e3','e4'];
+function cnt(){const t=EK.map(k=>$('#'+k).value).join(' ');const w=(t.match(/[A-Za-z']+/g)||[]).length,sn=(t.match(/[.!?]+/g)||[]).length;$('#ecn').textContent=`${w} كلمة · ${sn} جملة (المطلوب تقريبًا ١٦٠ كلمة و١٤ جملة)`}
+function showEt(){$('#ett').textContent=TOPICS[eti%TOPICS.length];EK.forEach(k=>$('#'+k).value=store.get('et'+eti+k,''));$('#etr').textContent='';cnt()}
+showEt();
+EK.forEach(k=>$('#'+k).oninput=e=>{store.set('et'+eti+k,e.target.value);cnt()});
+$('#etx').onclick=()=>{eti=(eti+1)%TOPICS.length;store.set('eti',eti);showEt()};
+$('#etclr').onclick=()=>{EK.forEach(k=>{store.set('et'+eti+k,'');$('#'+k).value=''});$('#etr').textContent='';cnt()};
+$('#etc').onclick=e=>{const v=EK.map(k=>$('#'+k).value.trim());if(v.some(x=>!x)){$('#etr').textContent='اكتب الأربع فقرات أول (Introduction, Body 1, Body 2, Conclusion).';return}
+ mark(`You are a kind English teacher in Kuwait marking a grade 11 student's essay (level A2–B1). Topic: "${TOPICS[eti%TOPICS.length]}". Exam format: Introduction, Body 1, Body 2, Conclusion; about 14 sentences / 160 words.\n\nIntroduction:\n${v[0]}\n\nBody 1:\n${v[1]}\n\nBody 2:\n${v[2]}\n\nConclusion:\n${v[3]}\n\nReply in simple Kuwaiti Arabic, short. Go paragraph by paragraph (عنوان لكل فقرة). Under each, list each mistake as: ❌ "wrong words" ← ✅ correct English + reason in a few Arabic words. If a paragraph has no mistakes write ✅ ممتاز. Say if a paragraph is off-topic or too short. Then: الدرجة التقريبية: X/10 and one tip. Keep the student's ideas; use simple words.`,$('#etr'),e.target)};
 document.addEventListener('click',e=>{
  const r=e.target.closest('.rv');if(r){r.closest('.qa').classList.add('open');return}
  const o=e.target.closest('[data-openall]');if(o){document.querySelectorAll('#'+o.dataset.openall+' .qa').forEach(x=>x.classList.add('open'));return}
  const c=e.target.closest('[data-closeall]');if(c){document.querySelectorAll('#'+c.dataset.closeall+' .qa').forEach(x=>x.classList.remove('open'))}
 });
-{let t=store.get('tab','s-ew');if(!document.getElementById(t))t='s-ew';show(t);}
+{let t=store.get('tab2','s-qk');if(!document.getElementById(t))t='s-qk';show(t);}
 </script>
 </body>
 </html>
