@@ -78,7 +78,7 @@ footer{text-align:center;color:var(--dim);font-size:14px;padding:20px 0}
 .qk .arq{direction:rtl;font-size:18px;line-height:1.8;background:var(--gold2);border-radius:12px;padding:10px 14px}
 .qk .topic{font-size:30px;font-weight:800;color:var(--acc);direction:ltr;text-align:center;padding:6px 0}
 .qk .res{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--acc2);white-space:pre-wrap;line-height:1.7}
-.qk .res:empty{display:none}.qk label[for=e1],.qk label[for=e2],.qk label[for=e3],.qk label[for=e4]{direction:ltr;text-align:left}.qk .cnt.en{direction:ltr;text-align:left;font-family:inherit;font-size:14px;margin-bottom:4px}.qk .cnt{color:var(--dim);font-size:13px;direction:rtl}
+.qk .res:empty{display:none}.qk [aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.qk label[for=e1],.qk label[for=e2],.qk label[for=e3],.qk label[for=e4]{direction:ltr;text-align:left}.qk .cnt.en{direction:ltr;text-align:left;font-family:inherit;font-size:14px;margin-bottom:4px}.qk .cnt{color:var(--dim);font-size:13px;direction:rtl}
 </style>
 <style>
 header.top{background:linear-gradient(160deg,#7A3E0F,#B45309 60%,#D97706)}
@@ -118,6 +118,8 @@ details{margin-top:6px}summary{cursor:pointer;color:var(--acc);font-size:15px}
 <div class="card"><h3>٢. التعبير</h3><div class="dim">الموضوع:</div><div class="topic" id="ett"></div>
 <div class="row" style="justify-content:center;margin-top:0"><button class="ghost" id="etx">موضوع ثاني ↻</button></div>
 <div class="dim" id="etar" style="text-align:center"></div>
+<div class="row" style="justify-content:center"><button class="ghost" id="mo" aria-pressed="true">📝 مخطط (أفكار بس)</button><button class="ghost" id="mf" aria-pressed="false">📄 تعبير كامل</button></div>
+<div class="dim" id="mtip" style="text-align:center"></div>
 <label for="e1">Introduction</label><div class="cnt en" id="h1"></div><textarea id="e1"></textarea>
 <label for="e2" id="l2">Paragraph 1</label><div class="cnt en" id="h2"></div><textarea id="e2"></textarea>
 <label for="e3" id="l3">Paragraph 2</label><div class="cnt en" id="h3"></div><textarea id="e3"></textarea>
@@ -249,16 +251,20 @@ $('#trx').onclick=()=>{let n;do{n=Math.floor(Math.random()*TRX.length)}while(n==
 $('#trs').onclick=()=>{const x=TRX[tri%TRX.length];$('#trr').innerHTML='<b>الترجمة السهلة:</b><div dir="ltr" style="text-align:left">'+escq(x[3])+'<br>'+escq(x[4])+'</div>'};
 $('#trc').onclick=e=>{const x=TRX[tri%TRX.length],v=$('#tra').value.trim();if(!v){$('#trr').textContent='اكتب ترجمتك أول.';return}
  mark(`You are a kind English teacher in Kuwait marking a grade 11 student (level A2–B1) on a translation from Arabic to English.\nArabic:\n${x[1]}\n${x[2]}\nA good simple answer (other correct wordings are fine): \n${x[3]}\n${x[4]}\nStudent's translation:\n${v}\n\nReply in simple Kuwaiti Arabic, short. For EACH sentence of the student write one line starting with ✅ (correct, meaning is right even if words differ) or ❌ (wrong). For ❌ quote the wrong part, give the correct English, and one short reason in Arabic. Don't punish different correct wording. Then a final line: الدرجة: X/10.`,$('#trr'),e.target)};
-let eti=store.get('eti',0);const EK=['e1','e2','e3','e4'];
+let eti=store.get('eti',0),emode=store.get('emode','o');const EK=['e1','e2','e3','e4'];
 function cnt(){const t=EK.map(k=>$('#'+k).value).join(' ');const w=(t.match(/[A-Za-z']+/g)||[]).length,sn=(t.match(/[.!?]+/g)||[]).length;$('#ecn').textContent=`${w} كلمة · ${sn} جملة (المطلوب تقريبًا ١٦٠ كلمة و١٤ جملة)`}
+function setMode(m){emode=m;store.set('emode',m);$('#mo').setAttribute('aria-pressed',m==='o');$('#mf').setAttribute('aria-pressed',m==='f');
+ $('#mtip').textContent=m==='o'?'اكتب الأفكار بس: جملة مقدمة، فكرتين لكل فقرة، وجملة خاتمة. (المخطط عليه ٢٠ درجة)':'اكتب التعبير كامل بجمل (١٤ جملة تقريبًا).';
+ ['h1','h2','h3','h4'].forEach(k=>$('#'+k).hidden=m==='o');$('#ecn').hidden=m==='o';$('#etm').textContent=m==='o'?'اكشف المخطط النموذجي':'اكشف التعبير النموذجي';$('#etr').textContent=''}
 function showEt(){const o=TOPICS[eti%TOPICS.length];$('#ett').textContent=o.t;$('#etar').textContent=o.ar;
  $('#h1').textContent='Outline: '+o.i;$('#l2').textContent='Paragraph 1 — '+o.p1;$('#h2').textContent='Outline: '+o.p1p.join(' · ');$('#l3').textContent='Paragraph 2 — '+o.p2;$('#h3').textContent='Outline: '+o.p2p.join(' · ');$('#h4').textContent='Outline: '+o.c;EK.forEach(k=>$('#'+k).value=store.get('et'+eti+k,''));$('#etr').textContent='';cnt()}
-showEt();
+showEt();setMode(emode);$('#mo').onclick=()=>setMode('o');$('#mf').onclick=()=>setMode('f');
 EK.forEach(k=>$('#'+k).oninput=e=>{store.set('et'+eti+k,e.target.value);cnt()});
 $('#etx').onclick=()=>{eti=(eti+1)%TOPICS.length;store.set('eti',eti);showEt()};
-$('#etm').onclick=()=>{const o=TOPICS[eti%TOPICS.length];$('#etr').innerHTML='<b>التعبير النموذجي (أ. ناشد الحاج):</b><div dir="ltr" style="text-align:left">'+[o.i,o.b1,o.b2,o.c].map(escq).join('<br><br>')+'</div>'};
+$('#etm').onclick=()=>{const o=TOPICS[eti%TOPICS.length];if(emode==='o'){$('#etr').innerHTML='<b>المخطط النموذجي (أ. ناشد الحاج):</b><div dir="ltr" style="text-align:left"><b>Introduction:</b> '+escq(o.i)+'<br><b>Paragraph 1 — '+escq(o.p1)+':</b><br>- '+o.p1p.map(escq).join('<br>- ')+'<br><b>Paragraph 2 — '+escq(o.p2)+':</b><br>- '+o.p2p.map(escq).join('<br>- ')+'<br><b>Conclusion:</b> '+escq(o.c)+'</div>';return}$('#etr').innerHTML='<b>التعبير النموذجي (أ. ناشد الحاج):</b><div dir="ltr" style="text-align:left">'+[o.i,o.b1,o.b2,o.c].map(escq).join('<br><br>')+'</div>'};
 $('#etclr').onclick=()=>{EK.forEach(k=>{store.set('et'+eti+k,'');$('#'+k).value=''});$('#etr').textContent='';cnt()};
-$('#etc').onclick=e=>{const v=EK.map(k=>$('#'+k).value.trim());if(v.some(x=>!x)){$('#etr').textContent='اكتب الأربع فقرات أول (Introduction, Paragraph 1, Paragraph 2, Conclusion).';return}
+$('#etc').onclick=e=>{const v=EK.map(k=>$('#'+k).value.trim());if(v.some(x=>!x)){$('#etr').textContent='اكتب الأربع خانات أول (Introduction, Paragraph 1, Paragraph 2, Conclusion).';return}
+ if(emode==='o'){const o=TOPICS[eti%TOPICS.length];return mark(`You are a kind English teacher in Kuwait marking a grade 11 student's ESSAY OUTLINE only (ideas, not a full essay; short phrases are correct and expected). Level A2–B1. Topic: "${o.t}".\nRequired outline format: Introduction (one sentence/question), Paragraph 1 = ${o.p1} (2 ideas), Paragraph 2 = ${o.p2} (2 ideas), Conclusion (one sentence).\nTeacher's model outline (other suitable ideas are fine): Intro: ${o.i} | P1: ${o.p1p.join(', ')} | P2: ${o.p2p.join(', ')} | Conclusion: ${o.c}\n\nStudent's outline:\nIntroduction: ${v[0]}\nParagraph 1: ${v[1]}\nParagraph 2: ${v[2]}\nConclusion: ${v[3]}\n\nReply in simple Kuwaiti Arabic, short. Do NOT ask for full sentences in the paragraphs: phrases like "National flags" are perfect. For each of the 4 parts write ✅ or ❌: is it on topic, does each idea fit that paragraph's description, are there at least 2 ideas, and spelling/grammar mistakes (❌ "wrong" ← ✅ correct). Then: درجة المخطط التقريبية: X/20 and one tip.`,$('#etr'),e.target)}
  mark(`You are a kind English teacher in Kuwait marking a grade 11 student's essay (level A2–B1). Topic: "${TOPICS[eti%TOPICS.length].t}". Teacher's outline: Paragraph 1 = ${TOPICS[eti%TOPICS.length].p1} (${TOPICS[eti%TOPICS.length].p1p.join(', ')}); Paragraph 2 = ${TOPICS[eti%TOPICS.length].p2} (${TOPICS[eti%TOPICS.length].p2p.join(', ')}). Exam format: Introduction, Paragraph 1, Paragraph 2, Conclusion; about 14 sentences / 160 words.\n\nIntroduction:\n${v[0]}\n\nParagraph 1:\n${v[1]}\n\nParagraph 2:\n${v[2]}\n\nConclusion:\n${v[3]}\n\nReply in simple Kuwaiti Arabic, short. Go paragraph by paragraph (عنوان لكل فقرة). Under each, list each mistake as: ❌ "wrong words" ← ✅ correct English + reason in a few Arabic words. If a paragraph has no mistakes write ✅ ممتاز. Say if a paragraph is off-topic or too short. Then: الدرجة التقريبية: X/10 and one tip. Keep the student's ideas; use simple words.`,$('#etr'),e.target)};
 document.addEventListener('click',e=>{
  const r=e.target.closest('.rv');if(r){r.closest('.qa').classList.add('open');return}
