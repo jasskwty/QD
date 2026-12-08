@@ -415,6 +415,7 @@ html.lite .splash .sc h1{background:none;color:#FFC21A;-webkit-text-fill-color:#
 .sbar{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:12px;z-index:9;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 14px 6px 8px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);cursor:pointer;max-width:calc(100vw - 24px)}
 .sbar .se{font-size:1.3rem}.sbar .sl{display:flex;flex-direction:column;line-height:1.2;min-width:0}.sbar .sl small{opacity:.7;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 .sbar .fm{width:48px;height:6px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;flex:none}.sbar .fm i{display:block;height:100%;transition:width .5s}
+.sbar .tb{background:var(--yel,#f5b301);color:#111;border:0;border-radius:99px;padding:5px 10px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .sbar .st2{font-variant-numeric:tabular-nums;font-size:1.1rem;direction:ltr}
 .brk{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 100% at 50% 0%,#064E3B,#022C22 60%,#011a14);color:#fff;display:grid;place-items:center;text-align:center;padding:20px}
 .bc{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:420px}.bc small{color:#6EE7B7;font-weight:800}.bc b{font-size:4rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr}.bc p{font-size:1.3rem;margin:0}.bc em{font-style:normal;color:#A7F3D0;opacity:.8}
@@ -2729,7 +2730,10 @@ function openSlot(slot){const o=SUBS[slot.s];
 function endSession(reason){const s=SS();if(!s.cur)return;const mins=Math.max(1,Math.round((Date.now()-s.cur.t0)/60000));
  s.log=s.log||[];s.log.push({d:kd(Date.now()),s:s.cur.s,m:mins,f:focusScore()});const sub=s.cur.s;
  if(hasM(sub,'blurt')){s.bl={s:sub,mins,why:reason,seen:s.cur.seen||[],pgs:s.cur.pgs||[],t0:Date.now()};delete s.cur;SSw(s);addXP(Math.min(30,mins),'جلسة تركيز');const b=$('#sbar');b&&b.remove();showBlurt();return;}
- delete s.cur;SSw(s);addXP(Math.min(30,mins),'جلسة تركيز');startBreak(mins,reason,sub);}
+ s.last={s:sub,label:s.cur.label,act:s.cur.act,m:mins+(s.cur.ext?s.cur.ext.prev:0)};delete s.cur;SSw(s);addXP(Math.min(30,mins),'جلسة تركيز');if(s.third){delete s.third;SSw(s);thirdBreak(sub);return;}startBreak(mins,reason,sub);}
+function skipBreak(){const s=SS();if(!s.brk||!s.last)return;const L=s.last;delete s.brk;s.cur={s:L.s,label:L.label,act:L.act,t0:Date.now(),low:0,ext:{prev:L.m||25,min:Date.now()+15*60000}};SSw(s);const d=$('#brk');d&&d.remove();fx={idle:Date.now(),hid:0,hidAt:0,ans:[]};toast('⏭ تخطيت الراحة · لازم ١٥ دقيقة زيادة على الأقل','lv');paintSess();}
+function thirdBreak(sub){const s=SS();const tot=(s.last&&s.last.m)||25;const m=Math.max(5,Math.round(tot/3));s.brk={end:Date.now()+m*60000,mins:m,why:'ثلث وقت دراستك ('+tot+' د)',was:sub,short:true,third:1,pn:(s.pomo&&s.pomo.n)||0};SSw(s);const b=$('#sbar');b&&b.remove();showBreak();}
+function takeThird(){const s=SS();if(!s.cur||!s.cur.ext||Date.now()<s.cur.ext.min)return;s.third=1;SSw(s);endSession('راحة ثلث الوقت');}
 function startBreak(mins,reason,sub){const s=SS();let brk,short=false,pn=0;
  if(hasM(sub,'pomo')){const t=kd(Date.now());if(!s.pomo||s.pomo.d!==t)s.pomo={d:t,n:0};s.pomo.n++;pn=s.pomo.n;short=pn%4!==0;brk=short?5:Math.max(QR_MIN,20);}
  else brk=Math.max(QR_MIN,Math.round(mins/3));
@@ -2737,10 +2741,11 @@ function startBreak(mins,reason,sub){const s=SS();let brk,short=false,pn=0;
 function paintSess(){let b=$('#sbar');const s=SS();
  if(!s.cur){b&&b.remove();return;}
  if(!b){b=document.createElement('div');b.id='sbar';b.className='sbar';document.body.appendChild(b);b.onclick=()=>openSlot(s.cur);}
- const el=(Date.now()-s.cur.t0)/1000,left=Math.max(0,SLEN(s.cur.s)*60-el),f=focusScore();
- b.innerHTML=`<span class="se">${SUBS[s.cur.s].e}</span><span class="sl"><b>${hasM(s.cur.s,'pomo')?'🍅 ':''}${SUBS[s.cur.s].n}</b><small>${esc(s.cur.label)}</small></span><span class="fm" title="تركيزك"><i style="width:${f}%;background:${f>65?'var(--ok)':f>40?'var(--yel)':'var(--bad)'}"></i></span><b class="st2">${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}</b>${(()=>{const np=nextPrayer();const mm=Math.round((np.t-Date.now())/60000);return mm<=45?`<small class="npr">🕌 ${np.n} بعد ${mm}د</small>`:''})()}`;}
+ const el=(Date.now()-s.cur.t0)/1000,X=s.cur.ext,left=X?Math.max(0,(X.min-Date.now())/1000):Math.max(0,SLEN(s.cur.s)*60-el),f=focusScore(),tot=X?Math.round(X.prev+el/60):0;
+ b.innerHTML=`<span class="se">${SUBS[s.cur.s].e}</span><span class="sl"><b>${hasM(s.cur.s,'pomo')?'🍅 ':''}${SUBS[s.cur.s].n}</b><small>${esc(s.cur.label)}</small></span><span class="fm" title="تركيزك"><i style="width:${f}%;background:${f>65?'var(--ok)':f>40?'var(--yel)':'var(--bad)'}"></i></span>${X&&left<=0?`<b class="st2">+${Math.floor(el/60)}:${String(Math.floor(el%60)).padStart(2,'0')}</b><button class="tb" id="tb3">☕ راحة ${ar(Math.max(5,Math.round(tot/3)))} د</button>`:`<b class="st2">${X?'⏭ ':''}${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}</b>`}${(()=>{const np=nextPrayer();const mm=Math.round((np.t-Date.now())/60000);return mm<=45?`<small class="npr">🕌 ${np.n} بعد ${mm}د</small>`:''})()}`;const tb=b.querySelector('#tb3');if(tb)tb.onclick=e=>{e.stopPropagation();takeThird();};}
 function sessLoop(){if(prayCheck())return;const s=SS();if(s.bl){if(!$('#blurt'))showBlurt();if(Date.now()>s.bl.t0+12*60000)finishBlurt(0);return;}if(s.brk){if(Date.now()<s.brk.end){if(!$('#brk'))showBreak();return;}delete s.brk;SSw(s);const b=$('#brk');b&&b.remove();const nx=nextSlot();if(nx){toast('⏰ خلصت الراحة، يلا الجلسة الجاية','lv');startSession(nx,true);}return;}
  if(!s.cur)return;paintSess();const el=(Date.now()-s.cur.t0)/60000;const f=focusScore();
+ if(s.cur.ext){if(s.cur.ext.prev+el>=90){s.third=1;SSw(s);endSession('كفاية ٩٠ دقيقة، خذ راحة');}return;}
  if(el>=SLEN(s.cur.s)){endSession(hasM(s.cur.s,'pomo')?'🍅 خلص البومودورو':'خلصت ٤٥ دقيقة 👏');return;}
  if(el>=Math.min(15,SLEN(s.cur.s)/2)&&f<45){s.cur.low=(s.cur.low||0)+1;SSw(s);if(s.cur.low>=4){endSession('حسيت إن تركيزك نزل، فوقفتك');return;}}else if(s.cur.low){s.cur.low=0;SSw(s);}}
 
@@ -2790,11 +2795,12 @@ function showBreak(){const s=SS();if(!s.brk)return;let d=$('#brk');if(!d){d=docu
   const q=QRS(),cur=QR[(q.i||0)%QR.length],nx=QR[((q.i||0)+1)%QR.length];const clk=`${Math.floor(l/60)}:${String(Math.floor(l%60)).padStart(2,'0')}`;
   if(d._k===(q.i||0)+'|'+(q.n||0)+'|'+s2.brk.end&&d.querySelector('.bc>b')){d.querySelector('.bc>b').textContent=clk;return;}d._k=(q.i||0)+'|'+(q.n||0)+'|'+s2.brk.end;
   d.innerHTML=`<div class="bc"><small>راحة إجبارية · ${esc(s2.brk.why||'')}</small><b>${Math.floor(l/60)}:${String(Math.floor(l%60)).padStart(2,'0')}</b>
-  ${s2.brk.short?`<div class="qrc"><div class="qrh">🍅 استراحة بومودورو قصيرة (٥ دقائق)</div><small>خلصت ${ar(s2.brk.pn)} بومودورو اليوم · باقي ${ar(4-(s2.brk.pn%4))} للاستراحة الطويلة مع وردك 📖</small></div>`:`<div class="qrc"><div class="qrh">📖 وردك بين الجلسات (${QR_MIN} دقيقة على الأقل)</div><div class="qrs">${cur.map(x=>`<span>سورة ${x}</span>`).join('<i>+</i>')}</div><small>${q.at?'كمّل من وين وقفت 🔖':'ابدأ من أولها'} · اللي بعدها: ${nx.map(x=>'سورة '+x).join(' + ')}</small>
+  ${s2.brk.third?`<div class="qrc"><div class="qrh">☕ راحة ثلث الوقت (${ar(s2.brk.mins)} دقائق)</div><small>${esc(s2.brk.why)}</small></div>`:s2.brk.short?`<div class="qrc"><div class="qrh">🍅 استراحة بومودورو قصيرة (٥ دقائق)</div><small>خلصت ${ar(s2.brk.pn)} بومودورو اليوم · باقي ${ar(4-(s2.brk.pn%4))} للاستراحة الطويلة مع وردك 📖</small></div>`:`<div class="qrc"><div class="qrh">📖 وردك بين الجلسات (${QR_MIN} دقيقة على الأقل)</div><div class="qrs">${cur.map(x=>`<span>سورة ${x}</span>`).join('<i>+</i>')}</div><small>${q.at?'كمّل من وين وقفت 🔖':'ابدأ من أولها'} · اللي بعدها: ${nx.map(x=>'سورة '+x).join(' + ')}</small>
   <div class="row"><button class="big" id="qd">✅ خلصت ${cur.length>1?'السور':'السورة'}</button><button class="ghost2" id="qm">⏳ أبي أكمل القراءة +١٠ د</button></div>${q.n?`<small>📿 ختمت ${q.n} ورد لين الحين</small>`:''}</div>`}
-  <p>${tips[Math.floor(Date.now()/20000)%tips.length]}</p><em>بعد الراحة أدخلك على الجلسة الجاية على طول، ما راح أنطرك.</em></div>`;
+  ${hasM(s2.brk.was,'pomo')&&s2.last&&!s2.brk.third?`<button class="ghost2" id="skb">⏭ تخطي الراحة وكمّل (لازم ١٥ د زيادة على الأقل)</button>`:''}<p>${tips[Math.floor(Date.now()/20000)%tips.length]}</p><em>بعد الراحة أدخلك على الجلسة الجاية على طول، ما راح أنطرك.</em></div>`;
   if(!s2.brk.short&&!q.at){q.at=Date.now();wr('j_qr',q);}
   if($('#qd'))$('#qd').onclick=()=>{qrDone();toast('تقبل الله 🤲 الورد الجاي: '+nx.map(x=>'سورة '+x).join(' + '),'lv');draw();};
+  if($('#skb'))$('#skb').onclick=()=>skipBreak();
   if($('#qm'))$('#qm').onclick=()=>{const s3=SS();if(s3.brk){s3.brk.end+=10*60000;SSw(s3);toast('زدت ١٠ دقايق للقراءة 📖');draw();}};};
  draw();clearInterval(d._t);d._t=setInterval(draw,1000);}
 /* ---------- study methods per subject: Pomodoro, Blurting, Feynman ---------- */
