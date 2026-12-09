@@ -6078,7 +6078,7 @@ function certificate(){const done=L.every((_,i)=>store['p'+i]>=1);const sc=L.map
 function splash(force){let seen=false;try{seen=!!sessionStorage.getItem('jsp')}catch(e){}if(seen&&!force)return;
  const first=!store.introDone;const d=document.createElement('div');d.className='splash';
  d.innerHTML=`<div class="stars">${Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;transform:scale(${.5+Math.random()})"></i>`).join('')}</div>
- <div class="sc"><div class="hgb">✦ حلم الغد</div><small>${first?'مسوي لك انت بس':'رجعت 👋'}</small><h1 class="tw" id="twn"></h1><p class="sub">${ME.cls} · الجيولوجيا والأحياء</p>
+ <div class="sc"><div class="hgb">✦ حلم الغد</div><small>${first?'مسوي لك انت بس':'رجعت 👋'}</small><h1 class="tw" id="twn"></h1><p class="sub">${ME.cls}</p>
  <div class="cdn">${countdown().map(c=>`<div><span>${c.x.e} ${c.x.n}</span><b>${c.ms>0?ar(c.d):'✓'}</b><small>${c.ms>0?'يوم':'خلص'}</small></div>`).join('')}</div>
  <button class="big" id="go1">${first?'ادخل عالمك ←':'كمّل ←'}</button></div>`;
  document.body.appendChild(d);const nm=first?ME.full:'هلا '+ME.name;let j=0;const tw=d.querySelector('#twn');const t=setInterval(()=>{tw.textContent=nm.slice(0,++j);if(j>=nm.length)clearInterval(t);},first?110:70);

@@ -44,6 +44,8 @@ h = h.replace(
     ".splash .big{background:#ef8b6c;color:#2a1747;")
 h = h.replace("-webkit-text-fill-color:#FFC21A", "-webkit-text-fill-color:#f6a98d")
 h = h.replace("color:#FFC21A}", "color:#f6a98d}")
+# شيل مواد جاسم من شاشة البداية
+rep("${ME.cls} · الجيولوجيا والأحياء", "${ME.cls}")
 # شعار حلم الغد فوق شاشة البداية
 rep('<div class="sc"><small>', '<div class="sc"><div class="hgb">✦ حلم الغد</div><small>')
 # اللون الرئيسي للواجهة (الجذر فقط، المواد تحتفظ بألوانها)
