@@ -1,0 +1,3 @@
+.lmr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:1px solid var(--line);border-radius:16px;margin:8px 0;background:var(--card)}
+.lmr.nx{border:2px solid var(--acc)}.lmr.dn{opacity:.62}.lmy{display:flex;flex-direction:column;gap:2px;min-width:110px}.lmy b{font-size:1.1rem;text-align:right}.lmy small{color:var(--dim);font-size:.8rem}.lmy .lmn{color:var(--acc);font-weight:800}
+.lmb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lmb .ghost2{padding:8px 12px;font-size:.92rem}.lmb .ghost2 small{color:var(--dim);font-weight:600;font-size:.78rem}.lmc{display:flex;gap:6px;align-items:center;font-size:.9rem;color:var(--dim)}
