@@ -12,7 +12,7 @@
 ## وين الموقع
 - النسخة المنشورة: `jassim/index.html` في هالريبو.
 - الرابط: `https://raw.githack.com/jasskwty/QD/<commit-sha>/jassim/index.html`. استخدم الـ sha حق آخر commit، وعطه لجاسم بعد كل push.
-- الصفحات الثانية: `writing.html` (تعبير وترجمة إنجليزي)، `tools.html` (أدوات المذاكرة)، `quran.html`، `friend.html` (نسخة لأصدقائه بدون اسمه).
+- الصفحات الثانية: `writing.html` (تعبير وترجمة إنجليزي)، `tools.html` (أدوات المذاكرة)، `quran.html`، `friend.html` (نسخة لأصدقائه بدون اسمه)، `helm.html` (نسخة عامة بهوية «حلم الغد» بدون أي أثر لجاسم).
 - مجلدات الصور والملفات: `a/`, `g/`, `n/`, `qr/`, `me/`, `pod/`, `gpod/`.
 
 ## كود المصدر: `jassim/_src/`
@@ -32,6 +32,7 @@ for d in a g n qr me pod gpod; do cp -r /home/user/QD/jassim/$d /home/user/jassi
 | `tools.html` | أدوات المذاكرة |
 | `mkgh.py` | يبني `gh.html`: يضيف `<head>` و manifest ويغير رابط ART |
 | `mkfriend.py` + `friend_ob.js` | يبني `friend.html`: يشيل اسم جاسم ويضيف أسئلة تعريف |
+| `mkhelm.py` | يبني `helm.html`: نسخة عامة «للناس» بهوية وتصميم **حلم الغد** وبدون أي أثر لجاسم (اسم، صوت، حقوق). يعتمد على `friend_ob.js` للأونبوردنق |
 | `bk/inject_qpg.py` | يحقن `writing.html` و `tools.html` داخل `index.html` (`QPAGES`) |
 | `bk/*.py`, `bk/*.json` | سكربتات بنك الأسئلة والكتب (عربي، إسلامية، كيمياء، فيزياء) |
 | `*_src.js`, `chem.js`, `phys.js`, `math.js`, `en.js`, `isl.js`, `bank.js` | محتوى المواد |
@@ -44,10 +45,11 @@ cd /home/user/jassim
 python3 bk/inject_qpg.py
 python3 mkgh.py
 python3 mkfriend.py
+python3 mkhelm.py   # نسخة حلم الغد العامة (helm.html)
 cp gh.html /home/user/QD/jassim/index.html
 cp writing.html /home/user/QD/jassim/
 # حدّث نسخة المصدر بعد أي تعديل:
-cp index.html writing.html tools.html mkgh.py mkfriend.py /home/user/QD/jassim/_src/
+cp index.html writing.html tools.html mkgh.py mkfriend.py mkhelm.py /home/user/QD/jassim/_src/
 cd /home/user/QD && git add -A jassim && git commit -m "..." && git push -u origin claude/same-presentation-yye3w4
 ```
 بعد الـ push، عط جاسم الرابط مع الـ sha الجديد.
