@@ -28,7 +28,7 @@ rep("let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);", "let p=(rem[s]>0?rem[s]:.15)
 # الاسم في كل مكان
 h = h.replace("عالم جاسم", "حلم الغد")
 # الحقوق في الفوتر الرئيسي
-rep("مسوي بحب لـ ${ME.full} 💙", "حلم الغد 🤍 · نسخة ${ME.name} · <button class=\"lnk\" onclick=\"if(confirm('تعيد الأسئلة وترتيب الجدول؟')){localStorage.removeItem('f_prof');location.reload()}\">غيّر إجاباتك</button>")
+rep("مسوي بحب لـ ${ME.full} 💙", "حلم الغد 🤍")
 # فوتر القرآن/التعبير
 h = h.replace("<footer>", "<footer>حلم الغد 🤍<br>")
 # لون الثيم
@@ -70,10 +70,9 @@ rep("['pod/u1','pod/u2','gpod/u1','gpod/u2','me/hi','me/letter']", "['pod/u1','p
 # اسم الكاش ما يبين لأحد بس نخليه نظيف
 h = h.replace("jassim-v1", "helm-v1")
 
-# ===== onboarding (نفس friend_ob بس الحقوق حلم الغد) =====
-ob = open('/home/user/jassim/friend_ob.js', encoding='utf-8').read()
-ob = ob.replace("© حقوق الطبع والنشر: جاسم القناعي", "حلم الغد 🤍")
-rep("route();splash();entryInit();", ob + "\nif(!FP){fOnboard();}else{route();splash();entryInit();}")
+# ===== أول دخلة بدون أسئلة: يفوت الموقع مباشرة (بدون أونبوردنق) =====
+# ما نحقن friend_ob، فالزائر يدخل الموقع على طول والاسم الافتراضي «بطل».
+# (route();splash();entryInit(); يبقى مثل ما هو)
 
 # تأكد ما بقى أي أثر لجاسم
 left = [m.start() for m in re.finditer('جاسم', h)]
