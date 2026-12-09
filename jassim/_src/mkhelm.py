@@ -48,9 +48,19 @@ h = h.replace("color:#FFC21A}", "color:#f6a98d}")
 rep("${ME.cls} · الجيولوجيا والأحياء", "${ME.cls}")
 # شعار حلم الغد فوق شاشة البداية
 rep('<div class="sc"><small>', '<div class="sc"><div class="hgb">✦ حلم الغد</div><small>')
-# اللون الرئيسي للواجهة (الجذر فقط، المواد تحتفظ بألوانها)
-h = h.replace("--acc:#1E6FE0;--acc2:#1E6FE0;", "--acc:#5a2d91;--acc2:#5a2d91;")
-h = h.replace("--acc:#5B9BFF;--acc2:#5B9BFF;", "--acc:#a98cff;--acc2:#a98cff;")
+# توحيد كل ألوان الموقع على هوية حلم الغد (بنفسجي + سلموني)
+COLORMAP = {
+    # درجات التمييز (أزرق/أخضر) -> بنفسجي حلم الغد
+    '#2563EB': '#5a2d91', '#1E6FE0': '#5a2d91', '#0F7A5F': '#5a2d91', '#4CC79F': '#5a2d91',
+    # درجات الوضع الداكن -> بنفسجي فاتح
+    '#5B9BFF': '#a98cff', '#5B8CFF': '#a98cff',
+    # تدرجات --acc2 الخفيفة
+    '#E7F4EF': '#efe7fb', '#163028': '#241a3a',
+    # الأصفر -> سلموني حلم الغد
+    '#FFC21A': '#f6a98d',
+}
+for a, b in COLORMAP.items():
+    h = h.replace(a, b).replace(a.lower(), b)
 # CSS الشعار
 rep('</head>', '<style>.splash .hgb{color:#f6a98d;font-weight:800;letter-spacing:.5px;margin-bottom:12px;font-size:1.15rem}.fcr,.fobi .fcr{}</style></head>')
 
