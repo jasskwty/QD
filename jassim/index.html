@@ -2710,7 +2710,7 @@ function focusScore(){const s=SS();if(!s.cur)return 100;let f=100;const now=Date
   let rush=0;for(let i=1;i<a.length;i++)if(a[i].t-a[i-1].t<2500)rush++;if(rush>=3)f-=20;}
  return Math.max(0,Math.round(f));}
 function nextSlot(){const p=buildPlan();const s=SS();const doneToday=(s.log||[]).filter(x=>x.d===kd(Date.now())).length;const t=p[0];
- if(t&&t.slots[doneToday])return t.slots[doneToday];const n=p.find(x=>x.slots.length&&x.k>kd(Date.now()));return n?n.slots[0]:null;}
+ if(t&&t.slots.length>doneToday)return t.slots[0];const n=p.find(x=>x.slots.length&&x.k>kd(Date.now()));return n?n.slots[0]:null;}
 function startSession(slot,auto){if(!slot||!SUBS[slot.s])return;const s=SS();delete s.brk;s.pend=slot;SSw(s);prep(slot);}
 function prep(slot){const old=$('#prep');old&&old.remove();const o=SUBS[slot.s];const d=document.createElement('div');d.id='prep';d.className='prep';
  d.innerHTML=`<div class="pc"><small>جلستك الجاية · ${ar(SLEN(slot.s))} دقيقة</small><div class="pe">${o.e}</div><h2>${o.n}</h2><p>${esc(slot.label)}</p>${methBadge(slot.s)}
@@ -2727,7 +2727,7 @@ function openSlot(slot){const o=SUBS[slot.s];
  if(o.k==='pdf'){const pr=rd('j_pdf');const d=o.docs.find(([dd,n])=>(pr[dd]||0)<n)||o.docs[0];reader(slot.s,d[0],Math.min(d[1],(pr[d[0]]||0)+1));return;}
  taskPage(slot.s);}
 function endSession(reason){const s=SS();if(!s.cur)return;const mins=Math.max(1,Math.round((Date.now()-s.cur.t0)/60000));
- s.log=s.log||[];s.log.push({d:kd(Date.now()),s:s.cur.s,m:mins,f:focusScore()});const sub=s.cur.s;
+ s.log=s.log||[];s.log.push({d:kd(Date.now()),s:s.cur.s,m:mins,f:focusScore(),l:s.cur.label||''});const sub=s.cur.s;
  if(hasM(sub,'blurt')){s.bl={s:sub,mins,why:reason,seen:s.cur.seen||[],pgs:s.cur.pgs||[],t0:Date.now()};delete s.cur;SSw(s);addXP(Math.min(30,mins),'جلسة تركيز');const b=$('#sbar');b&&b.remove();showBlurt();return;}
  s.last={s:sub,label:s.cur.label,act:s.cur.act,m:mins+(s.cur.ext?s.cur.ext.prev:0)};delete s.cur;SSw(s);addXP(Math.min(30,mins),'جلسة تركيز');if(s.third){delete s.third;SSw(s);thirdBreak(sub);return;}startBreak(mins,reason,sub);}
 function skipBreak(){const s=SS();if(!s.brk||!s.last)return;const L=s.last,T=s.brk.third;delete s.brk;s.cur={s:L.s,label:L.label,act:L.act,t0:Date.now(),low:0,ext:{prev:T?0:(L.m||25),min:Date.now()+15*60000}};SSw(s);const d=$('#brk');d&&d.remove();fx={idle:Date.now(),hid:0,hidAt:0,ans:[]};toast('⏭ تخطيت الراحة · لازم ١٥ دقيقة زيادة على الأقل','lv');paintSess();}
@@ -5918,7 +5918,7 @@ function planPage(){stopSay();nav.hidden=true;setH('plan');markNav('plan');const
  <div class="dash" style="grid-template-columns:repeat(3,1fr)"><div class="dc"><div class="fl">⏱️</div><span><b>${ar(Math.round(mins/60*10)/10)} ساعة</b><small>مجموع تركيزك</small></span></div><div class="dc"><div class="fl">✅</div><span><b>${ar(doneToday)} جلسات اليوم</b><small>من ${ar(P[0]?P[0].slots.length:0)}</small></span></div><div class="dc"><div class="fl">🎯</div><span><b>${ar((s.log||[]).length)}</b><small>جلسة من البداية</small></span></div></div>
  <button class="big" id="sgo" style="margin:6px 0 14px">${s.cur?'كمّل جلستك ←':'ابدأ الجلسة الجاية الحين ←'}</button>
  <div class="plan2">${P.map((d,j)=>{const dn=d.d.toLocaleDateString('ar-KW',{weekday:'long',day:'numeric',month:'long'});return `<div class="pd ${j===0?'today':''} ${d.exams.length?'ex':''}"><div class="pdh"><b>${j===0?'اليوم · ':''}${dn}</b>${d.exams.map(x=>`<span class="xb" style="--c:${SUBS[x].c}">🔥 امتحان ${SUBS[x].n}${SUBS[x].tmn?' · '+SUBS[x].tmn:''}</span>`).join('')}</div>
-  <div class="pss">${d.slots.map((sl,i)=>`<span class="ps ${j===0&&i<doneToday?'dn':''}" style="--c:${SUBS[sl.s].c}"><i>${SUBS[sl.s].e}</i><b>${SUBS[sl.s].n}</b><small>${esc(sl.label)}</small></span>`).join('')||'<small class="why">راحة 😴</small>'}</div></div>`;}).join('')}</div>`;
+  <div class="pss">${(j===0?(s.log||[]).filter(x=>x.d===kd(Date.now())&&SUBS[x.s]).map(x=>`<span class="ps dn" style="--c:${SUBS[x.s].c}"><i>✅</i><b>${SUBS[x.s].n}</b><small>${esc(x.l||'خلصتها')}</small></span>`).join(''):'')+(j===0?d.slots.slice(0,Math.max(0,d.slots.length-doneToday)):d.slots).map((sl,i)=>`<span class="ps" style="--c:${SUBS[sl.s].c}"><i>${SUBS[sl.s].e}</i><b>${SUBS[sl.s].n}</b><small>${esc(sl.label)}</small></span>`).join('')||'<small class="why">راحة 😴</small>'}</div></div>`;}).join('')}</div>`;
  
  $('#sgo').onclick=()=>{const c=SS().cur;if(c)openSlot(c);else startSession(nextSlot());};window.scrollTo(0,0);}
 /* ---- english vocab SRS ---- */
