@@ -2677,8 +2677,9 @@ const PRI={chem:[[6,25.9],[5,25.9],[1,17.7],[4,14.3],[3,18.7],[0,8.4],[2,15]],
  geo:[[1,28.9],[2,28.9],[4,20.6],[3,20.4],[5,13.6],[6,10.2],[0,3.6]],
  math:[[2,12.9],[5,11.8],[6,14.7],[8,11.1],[7,18.6],[9,6.4],[0,2.9],[3,3.2],[4,2.9],[1,0.7]]};
 function priOrder(s){const LL=APPL(s);const pr=PRI[s]||[];const seen=new Set(pr.map(x=>x[0]));return [...pr,...LL.map((_,i)=>[i,null]).filter(x=>!seen.has(x[0]))];}
+const SELF={phys:1,chem:1,math:1};/* Jassim reviews these himself: no study sessions, one review slot the day before the exam */
 function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-31');const rem={},cur={};const days=[];
- Object.keys(SUBS).forEach(s=>{const u=units(s);rem[s]=u.left+(SUBS[s].k==='task'?0:2);cur[s]=0;});
+ Object.keys(SUBS).forEach(s=>{const u=units(s);rem[s]=SELF[s]?0:u.left+(SUBS[s].k==='task'?0:2);cur[s]=0;});
  const sess=rd('j_sess');const doneToday=(sess.log||[]).filter(x=>x.d===kd(Date.now())).length;
  /* backward reservation: each subject's sessions are booked from the day before its exam backwards, so back-to-back exams get studied earlier */
  const DK=[],CP=[];for(let d=new Date(today);d<=end;d=new Date(d.getTime()+DAY)){const k=kd(d);let c=capacity(d);if(k===kd(Date.now())){const h=new Date().getHours();c=Math.max(doneToday+1,Math.min(c,Math.ceil((23-h)/1.1)));}DK.push(k);CP.push(c);}
@@ -2687,9 +2688,9 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
   [0,1].forEach(pass=>{for(let i=ei-1;i>=0&&need>0;i--){const dl=ei-i;const lim=pass?99:(dl<=1?2:(s==='quran'||SUBS[s].k==='task'?3:2));const R=RES[DK[i]]=RES[DK[i]]||{};while(need>0&&used[i]<CP[i]&&(R[s]||0)<lim){R[s]=(R[s]||0)+1;used[i]++;need--;}}});});
  for(let d=new Date(today);d<=end;d=new Date(d.getTime()+DAY)){const k=kd(d);let cap=capacity(d);if(k===kd(Date.now())){const h=new Date().getHours();cap=Math.max(doneToday+1,Math.min(cap,Math.ceil((23-h)/1.1)));}
   const slots=[];const cnt={};const rv=Object.assign({},RES[k]||{});
-  const live=Object.keys(SUBS).filter(s=>{const e=examDate(s)||(SUBS[s].wk?'2026-12-08':null);return e&&e>k;});
+  const live=Object.keys(SUBS).filter(s=>{if(SELF[s])return false;const e=examDate(s)||(SUBS[s].wk?'2026-12-08':null);return e&&e>k;});
   for(let i=0;i<cap;i++){let best=null,bs=-1;const rs=Object.keys(rv).filter(x=>rv[x]>0&&live.includes(x)).sort((a,b)=>examDate(a).localeCompare(examDate(b)));
-   if(rs.length){const pv=slots.length?slots[slots.length-1].s:null;best=rs.find(x=>x!==pv)||rs[0];rv[best]--;}else live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)p*=.03;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
+   if(rs.length){const pv=slots.length?slots[slots.length-1].s:null;best=rs.find(x=>x!==pv)||rs[0];rv[best]--;}else live.forEach(s=>{const e=examDate(s)||'2026-12-08';const dl=(atDay(e)-d)/DAY;if(rem[s]<=0&&dl>1)return;let p=(rem[s]>0?rem[s]:.15)/Math.max(.5,dl);if(dl<=1)p*=12;if(SUBS[s].wk&&dl<=7)p*=1.6;const cap2=dl<=1?(SUBS[s].k==='task'?3:5):(s==='quran'?3:2);if((cnt[s]||0)>=cap2)return;if(slots.length&&slots[slots.length-1].s===s&&dl>1)p*=.5;if(p>bs){bs=p;best=s;}});
    if(!best)break;cnt[best]=(cnt[best]||0)+1;const o=SUBS[best];let label,act;
    const dB=(atDay(examDate(best)||'2026-12-08')-d)/DAY;if(rem[best]>(o.k==='task'?0:2)){const n=cur[best]++;
     if(o.k==='app'){const st=subStore(best);const ord=priOrder(best).filter(x=>!(st['p'+x[0]]>=1));const it=ord[Math.min(n,ord.length-1)]||[units(best).next,null];const li=it[0];label=`درس ${ar(li+1)}: ${APPL(best)[li].t}${it[1]?` · ⭐ ${ar(it[1])}٪ من الامتحان`:''}`;act={li};}
@@ -2697,6 +2698,7 @@ function buildPlan(){const today=atDay(kd(Date.now()));const end=atDay('2026-12-
     else {const ui=units(best).done+n;label=o.parts&&o.parts[ui]?o.parts[ui]:`جلسة ${ar(ui+1)} من ${ar(o.units)}`;act={};}}
    else{label=(atDay(examDate(best)||'2026-12-08')-d)/DAY<=1?'مراجعة نهائية + امتحان سابق':'مراجعة + أخطائي + امتحان سابق';act={rev:1};}
    rem[best]--;slots.push({s:best,label,act});}
+  {const nk=kd(new Date(d.getTime()+DAY));Object.keys(SELF).filter(s=>SUBS[s]&&examDate(s)===nk).forEach(s=>slots.push({s,label:'مراجعة قبل الامتحان (بطريقتك)',act:{rev:1}}));}
   days.push({k,d:new Date(d),slots,exams:Object.keys(SUBS).filter(s=>examDate(s)===k)});}
  return days;}
 /* ---- session engine ---- */
