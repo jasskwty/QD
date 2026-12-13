@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>زبدة الإسلامية</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14231c;--dim:#5b6b63;--line:#1f3a2e;--paper:#fff;--bg:#e8efe9;--acc:#0f6b4f;--acc2:#e3f1ea;--ok:#15803d;--bad:#b91c1c;--hot:#fee2e2;--hotb:#fca5a5;--hott:#991b1b;--hi:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',serif;font-size:17px;line-height:1.9}
+.wrap{max-width:860px;margin:0 auto;padding:14px 16px 60px}
+h1{margin:6px 0 0;font-size:26px}
+.lead{color:var(--dim);margin:2px 0 10px;font-size:15px;line-height:1.7}
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.tabs button{flex:1;font:inherit;font-size:16px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--line);border-radius:10px;padding:6px 4px;cursor:pointer}
+.tabs button.on{background:var(--line);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chips label{font-size:14px;border:1px solid #9bb3a7;background:#fff;border-radius:99px;padding:0 10px;cursor:pointer;user-select:none}
+.chips label:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.chips input{display:none}
+.card{background:var(--paper);border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.08);padding:14px 16px;margin:12px 0}
+.card h2{margin:0 0 6px;font-size:20px;color:var(--acc)}
+.card h3{margin:12px 0 4px;font-size:16px;border-bottom:1.5px solid var(--acc2);padding-bottom:2px}
+.row{padding:4px 0;border-bottom:1px dotted #cfdcd5;font-size:16px;line-height:1.75}
+.row b.t{color:var(--acc)}
+.row .blank{background:var(--acc2);color:var(--acc);font-weight:700;padding:0 6px;border-radius:5px}
+.bd{display:inline-block;font-family:system-ui,sans-serif;font-size:11.5px;border-radius:99px;padding:0 7px;margin-inline-start:4px;background:var(--hot);border:1px solid var(--hotb);color:var(--hott);white-space:nowrap}
+.src{font-family:system-ui,sans-serif;font-size:11.5px;color:var(--dim)}
+table.m{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0 8px}
+table.m td{border:1px solid #cfdcd5;padding:2px 8px;vertical-align:top}
+table.m td:first-child{font-weight:700;width:38%}
+.hd{background:#f6faf8;border-inline-start:4px solid var(--acc);padding:6px 12px;margin:8px 0;border-radius:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:15px;margin:6px 0}
+.opts select,.opts button{font:inherit;font-size:15px}
+.big{display:block;width:100%;font:inherit;font-size:19px;font-weight:700;border:0;border-radius:10px;padding:10px;background:var(--line);color:#fde68a;cursor:pointer;margin-top:8px}
+.big.w{background:#fff;color:var(--line);border:1.5px solid var(--line)}
+.q{margin:10px 0;padding:8px 0;border-bottom:1px dotted #cfdcd5}
+.q .n{font-weight:700;color:var(--acc)}
+.q input[type=text],.q textarea{font:inherit;font-size:16px;border:0;border-bottom:1.5px dotted #6b8a7b;background:transparent;color:#1e3a8a;padding:0 4px;min-width:120px}
+.q textarea{width:100%;min-height:70px;border:1px dashed #9bb3a7;border-radius:8px;padding:6px}
+.q .inl{width:9em}
+.q select{font:inherit;font-size:15px;width:100%}
+.mt td:first-child{width:45%}
+.mt{width:100%;border-collapse:collapse}
+.mt td{border-bottom:1px dotted #cfdcd5;padding:4px;vertical-align:top}
+.fb{display:none;font-size:14.5px;margin-top:4px;padding:3px 10px;border-radius:6px}
+.done .fb{display:block}
+.fb.ok{background:#dcfce7}.fb.no{background:#fee2e2}.fb.half{background:#fef3c7}
+.fix{font-family:system-ui,sans-serif;font-size:12px;border:1px solid #999;background:#fff;border-radius:6px;padding:0 8px;cursor:pointer;margin-inline-start:6px}
+.res{border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;background:#fff}
+.res b.sc{font-size:36px}
+.res table{margin:8px auto;border-collapse:collapse;font-size:14px}
+.res td,.res th{border:1px solid #bbb;padding:2px 10px}
+.miss{color:var(--bad);text-decoration:underline wavy}
+.note{background:var(--hi);border-radius:8px;padding:6px 12px;font-size:14.5px;line-height:1.7;margin:8px 0}
+.sec{font-weight:700;font-size:18px;margin:16px 0 4px;border-bottom:2px solid var(--line)}
+.bar{position:sticky;bottom:0;background:var(--line);color:#fff;display:none;justify-content:space-between;align-items:center;padding:6px 14px;border-radius:10px 10px 0 0;font-family:system-ui,sans-serif;font-size:14px}
+.bar.on{display:flex}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:5px 14px;background:#fde68a;color:#111;cursor:pointer}
+.hide{display:none}
+@media(max-width:600px){.wrap{padding:10px 12px 50px}.card{padding:12px}.q .inl{width:7em}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>🕌 زبدة الإسلامية</h1>
+ <p class="lead">على نظام الامتحان الجديد: <b>مصطلح، وأكمل، وصل</b>، مع حفظ الأحاديث. كل سؤال مأخوذ من مذكرة علا ٢٠٢٦/٢٠٢٧، وجنب كل سؤال السنوات اللي جا فيها موضوعه بأوراق الامتحانات اللي بالموقع (🔥 ٣ مرات وأكثر، ⭐ مرتين، 1️⃣ مرة). السنوات طالعة من بحث بنص الأوراق، يعني تقريبية: الأكيد إن الموضوع انذكر، مو بالضرورة بنفس صيغة السؤال.</p>
+ <div class="tabs"><button data-t="S" class="on">📖 الزبدة</button><button data-t="Q">✍️ اختبار</button><button data-t="H">📿 الأحاديث</button></div>
+ <div class="chips" id="chips"></div>
+ <div class="opts"><label><input type="checkbox" id="onlyHot"> 🔥⭐ اللي جا مرتين وأكثر بس</label></div>
+
+ <div id="S"></div>
+
+ <div id="Q" class="hide">
+  <div class="card" id="qsetup">
+   <h2>✍️ اختبار بالنظام الجديد</h2>
+   <div class="opts">
+    <label>نوع الورقة:
+     <select id="qmode">
+      <option value="quick">⚡ ورقة سريعة (٣ أحاديث + ١٠ مصطلح + ١٠ أكمل + ٣ صل)</option>
+      <option value="all">🔥 كل الأسئلة للدروس المختارة</option>
+      <option value="wrong">❌ أخطائي بس (اللي غلطت فيها قبل)</option>
+     </select></label>
+   </div>
+   <div class="note">التصحيح أوتوماتيكي ويسامح بالأخطاء الإملائية الصغيرة. إذا كتبت الجواب صح بصيغة ثانية والموقع حسبه غلط، اضغط «حسبها صح».</div>
+   <button class="big" id="qgo">ابدأ ✍️</button>
+  </div>
+  <div id="paper"></div>
+  <div id="qres"></div>
+ </div>
+
+ <div id="H" class="hide"></div>
+ <div class="bar" id="bar"><span id="prog"></span><button id="sub">صحّح ✅</button></div>
+</div>
+<script>
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null}};
+const LN={H:'📿 حفظ الأحاديث','0':'العقيدة ١: التمائم والطيرة والكهانة والتبرك','1':'العقيدة ٢: السحر والظن بالله','2':'الحديث: الصحيحان والسنن والكبائر','3':'السيرة: المعلم والاجتماعية والقائد','4':'الفقه: الزواج وموانعه والحقوق','5':'التهذيب: القيم والأخوة والصداقة','6':'الثقافة: الأسرة والدعوة والوسطية'};
+const LO=['0','1','2','3','4','5','6'];
+
+/* ===== الأحاديث (السؤال الأول ثابت كل سنة) ===== */
+const HD=[
+ {s:'قال رسول الله ﷺ: «والذي نفسي بيده لا يؤمن عبد ...»',f:'والذي نفسي بيده لا يؤمن عبد حتى يحب لجاره ما يحب لنفسه',h:'٢٠٢٤، ٢٠٢٠'},
+ {s:'عن أبي هريرة رضي الله عنه أن رسول الله ﷺ قال: «لا يحل للمرأة أن تصوم ...»',f:'لا يحل للمرأة أن تصوم وزوجها شاهد إلا بإذنه، ولا تأذن في بيته إلا بإذنه، وما أنفقت من نفقة عن غير أمره فإنه يؤدى إليه شطره',h:'٢٠٢٤، ٢٠٢٠'},
+ {s:'قال رسول الله ﷺ: «كلكم راع ...»',f:'كلكم راع، وكلكم مسئول عن رعيته، الإمام راع ومسئول عن رعيته، والرجل راع في أهله وهو مسئول عن رعيته، والمرأة راعية في بيت زوجها ومسئولة عن رعيتها، والخادم راع في مال سيده ومسئول عن رعيته',h:'٢٠٢٤، ٢٠٢٠'}
+];
+
+/* ===== المصطلحات: [درس، التعريف، المصطلح (بدائل بـ|)، سنوات جا فيها] ===== */
+const T=[
+['0','ما يُعلّق في العنق أو يُلبس في المعصم أو يُرسم على اليد أو الكتف، أو ما يُعلّق في السيارات أو على الأبواب، بقصد دفع الضر أو جلب النفع.','التمائم|التميمة','٢٠٢٢'],
+['0','التشاؤم من الشيء المرئي أو المسموع أو المعلوم.','الطيرة|التطير','٢٠٢٢، ٢٠١٥'],
+['0','الكلمة الطيبة يسمعها الإنسان فيُسرّ بها ويستبشر ويحسن الظن بالله.','الفأل','٢٠٢٢، ٢٠١٥'],
+['0','تعاطي الخبر في المستقبل وادعاء معرفة الأسرار.','الكهانة','٢٠٢٤، ٢٠٢٠، ٢٠١٥'],
+['0','ادعاء معرفة الأمور الحاضرة كمعرفة مكان المسروق والضالة بطرق خفية.','العرافة','٢٠٢٤، ٢٠٢٠'],
+['0','طلب الزيادة في الخير والأجر وكل ما يحتاجه العبد في دينه ودنياه، بسبب ذات أو زمان أو مكان مبارك.','التبرك','٢٠٢٠، ٢٠١٩، ٢٠١٧، ٢٠١٥'],
+['0','ما يحصل من بركات رسالة النبي ﷺ في الدنيا والآخرة.','البركة المعنوية|بركة النبي المعنوية',''],
+['1','عزائم ورقى وعقد وأدوية تؤثر في القلوب والأبدان، فمنها ما يمرض ومنها ما يقتل ومنها ما يفرق بين المرء وزوجه.','السحر','٢٠٢٤، ٢٠٢٠، ٢٠١٩، ٢٠١٧'],
+['1','الاعتقاد الراجح مع احتمال النقيض.','الظن','٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٧'],
+['1','اعتقاد جانب الشر وترجيحه على جانب الخير فيما يحتمل الأمرين معاً.','سوء الظن','٢٠٢٤، ٢٠١٧'],
+['1','اتهام الله تعالى أو رسوله ﷺ أو دينه بما لا يليق.','سوء الظن بالله','٢٠١٧'],
+['1','اعتقاد العبد ما يليق بالله تعالى وبجلاله، وما تقتضيه أسماؤه الحسنى وصفاته العلا.','حسن الظن بالله|حسن الظن','٢٠٢٤، ٢٠٢٢، ٢٠٢٠'],
+['2','كل ما فيه حد في الدنيا أو وعيد بالعقاب الشديد في الآخرة.','الكبائر|كبائر الذنوب','٢٠٢٤، ٢٠٢٠، ٢٠١٩، ٢٠١٧'],
+['2','أن يجعل العبد لله تعالى نداً من مخلوقاته، أي مثيلاً في صرف العبادة إليه.','الشرك|الشرك بالله','٢٠٢٤، ٢٠٢٠، ٢٠١٩، ٢٠١٧'],
+['2','الزيادة المنهي عنها شرعاً في أشياء مخصوصة.','الربا','٢٠٢٤، ٢٠٢٠، ٢٠١٧، ف١'],
+['2','الفرار من المعركة.','التولي يوم الزحف','٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٧'],
+['2','اتهام العفيفات بالفاحشة.','قذف المحصنات|القذف','٢٠٢٢، ٢٠٢٠، ٢٠١٧'],
+['2','المهلكات (معنى كلمة في حديث السبع).','الموبقات','٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٧، ف١'],
+['2','الذي مات أبوه وهو صغير قبل البلوغ.','اليتيم','٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٩، ٢٠١٧، ف١'],
+['2','الذين ينكرون دور السنة في التشريع.','القرآنيون|القرآنيين',''],
+['3','تدبير شؤون الدولة بحكمة وذكاء وحنكة.','السياسة',''],
+['3','المعركة التي يشارك فيها الرسول ﷺ قائداً للمسلمين.','الغزوة',''],
+['3','الجيش الذي يبعثه الرسول ﷺ ويؤمّر عليه أحد الصحابة.','السرية',''],
+['4','عقد يفيد حل العشرة بين الرجل والمرأة بما يحقق ما يقتضيه الطبع الإنساني مدى الحياة، ويجعل لكل منهما حقوقاً وواجبات.','الزواج|الزواج اصطلاحا','٢٠٢٤، ٢٠٢٠، ٢٠١٩، ٢٠١٧، ٢٠١٥، ف١'],
+['4','طلب الرجل التزوج بامرأة معينة خالية من الموانع الشرعية.','الخطبة','٢٠١٧، ٢٠١٥'],
+['4','تحريم بعض النساء والرجال على بعضهم البعض لأسباب ثابتة لا تزول.','التحريم المؤبد','٢٠١٧'],
+['4','تحريم بعض النساء والرجال على بعضهم البعض لأسباب قد تزول.','التحريم المؤقت','٢٠١٧'],
+['4','أن يطلب القاضي من الزوج أن يقسم أربعة أيمان على صحة قوله ويدعو على نفسه باللعن إن كان كاذباً، وتبرئ الزوجة نفسها بأربعة أيمان.','الملاعنة|اللعان','٢٠٢٤'],
+['4','كل امرأتين بينهما قرابة محرّمة، كالجمع بين الأختين أو بين المرأة وعمتها.','الجمع بين محرمين','٢٠٢٤، ٢٠٢٠، ف١'],
+['4','أن تبذل المرأة عوضاً لزوجها ليفارقها.','الخلع','٢٠٢٠'],
+['4','العدل بين الزوجات والتسوية بينهن في الطعام والكسوة والسكن والمبيت.','القسم|القسم بين الزوجات',''],
+['5','الأخلاق الحسنة والمبادئ التي تحث على الفضيلة وتنظم سلوك الإنسان وعلاقته بمن حوله.','القيم|القيم التربوية','٢٠٢٤، ٢٠٢٠، ٢٠١٩، ٢٠١٥، ف١'],
+['5','حبس اللسان عن الشكوى، وحبس النفس عن الجزع، وحبس الجوارح عن المعاصي.','الصبر','٢٠٢٤، ٢٠١٩، ٢٠١٧، ٢٠١٥'],
+['5','أن يصفح الإنسان عمن أساء إليه إذا تمكن من عقوبته، ابتغاء مرضاة الله.','العفو','٢٠٢٤، ٢٠١٧، ٢٠١٥'],
+['5','الجرأة والإقدام على المكاره عند الحاجة، والثبات عند المخاوف، والاستهانة بالموت.','الشجاعة','٢٠٢٤، ٢٠١٧'],
+['5','رابطة تجمع بين المسلمين وإن لم يكن بينهم رابطة نسب.','الأخوة الإسلامية|الأخوة','٢٠١٧، ٢٠١٥'],
+['5','علاقة مودة ومحبة بين الناس، وانسجام روحي، وتآلف وجداني، وترابط في الأهداف والغايات.','الصداقة','٢٠٢٤، ٢٠٢٠'],
+['6','تُطلق على الرجل ومن يعولهم من زوجة وأصوله وفروعه.','الأسرة','٢٠٢٤، ٢٠٢٠، ٢٠١٧، ٢٠١٥'],
+['6','ولاية يفوَّض بموجبها الزوج القيام على ما يصلح شأن زوجته وأفراد أسرته بالتدبير.','القوامة','٢٠١٥'],
+['6','قيام الداعية المؤهل بإيصال دين الإسلام إلى الناس كافة وفق المنهج الصحيح، وبما يتناسب مع أحوال المخاطبين.','الدعوة|الدعوة إلى الله','٢٠٢٤، ٢٠٢٠، ٢٠١٩'],
+['6','موعظة تخاطب القلوب والعواطف، يُختار لها الموضوع المناسب والأسلوب المؤثر، فلا تؤنّب المخطئ ولا تجرحه.','الموعظة الحسنة',''],
+['6','العدل والخيرية والتوسط بين الإفراط والتفريط.','الوسطية','٢٠٢٤'],
+['6','التقصير.','التفريط','٢٠٢٤، ٢٠٢٠، ٢٠١٩'],
+['6','المبالغة في الشيء والتشدد فيه بتجاوز الحد.','الإفراط|الغلو|الإفراط والغلو','٢٠٢٤، ٢٠٢٠، ٢٠١٩'],
+['6','عكس الوسطية، ويتمثل بالغلو والإفراط والتفريط.','التطرف','']
+];
+
+/* ===== أكمل: [درس، النص ({} = فراغ)، [الإجابات]، سنوات، مصدر اختياري] ===== */
+const C=[
+['0','جلس النبي ﷺ بمكة يدعو إلى التوحيد ويحرّم ما ينافيه مدة {} سنة.',['13|ثلاثة عشر|ثلاث عشرة'],''],
+['0','حكم التمائم: {}.',['محرمة|حرام|محرم'],'٢٠٢٢'],
+['0','كفارة الطيرة أن يقول: «اللهم لا خير إلا خيرك، ولا طير إلا {}، ولا إله غيرك».',['طيرك'],''],
+['0','الفأل من طريق {} بالله، والطيرة من طريق الاتكال على شيء سواه.',['حسن الظن'],'٢٠٢٢، ٢٠١٥'],
+['0','الكاهن يخبر عن المغيبات في {}، والعراف يخبر عن المغيبات {}.',['المستقبل','الواقعة|الحاضرة'],''],
+['0','من أتى العراف فصدّقه فقد {} بما أنزل على محمد ﷺ، ومن أتاه غير مصدّق له لم تُقبل صلاته {} يوماً.',['كفر','أربعين|40'],''],
+['0','يكون التبرك مشروعاً إذا وافق {}، ويكون محرماً إذا خالفهما.',['الكتاب والسنة|القرآن والسنة'],'٢٠٢٠، ٢٠١٩، ٢٠١٧، ٢٠١٥'],
+['0','التبرك بالعلماء يكون بأخذ {} عنهم، لا بالتبرك بذواتهم.',['العلم'],''],
+['0','من صور الكهانة والعرافة المنتشرة: النجوم و{}، وقراءة الكف، وقراءة الفنجان.',['الأبراج'],'٢٠٢٤، ٢٠١٩'],
+['1','يُقتل الساحر، والذي يحكم بكفره ويباشر قتله هو {} أو نائبه.',['ولي الأمر'],'٢٠١٩'],
+['1','الذي سحر النبي ﷺ هو {}.',['لبيد بن الأعصم|لبيد'],''],
+['1','من الأدوية المباحة لعلاج السحر تناول سبع تمرات {} صبيحة كل يوم.',['عجوة'],''],
+['1','سوء الظن من الكبائر {} المؤدية للكفر بالله تعالى.',['الباطنة'],'٢٠٢٤'],
+['1','حسن الظن بالله عبادة {} جليلة لا يتم إيمان العبد إلا به.',['قلبية'],'٢٠٢٤'],
+['1','جزاء من لقي الله وهو يحسن الظن به: لن {} الله رجاءه.',['يخيب'],''],
+['2','السنة هي المصدر {} للتشريع الإسلامي بعد القرآن الكريم.',['الثاني'],''],
+['2','وُلد الإمام البخاري في {}، ووُلد الإمام مسلم في {}.',['بخارى|بخارا','نيسابور'],''],
+['2','اشترط البخاري في الراوي شرطين: {} و{}.',['المعاصرة','اللقاء'],'٢٠٢٤، ف١'],
+['2','اشتغل الإمام مسلم بـ{} ليوظف ثروته في طلب العلم.',['التجارة'],'٢٠٢٢، ٢٠١٩'],
+['2','أول كتاب صُنّف في الحديث الصحيح وأصح كتاب بعد كتاب الله هو {}.',['صحيح البخاري|الجامع الصحيح'],'٢٠١٩'],
+['2','شهد تدوين الحديث الشريف نشاطاً كبيراً في القرن {} الهجري.',['الثالث'],''],
+['2','كان الإمام {} كفيفاً، ولم يمنعه فقد بصره من نشر حديث رسول الله ﷺ.',['الترمذي'],''],
+['2','راوي حديث «اجتنبوا السبع الموبقات» هو الصحابي {}.',['أبو هريرة|ابو هريره'],'٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٩، ٢٠١٧، ف١'],
+['2','السبع الموبقات: الشرك بالله، و{}، وقتل النفس التي حرم الله إلا بالحق، وأكل الربا، وأكل مال اليتيم، والتولي يوم الزحف، وقذف المحصنات.',['السحر'],'٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٧، ف١'],
+['2','أنواع الربا: ربا {} وربا {}.',['النسيئة','الفضل'],'٢٠١٧'],
+['2','عقوبة القذف بالزنا الجلد {} جلدة، ولا تُقبل شهادته إلا إذا تاب.',['80|ثمانين|ثمانون'],''],
+['2','يكون القتل حقاً في: النفس بالنفس، والثيب الزاني، و{}.',['المرتد عن الدين|المرتد'],''],
+['3','أمر النبي ﷺ أصحابه بالهجرة أولاً إلى {}، ثم إلى المدينة.',['الحبشة'],'٢٠٢٤، ٢٠١٥'],
+['3','أول من بدأ بهم النبي ﷺ دعوته إلى الإسلام: {}.',['أهله وعشيرته|أهله|عشيرته'],'٢٠٢٤'],
+['3','وسائل التربية عند النبي ﷺ: التربية بالقصة، و{}، واستخدام التوجيه غير المباشر.',['الإقناع العقلي'],'ف١'],
+['3','غيّر النبي ﷺ مكان نزول الجيش يوم بدر استجابة لرأي الصحابي {}.',['الحباب بن المنذر|الحباب'],'٢٠١٧، ٢٠١٥، ف١'],
+['3','أشار الصحابي {} بحفر الخندق.',['سلمان الفارسي|سلمان'],'ف١'],
+['3','أُسر العباس عم النبي ﷺ في غزوة {}.',['بدر'],'٢٠٢٠'],
+['3','قال النبي ﷺ: «يا غلام، سمّ الله وكل بيمينك» للصحابي {}.',['عمر بن أبي سلمة'],'٢٠٢٠'],
+['3','قال النبي ﷺ في غزوة {}: «أنا النبي لا كذب، أنا ابن عبد المطلب».',['حنين'],'٢٠٢٤، ٢٠١٥','من نموذج إجابة الوزارة ٢٠٢٤'],
+['3','قائل «أبي الإسلام لا أب لي سواه» هو {}.',['سلمان الفارسي|سلمان'],'٢٠١٥'],
+['3','اختار النبي ﷺ في غزوة أحد جبل {} مكاناً للرماة.',['عينين'],''],
+['3','بلغت العمليات الحربية في حياة النبي ﷺ أكثر من {} عملية، قاد منها بنفسه {} غزوة.',['60|ستين','28|ثمان وعشرين'],''],
+['4','يحرم الزواج في حق من يتوق إليه مع علمه بأنه {} بحق الزوجة في الوطء والإنفاق.',['سيخل|يخل'],'٢٠٢٤، ٢٠١٩، ٢٠١٥'],
+['4','أركان الزواج: صيغة العقد (الإيجاب والقبول)، و{}، و{}.',['العاقدان|الزوج والزوجة','الولي|الولي للمرأة'],'٢٠٢٠، ٢٠١٥'],
+['4','حكم النظر إلى المخطوبة: {}.',['جائز'],'٢٠١٥'],
+['4','أسباب التحريم المؤبد: القرابة (النسب)، والمصاهرة، و{}، والملاعنة.',['الرضاع'],'٢٠٢٠، ف١'],
+['4','تحرم أم الزوجة بمجرد {} على ابنتها، وتحرم بنت الزوجة إذا {} بأمها.',['العقد','دخل'],'٢٠١٩'],
+['4','قال ﷺ: «يحرم من الرضاع ما يحرم من {}».',['النسب'],''],
+['4','من أسس اختيار الزوجة: أن تكون ذات دين، وولوداً، وبكراً، ومن بيئة {}.',['كريمة'],'٢٠٢٤'],
+['4','قال ﷺ: «الولد {}، وللعاهر الحجر».',['للفراش'],''],
+['4','حكم طاعة الزوج: {}.',['واجبة|واجب'],''],
+['4','من الحقوق المشتركة بين الزوجين: المعاشرة بالمعروف، وحرمة المصاهرة، وثبوت نسب الولد، و{}.',['الإرث|رعاية الأبناء|استمتاع كل من الزوجين بالآخر'],'٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٩'],
+['5','أركان حسن الخلق: الصبر، و{}، والشجاعة.',['العفو'],''],
+['5','اختص الله الصابرين بثلاثة أمور: الصلاة عليهم، ورحمتهم، و{}.',['هدايتهم'],'ف١'],
+['5','علي بن أبي طالب أول {} في الإسلام، وحمزة بن عبد المطلب {}.',['فدائي','أسد الله'],''],
+['5','قال ﷺ: «المرء على دين {}، فلينظر أحدكم من يخالل».',['خليله'],'٢٠٢٠، ٢٠١٩'],
+['5','قال ﷺ: «{} تحابوا».',['تهادوا'],''],
+['5','قال ﷺ: «لا يشكر الله من لا يشكر {}».',['الناس'],''],
+['6','الدعوة إلى الله أفضل الأعمال بعد {}، وحكمها {}.',['الإيمان بالله|الإيمان','فرض كفاية'],''],
+['6','من أهداف الدعوة: تعريف العباد ب{} وحقه عليهم وحقهم عليه.',['خالقهم'],'٢٠٢٠'],
+['6','قال ﷺ لعلي يوم خيبر: «فوالله لأن يُهدى بك رجل واحد خير لك من {}».',['حمر النعم'],''],
+['6','الوسطية من خصائص هذه الأمة، وهي سبب {}.',['خيريتها'],'٢٠٢٤، ٢٠٢٠'],
+['6','عكس الوسطية {}.',['التطرف'],''],
+['6','أهمية الأسرة: تحقيق النمو الجسدي والعاطفي، وتحقيق {} والسكن النفسي.',['الطمأنينة'],'٢٠٢٤']
+];
+
+/* ===== صل: [درس، العنوان، [[أ، ب]...]، سنوات] ===== */
+const M=[
+['2','الأئمة وكتبهم',[['الإمام البخاري','الجامع الصحيح'],['الإمام مسلم','المسند الصحيح'],['الإمام النسائي','السنن الكبرى (والمجتبى)'],['الإمام الترمذي','أخرج الصحيح والحسن والضعيف مبيناً درجة كل حديث'],['الإمام ابن ماجه','بدأ كتابه بباب وجوب اتباع الرسول ﷺ'],['الإمام أبو داود','تخصص في الجانب الفقهي (أحاديث الأحكام)']],'٢٠٢٤، ٢٠١٧'],
+['2','الأئمة وأسماؤهم',[['الإمام البخاري','محمد بن إسماعيل'],['الإمام مسلم','مسلم بن الحجاج القشيري'],['الإمام أبو داود','سليمان بن الأشعث السجستاني'],['الإمام النسائي','أحمد بن علي بن شعيب'],['الإمام الترمذي','محمد بن عيسى بن سورة السلمي'],['الإمام ابن ماجه','محمد بن يزيد القزويني']],'٢٠٢٠'],
+['2','الأئمة ومواليدهم',[['الإمام البخاري','بخارى'],['الإمام مسلم','نيسابور'],['الإمام أبو داود','سجستان'],['الإمام النسائي','نسا (خراسان)'],['الإمام الترمذي','ترمذ'],['الإمام ابن ماجه','قزوين']],'٢٠٢٠'],
+['2','معاني كلمات حديث السبع الموبقات',[['اجتنبوا','ابتعدوا'],['الموبقات','المهلكات'],['قذف المحصنات','اتهام العفيفات بالفاحشة'],['الغافلات','السليمات الصدور البعيدات عن الفواحش'],['التولي يوم الزحف','الفرار من المعركة']],'٢٠٢٤، ٢٠٢٢، ٢٠٢٠، ٢٠١٧، ف١'],
+['0','مصطلحات العقيدة',[['التمائم','ما يُعلّق بقصد دفع الضر أو جلب النفع'],['الكهانة','تعاطي الخبر في المستقبل وادعاء معرفة الأسرار'],['العرافة','ادعاء معرفة الأمور الحاضرة كمكان المسروق'],['التبرك','طلب الزيادة في الخير والأجر'],['الطيرة','التشاؤم من المرئي أو المسموع أو المعلوم'],['الفأل','الكلمة الطيبة يسمعها الإنسان فيستبشر']],'٢٠٢٤، ٢٠٢٠'],
+['0','حالات من أتى العراف أو الكاهن',[['أتاه فصدّقه بما يقول','كفر بما أنزل على محمد ﷺ'],['أتاه غير مصدّق له','لم تُقبل صلاته أربعين يوماً'],['سأله ليكذّبه ويفضحه','لا بأس في ذلك']],'٢٠١٥'],
+['1','طرق الوقاية والعلاج من السحر',[['الاستعاذة بالله من الشيطان','وقاية'],['المحافظة على أذكار الصباح والمساء','وقاية'],['التوكل على الله','وقاية'],['الرقى الشرعية بكلام الله ورسوله','علاج'],['التعرف على مكان السحر واستخراجه وإبطاله','علاج'],['استعمال الأدوية المباحة','علاج']],'٢٠٢٤، ٢٠١٩'],
+['3','أنواع العمليات الحربية',[['العمليات الدفاعية','بدر الكبرى، أحد، الخندق'],['العمليات الهجومية','فتح مكة، حنين، تبوك'],['عمليات المطاردة','السويق، حمراء الأسد، ذي قرد'],['الحصار والقتال في القرى الحصينة','بنو قينقاع، بنو النضير، بنو قريظة، خيبر، الطائف'],['مواجهة الجيوش المنظمة','مؤتة وتبوك'],['الردع والتأثير المعنوي','الحديبية، عمرة القضاء، ذات الرقاع']],'٢٠٢٤'],
+['3','فنون القتال عند النبي ﷺ',[['فنون تشكيل المسير','في بدر: حرس مقدمة وقوات رئيسة وحرس جوانب ومؤخرة'],['الشؤون الإدارية','الحباب بن المنذر: الماء خلف خطوط المسلمين'],['هندسة الميدان','الخندق الذي أشار به سلمان'],['اختيار مناطق السيطرة','جبل عينين للرماة في أحد'],['أساليب القتال','التحرك الليلي في غزوة الفتح']],''],
+['3','الوسائل التربوية والأمثلة',[['«ما بال أقوام يفعلون كذا»','التوجيه غير المباشر'],['الرجل الذي خُسف به وهو يمشي في حلة تعجبه نفسه','التربية بالقصة'],['الشاب الذي استأذن في الزنا: «أتحبه لأمك؟»','الإقناع العقلي']],''],
+['4','التحريم المؤبد والمؤقت',[['المطلقة ثلاثاً','مؤقت'],['الجمع بين محرمين','مؤقت'],['زوجة الغير ومعتدته','مؤقت'],['الجمع بين أكثر من أربع','مؤقت'],['الزوجة الملاعنة','مؤبد'],['المصاهرة','مؤبد'],['الرضاع','مؤبد']],'٢٠٢٤، ٢٠٢٠'],
+['4','أحكام الزواج',[['يجب','قدر عليه وتاقت نفسه وخشي الزنا'],['يُستحب','تائق وقادر ويأمن على نفسه الزنا'],['يحرم','يعلم أنه سيخل بحق الزوجة'],['يُكره','يخشى أن يخل بحق الزوجة'],['يُباح','معتدل الطبيعة لا يخاف الزنا ولا ظلم الزوجة']],'٢٠١٥'],
+['4','الحقوق الزوجية',[['المهر','حق الزوجة'],['النفقة','حق الزوجة'],['القسم بين الزوجات','حق الزوجة'],['طاعة المرأة زوجها','حق الزوج'],['عدم خروجها إلا بإذنه','حق الزوج'],['الإرث','حق مشترك'],['ثبوت نسب الولد','حق مشترك'],['رعاية الأبناء','حق مشترك']],'٢٠٢٢، ف١'],
+['5','حقوق المسلم على أخيه وأدلتها',[['إفشاء السلام','«أفشوا السلام بينكم»'],['النصيحة','«الدين النصيحة»'],['عيادة المريض','«ناداه منادٍ أن طبت وطاب ممشاك»'],['النصرة','«انصر أخاك ظالماً أو مظلوماً»'],['الهدية','«تهادوا تحابوا»']],''],
+['5','شجعان الإسلام',[['علي بن أبي طالب','أول فدائي في الإسلام'],['حمزة بن عبد المطلب','أسد الله'],['خالد بن الوليد','سيف الله']],''],
+['6','التخصص عند الصحابة',[['أبي بن كعب','سيد القراء'],['زيد بن ثابت','الفرائض'],['حسان بن ثابت','الشعر'],['خالد بن الوليد','الجهاد'],['أبو هريرة','نقل العلم وروايته وحفظه']],''],
+['6','مظاهر التفريط والإفراط',[['تأخير الصلاة عن أوقاتها','تفريط'],['المجاهرة بالمعاصي','تفريط'],['متابعة أحدث الصيحات المخالفة للشرع','تفريط'],['استخدام العنف في إنكار المنكر','إفراط وغلو'],['التساهل في إطلاق الكفر والفسق على المقصرين','إفراط وغلو'],['التعصب للجماعة أو القبيلة','إفراط وغلو']],'٢٠١٩']
+];
+
+/* ===== أدوات ===== */
+const nz=s=>String(s||'').replace(/[ً-ٰٟـ]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^ء-ي0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>=4&&w.startsWith('ال')?w.slice(2):w).join(' ');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+function okAns(u,alts){u=nz(u).split(' ').filter(w=>!['هو','هي','هم','المصطلح','مصطلح'].includes(w)).join(' ');if(!u)return false;return alts.split('|').some(a=>{a=nz(a);if(u===a)return true;
+ const U=u.split(' '),A=a.split(' ');if(U.length!==A.length)return false;
+ return A.every((w,i)=>w===U[i]||(w.length>=5&&lev(w,U[i])<=1)||(w.length>=8&&lev(w,U[i])<=2));});}
+function lcsWords(a,b){const A=nz(a).split(' '),B=nz(b).split(' ');const dp=Array(A.length+1).fill(0).map(()=>Array(B.length+1).fill(0));
+ for(let i=1;i<=A.length;i++)for(let j=1;j<=B.length;j++)dp[i][j]=(A[i-1]===B[j-1]||(A[i-1].length>3&&lev(A[i-1],B[j-1])<=1))?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+ const keep=new Set();let i=A.length,j=B.length;while(i&&j){if(dp[i][j]===dp[i-1][j-1]+1&&(A[i-1]===B[j-1]||(A[i-1].length>3&&lev(A[i-1],B[j-1])<=1))){keep.add(j-1);i--;j--;}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;}
+ return {r:dp[A.length][B.length]/B.length,keep};}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const nEx=h=>h?h.split('،').length:0;
+const bd=h=>{const n=nEx(h);return n?`<span class="bd"${n<2?' style="background:#eef2ff;border-color:#c7d2fe;color:#3730a3"':''}>${n>=3?'🔥':n==2?'⭐':'1️⃣'} ${h}</span>`:'';};
+const fill=(t,ans)=>{let k=0;return t.replace(/\{\}/g,()=>`<span class="blank">${ans[k++].split('|')[0]}</span>`);};
+
+/* ===== اختيار الدروس ===== */
+const chips=document.getElementById('chips');
+const SN=['التمائم والكهانة','السحر والظن','الصحيحان والسنن','السيرة','الزواج','التهذيب','الثقافة'];
+chips.innerHTML=LO.map(l=>`<label><input type="checkbox" value="${l}" checked>${SN[+l]}</label>`).join('');
+const sel=()=>new Set([...chips.querySelectorAll('input:checked')].map(i=>i.value));
+const hotOnly=()=>document.getElementById('onlyHot').checked;
+chips.addEventListener('change',()=>{renderS();});document.getElementById('onlyHot').onchange=()=>{renderS();};
+
+/* ===== تبويب الزبدة ===== */
+function renderS(){const s=sel(),ho=hotOnly();let h='';
+ LO.filter(l=>s.has(l)).forEach(l=>{
+  const t=T.filter(x=>x[0]===l&&(!ho||nEx(x[3])>=2)),c=C.filter(x=>x[0]===l&&(!ho||nEx(x[3])>=2)),m=M.filter(x=>x[0]===l&&(!ho||nEx(x[3])>=2));
+  if(!t.length&&!c.length&&!m.length)return;
+  h+=`<div class="card"><h2>${LN[l]}</h2>`;
+  if(t.length)h+=`<h3>📌 المصطلحات (${ar(t.length)})</h3>`+t.map(x=>`<div class="row"><b class="t">${x[2].split('|')[0]}:</b> ${x[1]} ${bd(x[3])}</div>`).join('');
+  if(c.length)h+=`<h3>✏️ أكمل (${ar(c.length)})</h3>`+c.map(x=>`<div class="row">${fill(x[1],x[2])} ${bd(x[3])}${x[4]?` <span class="src">(${x[4]})</span>`:''}</div>`).join('');
+  if(m.length)h+=`<h3>🔗 صل (${ar(m.length)})</h3>`+m.map(x=>`<div><b>${x[1]}</b> ${bd(x[3])}<table class="m">${x[2].map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}</table></div>`).join('');
+  h+='</div>';});
+ document.getElementById('S').innerHTML=h||'<div class="card">اختار درس واحد على الأقل.</div>';}
+
+/* ===== تبويب الأحاديث ===== */
+function renderH(){document.getElementById('H').innerHTML=`<div class="card"><h2>📿 حفظ الأحاديث (السؤال الأول، ٣ درجات)</h2>
+ <div class="note">هالثلاثة جات <b>بنفس النص</b> في ٢٠٢٠ و٢٠٢٤. اقراها، وبعدين اكتبها من حفظك، والموقع يقول لك وين الكلمات اللي نسيتها.</div>
+ ${HD.map((x,i)=>`<div class="hd"><b>${ar(i+1)}.</b> ${x.s} ${bd(x.h)}<br><span class="hdt" data-i="${i}">«${x.f}»</span>
+ <div style="margin-top:4px"><button class="fix" data-hide="${i}">🙈 خبّ النص وجرّب تكتبه</button></div>
+ <div class="q hide" id="hq${i}"><textarea id="ht${i}" placeholder="اكتب الحديث كامل من حفظك..."></textarea><button class="fix" data-chk="${i}">✅ صحّح</button><div class="fb" id="hf${i}" style="display:block"></div></div></div>`).join('')}</div>`;}
+document.getElementById('H').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.hide!==undefined){const i=b.dataset.hide,sp=document.querySelector(`.hdt[data-i="${i}"]`),q=document.getElementById('hq'+i);const hid=sp.classList.toggle('hide');q.classList.toggle('hide',!hid);b.textContent=hid?'👀 وريني النص':'🙈 خبّ النص وجرّب تكتبه';}
+ if(b.dataset.chk!==undefined){const i=+b.dataset.chk;const r=lcsWords(document.getElementById('ht'+i).value,HD[i].f);const W=HD[i].f.split(/\s+/);
+  const f=document.getElementById('hf'+i);f.className='fb '+(r.r>=.9?'ok':r.r>=.6?'half':'no');
+  f.innerHTML=`${r.r>=.9?'✅ ممتاز':'📝 كمّل حفظ'}: ${ar(Math.round(r.r*100))}٪ من الكلمات صح.<br>${W.map((w,j)=>r.keep.has(j)?w:`<span class="miss">${w}</span>`).join(' ')}`;}});
+
+/* ===== الاختبار ===== */
+let ITEMS=[],done=false;
+const wrongSet=()=>{try{return new Set(JSON.parse(LS('isl_wrong')||'[]'));}catch(e){return new Set();}};
+const saveWrong=s=>LS('isl_wrong',JSON.stringify([...s]));
+function pick(arr,n,mode,key){const s=sel(),w=wrongSet();let a=arr.map((x,i)=>[x,key+i]).filter(([x])=>s.has(x[0]));
+ if(hotOnly())a=a.filter(([x])=>nEx(x[3])>=2);
+ if(mode==='wrong')a=a.filter(([,k])=>w.has(k));
+ a=shuf(a);if(mode==='quick'){a.sort((p,q)=>nEx(q[0][3])-nEx(p[0][3])+(Math.random()-.5)*1.5);a=a.slice(0,n);}
+ return a;}
+function buildQ(){const mode=document.getElementById('qmode').value;const w=wrongSet();
+ const hs=HD.map((x,i)=>[x,'H'+i]).filter(([,k])=>mode!=='wrong'||w.has(k));
+ const ts=pick(T,10,mode,'T'),cs=pick(C,10,mode,'C'),ms=pick(M,3,mode,'M');
+ let h='',n=0;ITEMS=[];
+ if(hs.length){h+=`<div class="sec">السؤال الأول: أكمل الأحاديث الشريفة إلى نهايتها</div>`;
+  hs.forEach(([x,k])=>{ITEMS.push({k,type:'H',x,L:'H'});h+=`<div class="q" data-n="${ITEMS.length-1}"><span class="n">${ar(++n)}.</span> ${x.s}<textarea></textarea><div class="fb"></div></div>`;});}
+ if(ts.length){h+=`<div class="sec">اكتب المصطلح الشرعي المناسب لكل مما يأتي:</div>`;
+  ts.forEach(([x,k])=>{ITEMS.push({k,type:'T',x,L:x[0]});h+=`<div class="q" data-n="${ITEMS.length-1}"><span class="n">${ar(++n)}.</span> ${x[1]} (<input type="text" class="inl">)<div class="fb"></div></div>`;});}
+ if(cs.length){h+=`<div class="sec">أكمل العبارات الآتية بما يناسبها:</div>`;
+  cs.forEach(([x,k])=>{ITEMS.push({k,type:'C',x,L:x[0]});h+=`<div class="q" data-n="${ITEMS.length-1}"><span class="n">${ar(++n)}.</span> ${x[1].replace(/\{\}/g,'<input type="text" class="inl">')}<div class="fb"></div></div>`;});}
+ if(ms.length){h+=`<div class="sec">صل من المجموعة (أ) ما يناسبها من المجموعة (ب):</div>`;
+  ms.forEach(([x,k])=>{const pairs=mode==='quick'?shuf(x[2]).slice(0,5):x[2];const rights=shuf([...new Set(x[2].map(p=>p[1]))]);
+   ITEMS.push({k,type:'M',x,L:x[0],pairs});
+   h+=`<div class="q" data-n="${ITEMS.length-1}"><span class="n">${ar(++n)}.</span> <b>${x[1]}</b><table class="mt">${pairs.map((p,j)=>`<tr><td>${p[0]}</td><td><select><option value="">اختر...</option>${rights.map(r=>`<option>${r}</option>`).join('')}</select></td></tr>`).join('')}</table><div class="fb"></div></div>`;});}
+ if(!ITEMS.length){document.getElementById('paper').innerHTML=`<div class="card">${mode==='wrong'?'ما عندك أخطاء محفوظة 👏 حل ورقة أول.':'ما في أسئلة بالدروس المختارة.'}</div>`;return;}
+ document.getElementById('paper').innerHTML=`<div class="card" id="pp">${h}</div>`;document.getElementById('qres').innerHTML='';
+ document.getElementById('qsetup').classList.add('hide');done=false;document.getElementById('bar').classList.add('on');document.getElementById('sub').textContent='صحّح ✅';upd();window.scrollTo(0,0);}
+function upd(){if(done)return;const qs=document.querySelectorAll('#pp .q');let a=0;qs.forEach(q=>{if([...q.querySelectorAll('input,textarea,select')].some(i=>i.value.trim()))a++;});document.getElementById('prog').textContent=`جاوبت ${ar(a)} من ${ar(qs.length)}`;}
+document.getElementById('paper').addEventListener('input',upd);document.getElementById('paper').addEventListener('change',upd);
+function grade(){const w=wrongSet();let tot=0,got=0;const byL={};
+ document.querySelectorAll('#pp .q').forEach(q=>{const it=ITEMS[+q.dataset.n];const fb=q.querySelector('.fb');let g=0,m=1,msg='';
+  if(it.over!==undefined){g=it.over;}
+  if(it.type==='H'){const r=lcsWords(q.querySelector('textarea').value,it.x.f);if(it.over===undefined)g=r.r>=.9?1:r.r>=.6?.5:0;const W=it.x.f.split(/\s+/);msg=`${ar(Math.round(r.r*100))}٪ صح: ${W.map((x,j)=>r.keep.has(j)?x:`<span class="miss">${x}</span>`).join(' ')}`;}
+  if(it.type==='T'){const v=q.querySelector('input').value;if(it.over===undefined)g=okAns(v,it.x[2])?1:0;msg='الجواب: <b>'+it.x[2].split('|')[0]+'</b>';}
+  if(it.type==='C'){const ins=[...q.querySelectorAll('input')];const ok=ins.map((i,j)=>okAns(i.value,it.x[2][j]));if(it.over===undefined)g=ok.filter(Boolean).length/ok.length;msg='الجواب: '+fill(it.x[1],it.x[2]);}
+  if(it.type==='M'){const ss=[...q.querySelectorAll('select')];m=it.pairs.length/2;const ok=ss.map((s,j)=>s.value===it.pairs[j][1]);ss.forEach((s,j)=>s.style.background=ok[j]?'#dcfce7':'#fee2e2');
+   if(it.over===undefined)g=ok.filter(Boolean).length/ok.length*m;else g=it.over*m;msg=ok.every(Boolean)?'كلها صح 👏':'الصح: '+it.pairs.map(p=>`${p[0]} ← <b>${p[1]}</b>`).join(' · ');}
+  tot+=m;got+=g;const full=g>=m-1e-9;fb.className='fb '+(full?'ok':g>0?'half':'no');
+  fb.innerHTML=(full?'✅ ':g>0?'½ ':'❌ ')+msg+(it.x[3]||it.x.h?' '+bd(it.x.h||it.x[3]):'')+(!full&&it.type!=='M'?` <button class="fix" data-ov="${q.dataset.n}">حسبها صح</button>`:'');
+  if(full)w.delete(it.k);else w.add(it.k);const b=byL[it.L]=byL[it.L]||[0,0];b[0]+=g;b[1]+=m;});
+ saveWrong(w);const pc=Math.round(got/tot*100);
+ const rows=Object.entries(byL).map(([l,[a,b]])=>[l,Math.round(a/b*100)]).sort((a,b)=>a[1]-b[1]);
+ document.getElementById('qres').innerHTML=`<div class="res"><div>درجتك</div><b class="sc">${ar(Math.round(got*2)/2)} / ${ar(Math.round(tot*2)/2)}</b><div>${ar(pc)}٪</div>
+ <table><tr><th>الدرس</th><th>نسبتك</th></tr>${rows.map(r=>`<tr><td>${LN[r[0]]}</td><td>${ar(r[1])}٪</td></tr>`).join('')}</table>
+ ${rows.filter(r=>r[1]<70).length?`<p>🎯 راجع: ${rows.filter(r=>r[1]<70).map(r=>LN[r[0]]).join('، ')}</p>`:'<p>🌟 ممتاز!</p>'}
+ <p>انحفظت أخطاءك (${ar(w.size)}). اختار «❌ أخطائي بس» عشان تعيدها لين تقفلها.</p>
+ <button class="big" id="again">🔀 ورقة ثانية</button><button class="big w" id="back">⚙️ غيّر الإعدادات</button></div>`;
+ document.getElementById('again').onclick=()=>buildQ();document.getElementById('back').onclick=()=>{document.getElementById('qsetup').classList.remove('hide');document.getElementById('paper').innerHTML='';document.getElementById('qres').innerHTML='';document.getElementById('bar').classList.remove('on');window.scrollTo(0,0);};}
+document.getElementById('paper').addEventListener('click',e=>{const b=e.target.closest('[data-ov]');if(!b)return;ITEMS[+b.dataset.ov].over=ITEMS[+b.dataset.ov].type==='H'?1:ITEMS[+b.dataset.ov].type==='M'?1:1;grade();});
+document.getElementById('sub').onclick=()=>{if(!done){done=true;document.getElementById('pp').classList.add('done');grade();document.getElementById('sub').textContent='🔀 ورقة ثانية';document.getElementById('qres').scrollIntoView({behavior:'smooth'});}else buildQ();};
+document.getElementById('qgo').onclick=buildQ;
+
+/* ===== التبويبات ===== */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['S','Q','H'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==b.dataset.t));
+ document.getElementById('bar').classList.toggle('on',b.dataset.t==='Q'&&!!ITEMS.length&&!!document.getElementById('pp'));LS('isl_tab',b.dataset.t);});
+renderS();renderH();
+const t0=LS('isl_tab');if(t0&&t0!=='S'){const b=document.querySelector(`.tabs button[data-t="${t0}"]`);if(b)b.click();}
+</script>
+</body>
+</html>
