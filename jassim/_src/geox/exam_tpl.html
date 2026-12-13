@@ -52,6 +52,7 @@ textarea{width:100%;font:inherit;border:0;border-bottom:1.5px dotted #777;backgr
 .bd.hot{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
 .bd.warm{background:#fef3c7;border-color:#fcd34d;color:#854d0e}
 .bd.bank{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}
+.bd.court{background:#f1f5f9;border-color:#94a3b8;color:#334155}
 .bd.new{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6}
 .idea{font-size:13px;color:var(--dim)}
 .res{display:none;margin-top:26px;border:2px solid var(--line);padding:14px;text-align:center}
@@ -100,7 +101,7 @@ details.st td,details.st th{border:1px solid #bbb;padding:1px 6px;text-align:cen
   <label><input type="radio" name="mode" value="all"> 🔥 الورقة الشاملة: كل فكرة متوقعة مرة وحدة
    <small>طويلة، بس إذا خلصتها شفت كل فكرة جات بالامتحانات أو موجودة بالبنك. بدون وقت.</small></label>
   <label><input type="radio" name="mode" value="new"> 🆕 الأفكار الجديدة بس
-   <small>أفكار موجودة ببنك هالسنة وما جات أبداً بالامتحانات القديمة. هذي اللي ممكن تفاجئك.</small></label>
+   <small>أفكار ما جات أبداً بالامتحانات القديمة: من بنك هالسنة، ومن اللي طلعته المحكمة من المنهج. هذي اللي ممكن تفاجئك.</small></label>
  </fieldset>
  <button class="start" id="go">ابدأ الامتحان ✍️</button>
  <div id="cnt"></div>
@@ -158,6 +159,15 @@ lessonsEl.addEventListener('change',upCnt);document.querySelectorAll('input[name
  <tr><th>الكل</th><th></th><th>${ar(S.bank)}٪</th><th>${ar(S.loo)}٪</th><th>${ar(S.both)}٪</th></tr></table>
  <p>⏩ <b>توقع للمستقبل:</b> لو توقعنا كل امتحان من الامتحانات اللي <u>قبله</u> بس: ${S.fwd.map(f=>`${f[0]}: ${ar(f[1])}٪ (ومع البنك ${ar(f[2])}٪)`).join(' · ')}.</p>
  <p>🆕 فيه <b>${ar(S.bankOnly)}</b> فكرة بالبنك ما جات أبداً بالامتحانات القديمة. اختار «الأفكار الجديدة بس» عشان تشوفها.</p>
+ ${S.bt?`<p>🔁 <b>الاختبار العكسي ${ar(S.bt.length)} جولات:</b> كل جولة نخبي ٤ امتحانات ونتوقعها من الباقي. بعد كل جولة النظام يعدّل أوزانه من أخطائه، والجولة اللي بعدها تستخدم اللي تعلمه. الرقم = كم ٪ من أسئلة الامتحان المخبّى كانت ضمن أهم ${ar(S.btK)} فكرة توقعناها:</p>
+ <table><tr><th>الجولة</th><th>الامتحانات المخبّاة</th><th>مع البنك</th><th>بدون البنك</th></tr>${S.bt.map(r=>`<tr><td>${ar(r[0])}</td><td>${r[3].join('، ')}</td><td><b>${ar(r[1])}٪</b></td><td>${ar(r[2])}٪</td></tr>`).join('')}</table>
+ <p>الجولة الأولى كانت تتوقع بالتكرار بس. بعدها تعلّم يعطي وزن للبنك وللتعريفات المهمة بالمنهج، فطلع من ${ar(S.bt[0][1])}٪ لين حول ${ar(S.bt[1][1])}٪، وبعدها ثبت. يعني التعلم نفع مرة وحدة وبعدها ما زاد.</p>`:''}
+ ${S.curve?`<p>📈 <b>كم تذاكر؟</b> لو تذاكر أهم: ${S.curve.learned.map(([k,v])=>`${ar(k)} فكرة ← ${ar(v)}٪`).join(' · ')} من الامتحان. يعني <b>الورقة الشاملة تسوى تعبها</b>.</p>`:''}
+ ${S.court?`<p>⚖️ <b>المحكمة</b> (٤ وكلاء قرو المنهج كامل والبنك والامتحانات، وتحاوروا جولتين). الحكم = نص من الاختبار العكسي ونص من المحكمة. المحكمة طلعت <b>${ar(S.courtNew)}</b> فكرة جديدة، وشالت ${ar(S.court.dropped)} فكرة ضعيفة بالتصويت.</p>
+ <p>🧑‍⚖️ <b>حكم القاضي:</b></p><ul>${S.court.summary.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <p>🔝 <b>أقوى ١٠ أفكار عند المحكمة:</b></p><ol>${S.court.top.map(([t,l,p])=>`<li>${t} <small>(${l} · ${ar(p)}٪)</small></li>`).join('')}</ol>
+ <details><summary>📜 كلام القضاة الأربعة كامل</summary>${Object.entries(S.court.notes).map(([r,t])=>`<p><b>${r}:</b> ${t}</p>`).join('')}</details>
+ <p class="warn">رأي المحكمة ما نقدر نختبره عكسياً، لأن الوكلاء شافوا كل الامتحانات القديمة. فهو رأي خبراء، مو رقم مثبت.</p>`:''}
  <div class="warn">⚠️ ما في شي اسمه ١٠٠٪. تقريباً سؤال من كل ٢٠ يطلع فكرة جديدة كلياً. والبنك يمكن مأخوذ جزء منه من نفس هالامتحانات، فالنسبة الحقيقية للفاينل الجاي ممكن أقل شوي. ربط الأسئلة بالأفكار سووه وكلاء AI، فممكن فيه أخطاء بسيطة.</div>`;})();
 
 /* ---------- build ---------- */
@@ -182,12 +192,14 @@ function build(s,m,rnd){
  return qs;}
 
 let id=0,total=0,done=false,T=null,left=0,elapsed=0,limited=true;
-function badge(c){const [L,t,ex,b,s,qz]=CON[c];let h='';
+function badge(c){const [L,t,ex,b,s,qz,cp,nw]=CON[c];let h='';
  if(ex.length>=3)h+=`<span class="bd hot">🔥 جا ${ar(ex.length)} مرات: ${ex.join('، ')}</span>`;
  else if(ex.length)h+=`<span class="bd warm">⭐ جا قبل: ${ex.join('، ')}</span>`;
  if(qz)h+=`<span class="bd warm">📝 جا بكويز الفروانية</span>`;
  if(b)h+=`<span class="bd bank">📘 بالبنك${b>1?' ×'+ar(b):''}</span>`;
  if(!ex.length&&!qz&&b)h+=`<span class="bd new">🆕 فكرة جديدة من البنك</span>`;
+ if(nw)h+=`<span class="bd new">⚖️ فكرة جديدة طلعتها المحكمة من المنهج</span>`;
+ if(cp>=0)h+=`<span class="bd court">⚖️ المحكمة: ${ar(Math.round(cp*100))}٪</span>`;
  return h+`<div class="idea">💡 الفكرة: ${t} · ${LN[L]}</div>`;}
 function render(qs){let html='';id=0;total=0;
  qs.forEach((parts,qi)=>{let qm=0,body='';

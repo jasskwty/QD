@@ -6,6 +6,7 @@ from build_concepts import load_concepts, load_items, load_map, ORDER, QUIZ
 
 C = load_concepts(); I = load_items(); M = load_map()
 FIN = [e for e in ORDER if e not in QUIZ]
+LN = {'0': 'المقدمة', '1': 'المعادن ١', '2': 'المعادن ٢', '2s': 'التماثل', '3': 'النارية', '4': 'الرسوبية', '5': 'المتحولة', '6': 'التحرك الكتلي'}
 RECENT = ['2021-2022', '2022-2023', '2023-2024']
 LBL = {'2016-2017': '٢٠١٧', '2017-2018': '٢٠١٨', '2018-2019': '٢٠١٩', '2019-2020': '٢٠٢٠',
        'T2-old': 'نموذج قديم', '2021-2022': '٢٠٢٢', '2022-2023': '٢٠٢٣', '2023-2024': '٢٠٢٤',
@@ -45,7 +46,48 @@ for cid, c in C.items():
     r = sum(e in RECENT for e in fin)
     score = len(fin) + r + (2 if b else 0) + 0.3 * min(b, 3) + (0.5 if 'farwaniya-quiz' in ex else 0)
     CON[cid] = dict(L=c['lesson'], t=c['concept'], ex=[LBL[e] for e in fin], b=b,
-                    s=round(score, 2), qz=int('farwaniya-quiz' in ex))
+                    s=round(score, 2), qz=int('farwaniya-quiz' in ex), cp=-1, nw=0)
+
+# ---------- learned model (weights from the 6-round backtest) ----------
+BT = json.load(open(os.path.join(HERE, 'backtest6_K60.json'), encoding='utf-8'))
+W = BT['with_bank']['final_weights']
+POS = {e: i for i, e in enumerate(FIN)}
+lsh = {}
+for k, c in M.items():
+    if I[k]['exam'] in FIN and c in C and not c.startswith('U.'):
+        lsh[C[c]['lesson']] = lsh.get(C[c]['lesson'], 0) + 1
+ntot = sum(lsh.values())
+def model(cid):
+    ex = exams.get(cid, set()); tr = [e for e in FIN if e in ex]; src = C[cid]['course_src']; b = len(bankC.get(cid, []))
+    f = dict(cnt=len(tr) / len(FIN), rec=sum((POS[e] + 1) / len(FIN) for e in tr) / len(FIN),
+             bank=1.0 if b else 0.0, bankn=min(b, 4) / 4, bold=1.0 if src == 'b' else 0.0,
+             key=1.0 if src in ('k', 'q') else 0.0, quiz=1.0 if 'farwaniya-quiz' in ex else 0.0,
+             lesson=lsh.get(C[cid]['lesson'], 0) / ntot * 8, old=1.0 if (src == '-' and not b) else 0.0)
+    return sum(W.get(k, 0) * v for k, v in f.items())
+def rankpct(d):
+    ks = sorted(d, key=lambda k: d[k]); n = max(1, len(ks) - 1)
+    return {k: i / n for i, k in enumerate(ks)}
+MS = rankpct({k: model(k) for k in CON})
+
+# ---------- the court (judge.json) ----------
+JF = os.path.join(HERE, 'court', 'judge.json')
+J = json.load(open(JF, encoding='utf-8')) if os.path.exists(JF) else None
+if J:
+    for x in J['new']:
+        k = x['key']
+        if k in CON or x.get('lesson') not in ('0', '1', '2', '2s', '3', '4', '5', '6'):
+            continue
+        CON[k] = dict(L=x['lesson'], t=x['idea'], ex=[], b=0, s=0, qz=0, cp=float(x.get('cp') or 0), nw=1)
+    for k in CON:
+        if k in J['p']:
+            CON[k]['cp'] = J['p'][k]
+    CS = rankpct({k: max(0.0, v['cp']) for k, v in CON.items()})
+    MS.update({k: 0.0 for k in CON if k not in MS})
+    for k, v in CON.items():  # judge: half the learned model, half the court
+        v['s'] = round(10 * (0.5 * MS[k] + 0.5 * CS[k]), 2)
+else:
+    for k, v in CON.items():
+        v['s'] = round(10 * MS[k], 2)
 
 # ---------- question pool ----------
 NOISE = re.compile(r'غير مقروء|OCR|غير واضح|تخمين|تقدير|مقطوع|\(رسم|بالشكل|الشكل|الصورة|المخطط|الرسم|الخريطة|\?\?|إجابة أولى')
@@ -120,6 +162,15 @@ for k, c in M.items():
     it = make(x, c, 'p', LBL[x['exam']])
     if it and (it[3], it[2]) not in seen:
         seen.add((it[3], it[2])); POOL.append(it)
+if J:  # the court's new ideas (explorer, kept by the vote)
+    for x in J['new']:
+        k = x['key']
+        if k not in CON:
+            continue
+        it = make(dict(type=x.get('type'), question=x.get('question'), answer=x.get('answer'),
+                       options=x.get('options')), k, 'c', '')
+        if it and (it[3], it[2]) not in seen:
+            seen.add((it[3], it[2])); POOL.append(it)
 # drop concepts that ended with no usable question
 have = {p[0] for p in POOL}
 CON = {k: v for k, v in CON.items() if k in have}
@@ -149,9 +200,27 @@ for e in RECENT:
 STATS = dict(nFin=len(FIN), nPast=len(I), nBank=len(B), nCon=len(CON),
              bank=pct(tot[1], tot[0]), loo=pct(tot[2], tot[0]), both=pct(tot[3], tot[0]),
              rows=rows, fwd=fwd,
-             bankOnly=sum(1 for v in CON.values() if not v['ex'] and v['b'] and not v['qz']))
+             bankOnly=sum(1 for v in CON.values() if not v['ex'] and v['b'] and not v['qz']),
+             courtNew=sum(1 for v in CON.values() if v['nw']))
+# 6-round iterative backtest + study-list curve
+STATS['bt'] = [[r['round'], r['avg'], nb['avg'], [LBL[e] for e in r['targets']]]
+               for r, nb in zip(BT['with_bank']['rounds'], BT['no_bank']['rounds'])]
+STATS['btK'] = BT['with_bank']['K']
+CV = os.path.join(HERE, 'curve.json')
+if os.path.exists(CV):
+    STATS['curve'] = json.load(open(CV))
+if J:
+    topc = sorted(((v, k) for k, v in J['p'].items() if k in CON and not k.startswith('NEW')), reverse=True)[:10]
+    STATS['court'] = dict(round=J['round'], notes=J['notes'], dropped=J['dropped'],
+                          top=[[CON[k]['t'], LN.get(CON[k]['L'], ''), round(100 * v)] for v, k in topc],
+                          summary=[
+        'أهم اكتشاف: الفكرة اللي جات بفاينلين ورا بعض رجعت بالفاينل اللي بعدهم <b>٢٤٪ بس</b> من المرات. يعني «جات السنة اللي فاتت» مو دليل إنها بتجي.',
+        'الأربعة اتفقوا إنه ما في فكرة احتمالها أكثر من حوالي <b>٥٠٪</b>. أي أحد يقولك «هذا أكيد جاي» يبالغ.',
+        'الفجوات اللي ممكن تفاجئك: <b>أنسجة الصخور النارية</b> (البورفيري والدقيق: ١٩ سؤال بالبنك وما جات كفكرة لحالها)، و<b>علّل الدرس اللي ما انسألت</b> (ملوحة المحيطات، التركيب الكيميائي ما يكفي لتمييز المعدن، الجبس والأنهيدريت)، وتعريف <b>المعدن</b> وتعريف <b>التحرك الكتلي</b>.',
+        'قسم الرسم بالغالب واحد من: أشكال الصخور النارية، أو علامات النيم، أو قطاع الطغيان والانحسار، أو أوجه البلورة.',
+        'تصحيح: <b>أول غلاف تكوّن = اليابس</b> حسب بنك الأسئلة الرسمي (صفحة ٦، سؤال ٧). صلّحته بموقعك.'])
 
-DATA = json.dumps(dict(CON={k: [v['L'], v['t'], v['ex'], v['b'], v['s'], v['qz']] for k, v in CON.items()},
+DATA = json.dumps(dict(CON={k: [v['L'], v['t'], v['ex'], v['b'], v['s'], v['qz'], round(v['cp'], 2), v['nw']] for k, v in CON.items()},
                        POOL=POOL, STATS=STATS), ensure_ascii=False, separators=(',', ':'))
 tpl = open(os.path.join(HERE, 'exam_tpl.html'), encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/', 'const D=' + DATA + ';')
