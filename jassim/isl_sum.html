@@ -12,6 +12,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arab
 .wrap{max-width:820px;margin:0 auto;padding:12px 16px 70px}
 h1{margin:4px 0 0;font-size:25px}
 .lead{color:var(--dim);font-size:14.5px;line-height:1.7;margin:2px 0 8px}
+.tabs{display:flex;gap:6px;margin:4px 0}
+.tabs a{flex:1;text-align:center;font-size:15px;font-weight:700;border:1.5px solid #1f3a2e;background:#fff;color:#1f3a2e;border-radius:10px;padding:6px 2px;text-decoration:none}
+.tabs a.on{background:#1f3a2e;color:#fff}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;display:flex;gap:4px;flex-wrap:wrap}
 .nav button{font:inherit;font-size:14px;font-weight:700;min-width:34px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);border-radius:8px;padding:0 6px;cursor:pointer}
 .nav button.on{background:var(--acc);color:#fff}
@@ -36,13 +39,14 @@ h1{margin:4px 0 0;font-size:25px}
 .pager button{flex:1;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:8px;background:#1f3a2e;color:#fde68a;cursor:pointer}
 .pager button:disabled{opacity:.35}
 a.ex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
-@media print{.nav,.pager,.lead,a.ex{display:none}.page{display:block!important;box-shadow:none;break-after:page}body{background:#fff}}
+@media print{.tabs,.nav,.pager,.lead,a.ex{display:none}.page{display:block!important;box-shadow:none;break-after:page}body{background:#fff}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>📄 ملخص الإسلامية</h1>
-<p class="lead">كل أفكار مذكرة علا ٢٠٢٦/٢٠٢٧ (٤٨ صفحة) في ١٤ صفحة، بكل صفحة من ٣ إلى ٥ صناديق. جنب كل صندوق السنوات اللي انذكر فيها موضوعه بأوراق الامتحانات اللي بالموقع (🔥 ٣ مرات وأكثر). <a class="ex" href="isl_exam.html">✍️ اختبر نفسك (مصطلح، أكمل، صل) ←</a></p>
+<p class="lead">كل أفكار مذكرة علا ٢٠٢٦/٢٠٢٧ (٤٨ صفحة) في ١٤ صفحة، بكل صفحة من ٣ إلى ٥ صناديق. جنب كل صندوق السنوات اللي انذكر فيها موضوعه بأوراق الامتحانات اللي بالموقع (🔥 ٣ مرات وأكثر).</p>
+<div class="tabs"><a class="on">📄 الملخص</a><a href="isl_exam.html#S">📖 الزبدة</a><a href="isl_exam.html#Q">✍️ اختبار</a><a href="isl_exam.html#H">📿 الأحاديث</a></div>
 <div class="nav" id="nav"></div>
 <div id="pages"></div>
 <div class="pager"><button id="prev">→ السابقة</button><button id="all">📜 الكل</button><button id="next">التالية ←</button></div>
