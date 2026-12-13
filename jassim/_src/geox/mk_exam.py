@@ -7,9 +7,9 @@ from build_concepts import load_concepts, load_items, load_map, ORDER, QUIZ
 C = load_concepts(); I = load_items(); M = load_map()
 FIN = [e for e in ORDER if e not in QUIZ]
 LN = {'0': 'المقدمة', '1': 'المعادن ١', '2': 'المعادن ٢', '2s': 'التماثل', '3': 'النارية', '4': 'الرسوبية', '5': 'المتحولة', '6': 'التحرك الكتلي'}
-RECENT = ['2021-2022', '2022-2023', '2023-2024']
+RECENT = ['2022-2023', '2023-2024', '2025-2026']
 LBL = {'2016-2017': '٢٠١٧', '2017-2018': '٢٠١٨', '2018-2019': '٢٠١٩', '2019-2020': '٢٠٢٠',
-       'T2-old': 'نموذج قديم', '2021-2022': '٢٠٢٢', '2022-2023': '٢٠٢٣', '2023-2024': '٢٠٢٤',
+       'T2-old': 'نموذج قديم', '2021-2022': '٢٠٢٢', '2022-2023': '٢٠٢٣', '2023-2024': '٢٠٢٤', '2025-2026': '٢٠٢٦',
        'farwaniya-quiz': 'كويز الفروانية'}
 
 PARTS = ['ch0', 'minA', 'minB', 'ign', 'sed', 'metmass']
@@ -48,8 +48,8 @@ for cid, c in C.items():
     CON[cid] = dict(L=c['lesson'], t=c['concept'], ex=[LBL[e] for e in fin], b=b,
                     s=round(score, 2), qz=int('farwaniya-quiz' in ex), cp=-1, nw=0)
 
-# ---------- learned model (weights from the 6-round backtest) ----------
-BT = json.load(open(os.path.join(HERE, 'backtest6_K60.json'), encoding='utf-8'))
+# ---------- learned model (weights from the 6-round backtest, 9 finals, top 33) ----------
+BT = json.load(open(os.path.join(HERE, 'backtest9_K33.json'), encoding='utf-8'))
 W = BT['with_bank']['final_weights']
 POS = {e: i for i, e in enumerate(FIN)}
 lsh = {}
@@ -92,7 +92,10 @@ else:
 # ---------- question pool ----------
 NOISE = re.compile(r'غير مقروء|OCR|غير واضح|تخمين|تقدير|مقطوع|\(رسم|بالشكل|الشكل|الصورة|المخطط|الرسم|الخريطة|\?\?|إجابة أولى')
 SEC = {'mc': 'mc', 'tf': 'tf', 'term': 'term', 'complete': 'complete', 'why': 'why', 'odd': 'odd',
-       'compare': 'compare', 'expect': 'expect', 'list': 'other', 'other': 'other', 'problem': 'other'}
+       'compare': 'compare', 'expect': 'expect', 'list': 'list', 'other': 'other', 'problem': 'other',
+       'draw': 'draw', 'diagram': 'diagram'}
+# draw / arrow-diagram items are text-answerable unless they point at a printed figure
+NOISE_FIG = re.compile(r'غير مقروء|OCR|غير واضح|تخمين|تقدير|مقطوع|المقابل|الرسم|بالشكل|(يمثل|في|من|على) الشكل|المظلل|هذا القطاع|الصورة|الخريطة|\?\?|إجابة أولى|نص السؤال غير')
 LET = {'أ': 0, 'ب': 1, 'ج': 2, 'د': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3}
 
 
@@ -121,7 +124,10 @@ def make(x, cid, src, exl):
     q = clean_q(x.get('question') or '', t)
     a = x.get('answer')
     a = '' if a is None else str(a).strip()
-    if not q or not a or NOISE.search(q + ' ' + a + ' ' + ' '.join(x.get('options') or [])):
+    nz = NOISE_FIG if t in ('draw', 'diagram') else NOISE
+    if t in ('draw', 'diagram') and not re.match(r'(أكمل المخطط|ارسم|صمم مخطط|عندما)', q):
+        return None  # needs the printed figure
+    if not q or not a or nz.search(q + ' ' + a + ' ' + ' '.join(x.get('options') or [])):
         return None
     if t == 'mc':
         o = [str(s).strip() for s in (x.get('options') or []) if str(s).strip()]
@@ -206,6 +212,9 @@ STATS = dict(nFin=len(FIN), nPast=len(I), nBank=len(B), nCon=len(CON),
 STATS['bt'] = [[r['round'], r['avg'], nb['avg'], [LBL[e] for e in r['targets']]]
                for r, nb in zip(BT['with_bank']['rounds'], BT['no_bank']['rounds'])]
 STATS['btK'] = BT['with_bank']['K']
+FW = os.path.join(HERE, 'fwd2526.json')
+if os.path.exists(FW):
+    STATS['f33'] = json.load(open(FW))
 CV = os.path.join(HERE, 'curve.json')
 if os.path.exists(CV):
     STATS['curve'] = json.load(open(CV))

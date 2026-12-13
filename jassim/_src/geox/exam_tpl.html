@@ -90,14 +90,14 @@ details.st td,details.st th{border:1px solid #bbb;padding:1px 6px;text-align:cen
 
 <div class="paper" id="setup">
  <h1>🔮 امتحان التوقع: جيولوجيا</h1>
- <p class="lead">الأسئلة مختارة من ٨ امتحانات فاينل سابقة ومن بنك الأسئلة الرسمي ٢٠٢٦/٢٠٢٧. الأفكار اللي تكررت أكثر تطلع أول.</p>
+ <p class="lead">الأسئلة مختارة من ٩ امتحانات فاينل سابقة (آخرها ٢٠٢٥/٢٠٢٦) ومن بنك الأسئلة الرسمي ٢٠٢٦/٢٠٢٧. الأفكار اللي تكررت أكثر تطلع أول.</p>
  <fieldset><legend>📚 الدروس</legend>
   <div class="chk" id="lessons"></div>
   <div class="quick"><button data-q="0,1,2">📍 لين وين وصلت</button><button data-q="0,1,2,2s">+ التماثل</button><button data-q="all">🌍 الجيولوجيا كاملة</button></div>
  </fieldset>
  <fieldset class="mode"><legend>📝 نوع الورقة</legend>
-  <label><input type="radio" name="mode" value="real" checked> ورقة بحجم الفاينل الحقيقي
-   <small>نفس ترتيب الفاينل الأخير، وأقوى الأفكار المتوقعة. كل مرة تضغط «ورقة ثانية» تطلع أسئلة غيرها.</small></label>
+  <label><input type="radio" name="mode" value="real" checked> 🎯 ورقة الـ٣٣: نفس شكل فاينل ٢٠٢٦ بالضبط
+   <small>٦ أسئلة، ٣٣ بند، ٣٣ فكرة مختلفة: أقوى ٣٣ فكرة متوقعة، كل وحدة بنفس نوع السؤال اللي يجي فيه. ساعتين وربع. «ورقة ثانية» تطلع ٣٣ غيرها.</small></label>
   <label><input type="radio" name="mode" value="all"> 🔥 الورقة الشاملة: كل فكرة متوقعة مرة وحدة
    <small>طويلة، بس إذا خلصتها شفت كل فكرة جات بالامتحانات أو موجودة بالبنك. بدون وقت.</small></label>
   <label><input type="radio" name="mode" value="new"> 🆕 الأفكار الجديدة بس
@@ -124,11 +124,15 @@ details.st td,details.st th{border:1px solid #bbb;padding:1px 6px;text-align:cen
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const LN={'0':'المقدمة ونشأة الأرض','1':'المعادن ١: التعريف والخواص البصرية','2':'المعادن ٢: الصلادة والبلورات','2s':'التماثل البلوري','3':'الصخور النارية','4':'الصخور الرسوبية','5':'الصخور المتحولة','6':'التحرك الكتلي'};
 const LO=['0','1','2','2s','3','4','5','6'];
-const TT={mc:'اختر الإجابة الصحيحة علمياً لكل من العبارات التالية:',tf:'ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة غير الصحيحة:',term:'اكتب الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:',complete:'أكمل العبارات التالية بما يناسبها علمياً:',why:'علل لما يأتي تعليلاً علمياً سليماً:',odd:'أي مما يلي لا ينتمي للمجموعة مع ذكر السبب:',compare:'قارن بين كل مما يلي حسب المطلوب:',expect:'ماذا تتوقع أن يحدث في الحالات التالية:',other:'أجب عن الأسئلة التالية:'};
-const MK={mc:1,tf:1,term:1,complete:1,why:1,odd:2,compare:2,expect:1,other:2};
-const REAL=[['السؤال الأول',[['mc',8],['tf',6]]],['السؤال الثاني',[['term',6],['complete',5]]],['السؤال الثالث',[['why',5],['odd',2]]],['السؤال الرابع',[['compare',3],['expect',3]]],['السؤال الخامس',[['other',4]]]];
-const FILL=['odd','compare','expect','other','why','complete','term','tf','mc'];
-const PREF=['mc','term','why','tf','complete','compare','expect','odd','other'];
+const TT={list:'عدّد / اذكر ما يلي:',draw:'ارسم ما يلي (ارسمه بورقة، وقارن رسمتك بالوصف):',diagram:'أكمل المخططات السهمية التالية:',mix:'أجب عن الأسئلة التالية:',mc:'اختر الإجابة الصحيحة علمياً لكل من العبارات التالية:',tf:'ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة غير الصحيحة:',term:'اكتب الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:',complete:'أكمل العبارات التالية بما يناسبها علمياً:',why:'علل لما يأتي تعليلاً علمياً سليماً:',odd:'أي مما يلي لا ينتمي للمجموعة مع ذكر السبب:',compare:'قارن بين كل مما يلي حسب المطلوب:',expect:'ماذا تتوقع أن يحدث في الحالات التالية:',other:'أجب عن الأسئلة التالية:'};
+const SH={why:'علّل',expect:'ماذا تتوقع',compare:'قارن',term:'المصطلح العلمي',complete:'أكمل',list:'عدّد',diagram:'أكمل المخطط',draw:'ارسم',odd:'الكلمة الشاذة'};
+const MK={mc:1,tf:1,term:1,complete:1,why:1,odd:2.5,compare:2,expect:1,list:2,draw:2,other:2,diagram:2};
+/* exact layout of the 2025/2026 final: 33 items, marks 7/7/8/8/8/8, Q3-Q6 choose three */
+const REAL=[['السؤال الأول',[['mc',4],['tf',3]]],['السؤال الثاني',[['term',3],['complete',4]]],['السؤال الثالث',[['why',3],['odd',2]]],['السؤال الرابع',[['compare',2],['expect',4]]],['السؤال الخامس',[['list',2],['draw',2]]],['السؤال السادس',[['other',2],['diagram',2]]]];
+const FILL=['draw','diagram','odd','list','compare','other','expect','why','complete','term','tf','mc'];
+const PREF=['mc','term','why','tf','complete','compare','expect','odd','list','other','diagram','draw'];
+/* if a section runs short, borrow the closest question type */
+const BACK={draw:['diagram','other'],diagram:['list','other'],list:['other','diagram'],other:['list','diagram'],odd:['compare'],compare:['other'],expect:['why'],why:['expect'],complete:['term'],term:['complete'],tf:['mc'],mc:['tf']};
 const QN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
 const CON=D.CON,POOL=D.POOL;
 /* index: concept -> type -> items (bank first) */
@@ -159,15 +163,16 @@ lessonsEl.addEventListener('change',upCnt);document.querySelectorAll('input[name
  <tr><th>الكل</th><th></th><th>${ar(S.bank)}٪</th><th>${ar(S.loo)}٪</th><th>${ar(S.both)}٪</th></tr></table>
  <p>⏩ <b>توقع للمستقبل:</b> لو توقعنا كل امتحان من الامتحانات اللي <u>قبله</u> بس: ${S.fwd.map(f=>`${f[0]}: ${ar(f[1])}٪ (ومع البنك ${ar(f[2])}٪)`).join(' · ')}.</p>
  <p>🆕 فيه <b>${ar(S.bankOnly)}</b> فكرة بالبنك ما جات أبداً بالامتحانات القديمة. اختار «الأفكار الجديدة بس» عشان تشوفها.</p>
- ${S.bt?`<p>🔁 <b>الاختبار العكسي ${ar(S.bt.length)} جولات:</b> كل جولة نخبي ٤ امتحانات ونتوقعها من الباقي. بعد كل جولة النظام يعدّل أوزانه من أخطائه، والجولة اللي بعدها تستخدم اللي تعلمه. الرقم = كم ٪ من أسئلة الامتحان المخبّى كانت ضمن أهم ${ar(S.btK)} فكرة توقعناها:</p>
+ ${S.bt?`<p>🔁 <b>الاختبار العكسي ${ar(S.bt.length)} جولات:</b> كل جولة نخبي ٤ امتحانات ونتوقعها من الباقي. بعد كل جولة النظام يعدّل أوزانه من أخطائه، والجولة اللي بعدها تستخدم اللي تعلمه. الرقم = كم ٪ من أسئلة الامتحان المخبّى كانت ضمن أهم ${ar(S.btK)} فكرة توقعناها (نفس عدد بنود الفاينل):</p>
  <table><tr><th>الجولة</th><th>الامتحانات المخبّاة</th><th>مع البنك</th><th>بدون البنك</th></tr>${S.bt.map(r=>`<tr><td>${ar(r[0])}</td><td>${r[3].join('، ')}</td><td><b>${ar(r[1])}٪</b></td><td>${ar(r[2])}٪</td></tr>`).join('')}</table>
- <p>الجولة الأولى كانت تتوقع بالتكرار بس. بعدها تعلّم يعطي وزن للبنك وللتعريفات المهمة بالمنهج، فطلع من ${ar(S.bt[0][1])}٪ لين حول ${ar(S.bt[1][1])}٪، وبعدها ثبت. يعني التعلم نفع مرة وحدة وبعدها ما زاد.</p>`:''}
+ <p>الجولة الأولى كانت تتوقع بالتكرار بس. بعدها تعلّم يعطي وزن للبنك وللتعريفات المهمة بالمنهج، فطلع من ${ar(S.bt[0][1])}٪ لين حول ${ar(S.bt[S.bt.length-1][1])}٪، وبعدها ثبت تقريباً. يعني التعلم نفع شوي وبعدها ما زاد.</p>`:''}
  ${S.curve?`<p>📈 <b>كم تذاكر؟</b> لو تذاكر أهم: ${S.curve.learned.map(([k,v])=>`${ar(k)} فكرة ← ${ar(v)}٪`).join(' · ')} من الامتحان. يعني <b>الورقة الشاملة تسوى تعبها</b>.</p>`:''}
  ${S.court?`<p>⚖️ <b>المحكمة</b> (٤ وكلاء قرو المنهج كامل والبنك والامتحانات، وتحاوروا جولتين). الحكم = نص من الاختبار العكسي ونص من المحكمة. المحكمة طلعت <b>${ar(S.courtNew)}</b> فكرة جديدة، وشالت ${ar(S.court.dropped)} فكرة ضعيفة بالتصويت.</p>
  <p>🧑‍⚖️ <b>حكم القاضي:</b></p><ul>${S.court.summary.map(x=>`<li>${x}</li>`).join('')}</ul>
  <p>🔝 <b>أقوى ١٠ أفكار عند المحكمة:</b></p><ol>${S.court.top.map(([t,l,p])=>`<li>${t} <small>(${l} · ${ar(p)}٪)</small></li>`).join('')}</ol>
  <details><summary>📜 كلام القضاة الأربعة كامل</summary>${Object.entries(S.court.notes).map(([r,t])=>`<p><b>${r}:</b> ${t}</p>`).join('')}</details>
  <p class="warn">رأي المحكمة ما نقدر نختبره عكسياً، لأن الوكلاء شافوا كل الامتحانات القديمة. فهو رأي خبراء، مو رقم مثبت.</p>`:''}
+ ${S.f33?`<p>🎯 <b>تجربة حقيقية على ورقة الـ٣٣:</b> خبّينا فاينل ٢٠٢٦ وتوقعنا ٣٣ فكرة من الامتحانات اللي قبله بس (بدون البنك، لأن البنك الجديد ناسخ أسئلة ٢٠٢٦). أصبنا <b>${ar(S.f33.learned)} من ${ar(S.f33.n)}</b> بالضبط (بالتكرار بس كانت ${ar(S.f33.naive)}). وبأهم ١٠٠ فكرة: ${ar(S.f33.top100)}. وأفكار ٢٠٢٦ كان منها <b>${ar(S.f33.known)} من ${ar(S.f33.n)}</b> جاية بامتحانات قبل، والباقي كانت جديدة. يعني ورقة ٣٣ = ٣٣ مستحيل، والممتاز يجي من الشاملة.</p>`:''}
  <div class="warn">⚠️ ما في شي اسمه ١٠٠٪. تقريباً سؤال من كل ٢٠ يطلع فكرة جديدة كلياً. والبنك يمكن مأخوذ جزء منه من نفس هالامتحانات، فالنسبة الحقيقية للفاينل الجاي ممكن أقل شوي. ربط الأسئلة بالأفكار سووه وكلاء AI، فممكن فيه أخطاء بسيطة.</div>`;})();
 
 /* ---------- build ---------- */
@@ -182,7 +187,9 @@ function build(s,m,rnd){
   const rank=cs.map(c=>[c,sc(c)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   const need={};REAL.forEach(q=>q[1].forEach(([t,n])=>need[t]=n));
   const used=new Set();
-  FILL.forEach(t=>{for(const c of rank){if(pick[t].length>=need[t])break;if(used.has(c))continue;const it=candOf(c,t,rnd);if(!it)continue;pick[t].push(it);used.add(c);}});
+  const take=(t,src)=>{for(const c of rank){if(pick[t].length>=need[t])break;if(used.has(c))continue;const it=candOf(c,src,rnd);if(!it)continue;pick[t].push(it);used.add(c);}};
+  FILL.forEach(t=>take(t,t));
+  FILL.forEach(t=>(BACK[t]||[]).forEach(b=>take(t,b)));
  }else{
   cs.forEach(c=>{const t=bestType(c);if(t)pick[t].push(candOf(c,t,rnd));});
  }
@@ -201,18 +208,20 @@ function badge(c){const [L,t,ex,b,s,qz,cp,nw]=CON[c];let h='';
  if(nw)h+=`<span class="bd new">⚖️ فكرة جديدة طلعتها المحكمة من المنهج</span>`;
  if(cp>=0)h+=`<span class="bd court">⚖️ المحكمة: ${ar(Math.round(cp*100))}٪</span>`;
  return h+`<div class="idea">💡 الفكرة: ${t} · ${LN[L]}</div>`;}
-function render(qs){let html='';id=0;total=0;
+let QM=[],REALM=false;
+function render(qs){let html='';id=0;total=0;QM=[];REALM=mode()==='real'&&qs.length===6;
  qs.forEach((parts,qi)=>{let qm=0,body='';
-  parts.forEach(([t,items],pi)=>{const m=MK[t];body+=`<div class="sub">${parts.length>1?'أبج'[pi]+') ':''}${TT[t]}</div><ol>`;
-   items.forEach(p=>{const i=id++;qm+=m;const [c,k,tt,q,o,a,note]=p;const bd=badge(c);
-    if(k==='mc')body+=`<li data-i="${i}" data-k="mc" data-a="${a}" data-m="${m}" data-c="${c}">${q}<div class="opts">${o.map((x,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}">${x}</label>`).join('')}</div><div class="ans">✅ ${o[a]}<br>${bd}</div></li>`;
-    else if(k==='tf')body+=`<li data-i="${i}" data-k="tf" data-a="${a}" data-m="${m}" data-c="${c}"><div class="tf"><span class="bx"><label><input type="radio" name="q${i}" value="1"><span>✓</span></label><label><input type="radio" name="q${i}" value="0"><span>✗</span></label></span><span>${q}</span></div><div class="ans">✅ ${a?'صحيحة (✓)':'غير صحيحة (✗)'}${note?' · '+note:''}<br>${bd}</div></li>`;
-    else body+=`<li data-i="${i}" data-k="txt" data-m="${m}" data-c="${c}">${q}<textarea rows="${m>1?2:1}"></textarea><div class="ans">✅ ${a}<br>${bd}</div><div class="self">صحّح نفسك: <button class="y">✓ صح</button><button class="h">½ نص</button><button class="n">✗ غلط</button></div></li>`;
+  parts.forEach(([t,items],pi)=>{const m=MK[t];const hd=items.every(p=>p[2]===t)?TT[t]:TT.mix;body+=`<div class="sub">${parts.length>1?'أبج'[pi]+') ':''}${hd}</div><ol>`;
+   items.forEach(p=>{const i=id++;qm+=m;const [c,k,tt,q0,o,a,note]=p;const bd=badge(c);const q=(hd===TT.mix&&tt!==t&&SH[tt]&&k==='txt'?`<b>${SH[tt]}:</b> `:'')+q0;
+    if(k==='mc')body+=`<li data-i="${i}" data-k="mc" data-a="${a}" data-m="${m}" data-c="${c}" data-q="${qi}">${q}<div class="opts">${o.map((x,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}">${x}</label>`).join('')}</div><div class="ans">✅ ${o[a]}<br>${bd}</div></li>`;
+    else if(k==='tf')body+=`<li data-i="${i}" data-k="tf" data-a="${a}" data-m="${m}" data-c="${c}" data-q="${qi}"><div class="tf"><span class="bx"><label><input type="radio" name="q${i}" value="1"><span>✓</span></label><label><input type="radio" name="q${i}" value="0"><span>✗</span></label></span><span>${q}</span></div><div class="ans">✅ ${a?'صحيحة (✓)':'غير صحيحة (✗)'}${note?' · '+note:''}<br>${bd}</div></li>`;
+    else body+=`<li data-i="${i}" data-k="txt" data-m="${m}" data-c="${c}" data-q="${qi}">${q}<textarea rows="${m>1?2:1}"></textarea><div class="ans">✅ ${a}<br>${bd}</div><div class="self">صحّح نفسك: <button class="y">✓ صح</button><button class="h">½ نص</button><button class="n">✗ غلط</button></div></li>`;
    });body+='</ol>';});
-  total+=qm;html+=`<div class="q"><div class="qh"><span>السؤال ${QN[qi]||ar(qi+1)}</span><span class="mk">${ar(qm)} درجة</span></div>${body}</div>`;});
+  total+=qm;QM[qi]=qm;html+=`${REALM&&qi===2?'<div class="warn" style="margin-top:18px">أجب عن <b>ثلاثة أسئلة فقط</b> من الأسئلة التالية (الثالث – السادس). حلها كلها للتدريب، والدرجة تنحسب من أفضل ثلاثة.</div>':''}<div class="q"><div class="qh"><span>السؤال ${QN[qi]||ar(qi+1)}${REALM?(qi<2?' (إجباري)':' (اختياري)'):''}</span><span class="mk">${ar(qm)} درجة</span></div>${body}</div>`;});
+ if(REALM)total=QM.slice(0,2).reduce((x,y)=>x+y,0)+QM.slice(2).sort((x,y)=>y-x).slice(0,3).reduce((x,y)=>x+y,0);
  document.getElementById('Q').innerHTML=html;
  document.getElementById('tot').textContent='الدرجة الكلية: '+ar(total);
- document.getElementById('nq').textContent=`عدد الأسئلة: ${ar(qs.length)} · البنود: ${ar(id)}`;}
+ document.getElementById('nq').textContent=`عدد الأسئلة: ${ar(qs.length)} · البنود: ${ar(id)}`+(REALM?' · أجب عن الأول والثاني + ثلاثة من الباقي':'');}
 const fmt=x=>ar(String(Math.floor(x/60)).padStart(2,'0'))+':'+ar(String(x%60).padStart(2,'0'));
 function start(rnd){
  const s=sel(),m=mode();LS('gx_sel',[...s].join(','));
@@ -220,8 +229,8 @@ function start(rnd){
  const names=LO.filter(l=>s.has(l)).map(l=>LN[l]);
  document.getElementById('nscope').textContent='المحتوى: '+(names.length===LO.length?'الجيولوجيا كاملة':names.join('، '));
  document.getElementById('hsub').textContent=m==='real'?'نهاية الفترة الدراسية الأولى':m==='all'?'🔥 الورقة الشاملة':'🆕 الأفكار الجديدة من البنك';
- limited=m==='real';left=Math.max(20,Math.round(total))*60;elapsed=0;
- document.getElementById('htime').textContent=limited?`الزمن: ${ar(Math.round(left/60))} دقيقة`:'الزمن: مفتوح';
+ limited=m==='real';left=(REALM?135:Math.max(20,Math.round(total)))*60;elapsed=0;
+ document.getElementById('htime').textContent=limited?(REALM?'الزمن: ساعتان وربع':`الزمن: ${ar(Math.round(left/60))} دقيقة`):'الزمن: مفتوح';
  document.getElementById('tml').innerHTML=limited?`⏱️ الوقت المتبقي: <b id="tm">${fmt(left)}</b>`:`⏱️ مر: <b id="tm">${fmt(0)}</b>`;
  document.body.classList.add('go');window.scrollTo(0,0);
  T=setInterval(tick,1000);upd();}
@@ -230,17 +239,19 @@ function tick(){if(done)return;const tm=document.getElementById('tm');
  else{elapsed++;tm.textContent=fmt(elapsed);}}
 document.getElementById('go').onclick=()=>start(false);
 const P=document.getElementById('P');
-function score(){let s=0,pend=0;const byL={},hot=[0,0];
- P.querySelectorAll('li[data-k]').forEach(li=>{const m=+li.dataset.m,c=li.dataset.c,L=CON[c][0];let g=null;
+function score(){let s=0,pend=0;const byL={},hot=[0,0],byQ={};
+ P.querySelectorAll('li[data-k]').forEach(li=>{const m=+li.dataset.m,c=li.dataset.c,L=CON[c][0];let g=null;const qi=+li.dataset.q;
   if(li.dataset.k==='txt'){const v=li.dataset.v;if(v===undefined)pend++;else g=m*(+v);}
   else{const ch=li.querySelector('input:checked');const ok=!!ch&&ch.value===li.dataset.a;li.classList.toggle('right',ok);li.classList.toggle('wrong',!ok);g=ok?m:0;}
-  if(g!==null){s+=g;const b=byL[L]=byL[L]||[0,0];b[0]+=g;b[1]+=m;if(CON[c][2].length>=2){hot[0]+=g;hot[1]+=m;}}});
+  if(g!==null){s+=g;byQ[qi]=(byQ[qi]||0)+g;const b=byL[L]=byL[L]||[0,0];b[0]+=g;b[1]+=m;if(CON[c][2].length>=2){hot[0]+=g;hot[1]+=m;}}});
+ if(REALM){const opt=[2,3,4,5].map(q=>byQ[q]||0).sort((x,y)=>y-x);s=(byQ[0]||0)+(byQ[1]||0)+opt[0]+opt[1]+opt[2];}
  const rows=LO.filter(l=>byL[l]).map(l=>[l,Math.round(byL[l][0]/byL[l][1]*100)]);
  const weak=rows.filter(r=>r[1]<70).sort((a,b)=>a[1]-b[1]);
- document.getElementById('res').innerHTML=`<div>درجتك</div><b class="big">${ar(Math.round(s*2)/2)} / ${ar(total)}</b><div>${ar(Math.round(s/total*100))}٪</div>
+ document.getElementById('res').innerHTML=`<div>درجتك</div><b class="big">${ar(Math.round(s*2)/2)} / ${ar(total)}</b><div>${ar(Math.round(s/total*100))}٪</div>${REALM?'<small>الأول + الثاني + أفضل ثلاثة من الثالث للسادس، مثل الفاينل</small><br>':''}
  <small>${pend?`باقي ${ar(pend)} سؤال كتابي صححه بنفسك من الإجابة النموذجية (✓ / ½ / ✗)`:'✅ صححت كل الأسئلة'}</small>
  ${rows.length?`<table><tr><th>الدرس</th><th>نسبتك</th></tr>${rows.map(r=>`<tr><td>${LN[r[0]]}</td><td>${ar(r[1])}٪</td></tr>`).join('')}</table>`:''}
  ${hot[1]?`<p>🔥 بالأسئلة اللي تكررت مرتين أو أكثر: <b>${ar(Math.round(hot[0]/hot[1]*100))}٪</b>${hot[0]/hot[1]<.85?'، هذي لازم تقفلها أول':''}</p>`:''}
+ ${REALM&&D.STATS.f33?`<p class="warn">🎯 صراحة: لما جربنا نتوقع فاينل ٢٠٢٦ بنفس الطريقة من الامتحانات اللي قبله، أصبنا <b>${ar(D.STATS.f33.learned)} فكرة من ${ar(D.STATS.f33.n)}</b> بالضبط. بس <b>${ar(D.STATS.f33.known)} من ${ar(D.STATS.f33.n)}</b> كانت موجودة بين الأفكار القديمة. يعني هالورقة تدريب ممتاز، بس عشان تضمن الممتاز ذاكر الورقة الشاملة.</p>`:''}
  ${weak.length?`<p>🎯 راجع: ${weak.map(r=>LN[r[0]]).join('، ')}</p>`:''}
  <p><button class="start" id="again">🔀 ورقة ثانية بأسئلة غيرها</button><button class="start" id="back" style="background:#fff;color:#1f2937;border:1.5px solid #1f2937">⚙️ غيّر الدروس أو نوع الورقة</button></p>`;
  document.getElementById('again').onclick=()=>reset(true);

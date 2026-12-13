@@ -1,0 +1,433 @@
+{
+ "exam": "2025-2026",
+ "structure": [
+  {
+   "section": "السؤال الأول (أ)",
+   "type": "mc",
+   "count": 4,
+   "marks": 4
+  },
+  {
+   "section": "السؤال الأول (ب)",
+   "type": "tf",
+   "count": 3,
+   "marks": 3
+  },
+  {
+   "section": "السؤال الثاني (أ)",
+   "type": "term",
+   "count": 3,
+   "marks": 3
+  },
+  {
+   "section": "السؤال الثاني (ب)",
+   "type": "complete",
+   "count": 4,
+   "marks": 4
+  },
+  {
+   "section": "السؤال الثالث (أ)",
+   "type": "why",
+   "count": 3,
+   "marks": 3
+  },
+  {
+   "section": "السؤال الثالث (ب)",
+   "type": "odd",
+   "count": 2,
+   "marks": 5
+  },
+  {
+   "section": "السؤال الرابع (أ)",
+   "type": "compare",
+   "count": 2,
+   "marks": 4
+  },
+  {
+   "section": "السؤال الرابع (ب)",
+   "type": "expect",
+   "count": 4,
+   "marks": 4
+  },
+  {
+   "section": "السؤال الخامس (أ)",
+   "type": "list",
+   "count": 2,
+   "marks": 4
+  },
+  {
+   "section": "السؤال الخامس (ب)",
+   "type": "draw",
+   "count": 2,
+   "marks": 4
+  },
+  {
+   "section": "السؤال السادس (أ)",
+   "type": "other",
+   "count": 2,
+   "marks": 4
+  },
+  {
+   "section": "السؤال السادس (ب)",
+   "type": "diagram",
+   "count": 2,
+   "marks": 4
+  }
+ ],
+ "items": [
+  {
+   "q_no": "1-أ-1",
+   "type": "mc",
+   "lesson": "2",
+   "idea": "L2.mica_elastic",
+   "question": "يصنف معدن الميكا من حيث المتانة من ضمن المعادن:",
+   "answer": "المرنة",
+   "options": [
+    "الهشة",
+    "اللينة",
+    "القابلة للقطع",
+    "المرنة"
+   ],
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-أ-2",
+   "type": "mc",
+   "lesson": "1",
+   "idea": "L1.opal",
+   "question": "المركب الذي له تركيب كيميائي ثابت وغير متبلور هو:",
+   "answer": "الأوبال",
+   "options": [
+    "الأوبال",
+    "الماس",
+    "الكبريت",
+    "الهاليت"
+   ],
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-أ-3",
+   "type": "mc",
+   "lesson": "3",
+   "idea": "L3.bowen_first_olivine",
+   "question": "في سلسلة باون غير المتواصلة يبدأ التفاعل بتبلور معدن:",
+   "answer": "الأوليفين",
+   "options": [
+    "الكوارتز",
+    "البيروكسين",
+    "الأوليفين",
+    "الأمفيبول"
+   ],
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-أ-4",
+   "type": "mc",
+   "lesson": "4",
+   "idea": "L4.clastic_components",
+   "question": "المكونان الرئيسيان لمعظم الصخور الرسوبية الميكانيكية (الفتاتية) هما:",
+   "answer": "المعادن الطينية والكوارتز",
+   "options": [
+    "الكبريتات والكوارتز",
+    "المعادن الكربوناتية والكوارتز",
+    "الكالسيت والكوارتز",
+    "المعادن الطينية والكوارتز"
+   ],
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-ب-1",
+   "type": "tf",
+   "lesson": "2",
+   "idea": "L2.angle_constant",
+   "question": "تتغير قيمة الزاوية بين الوجهية لبلورات المعدن الواحد باختلاف أحجامها.",
+   "answer": "خطأ",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-ب-2",
+   "type": "tf",
+   "lesson": "3",
+   "idea": "L3.magmatic_diff",
+   "question": "يمكن الحصول على صخور فلسية ومافية من نوع واحد من الماجما الأم.",
+   "answer": "صحيحة",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "1-ب-3",
+   "type": "tf",
+   "lesson": "4",
+   "idea": "L4.geode",
+   "question": "الجيودات تجاويف صخرية من الخارج تحتوي على تكوينات بلورية داخلية.",
+   "answer": "صحيحة",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-أ-1",
+   "type": "term",
+   "lesson": "1",
+   "idea": "B.L1.mineral_def",
+   "question": "مادة صلبة غير عضوية طبيعية لها نظام بلوري مميز وتركيب كيميائي محدد.",
+   "answer": "المعدن",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-أ-2",
+   "type": "term",
+   "lesson": "5",
+   "idea": "L5.metamorphism_def",
+   "question": "تغير نوع من الصخور إلى نوع آخر.",
+   "answer": "التحول",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-أ-3",
+   "type": "term",
+   "lesson": "6",
+   "idea": "L6.slide_def",
+   "question": "تحرك الكتل مع وجود نطاق ضعيف يفصل ما بين الكتل المنزلقة وما تحتها من مواد مستقرة.",
+   "answer": "الانزلاق",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-ب-1",
+   "type": "complete",
+   "lesson": "0",
+   "idea": "L0.two_branches",
+   "question": "تقسم الجيولوجيا إلى مجالين كبيرين هما الجيولوجيا الفيزيائية و........",
+   "answer": "التاريخية",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-ب-2",
+   "type": "complete",
+   "lesson": "5",
+   "idea": "L5.gneissic",
+   "question": "نسيج من الصخور المتحولة ذات أحزمة من المعادن الداكنة والمعادن الفاتحة المنفصلة عن بعضها........",
+   "answer": "النيسوزي (أو متورق)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-ب-3",
+   "type": "complete",
+   "lesson": "4",
+   "idea": "L4.coal",
+   "question": "من البيئات الرسوبية التي تدل على بيئة مستنقعات استوائية........",
+   "answer": "الرواسب الفحمية / الفحم الحجري",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "2-ب-4",
+   "type": "complete",
+   "lesson": "6",
+   "idea": "L6.debris_flow",
+   "question": "نوع التحرك الكتلي الموضح في الشكل هو انسياب........",
+   "answer": "ركامي / طيني",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "3-أ-1",
+   "type": "why",
+   "lesson": "0",
+   "idea": "B.L0.dust_motion",
+   "question": "تحرك مكونات سحابة الغبار ببطء ودورانها باتجاه واحد حول نفسها لتكون شكل قرص مفلطح.",
+   "answer": "بسبب ضغط أشعة النجوم",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "3-أ-2",
+   "type": "why",
+   "lesson": "0",
+   "idea": "B.L0.ocean_salinity",
+   "question": "زادت ملوحة مياه المحيطات بعد أن كانت عذبة عند بداية تكونها.",
+   "answer": "نتيجة إذابة الماء الجاري للأملاح والمعادن الموجودة في قشرة الأرض",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "3-أ-3",
+   "type": "why",
+   "lesson": "3",
+   "idea": "L3.pumice",
+   "question": "تكون النسيج الإسفنجي والفقاعي في الصخور النارية.",
+   "answer": "نتيجة تسرب أو خروج الفقاعات الغازية أثناء تصلب اللافا",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "3-ب-1",
+   "type": "odd",
+   "lesson": "5",
+   "idea": "L5.foliated_vs_non",
+   "question": "من خلال دراستك لأنسجة الصخور المتحولة، أي مما يلي لا ينتمي للمجموعة مع ذكر السبب: (الإردواز - النيس - الشيست - الكوارتزيت)",
+   "answer": "الكوارتزيت: نسيج غير متورق (حبيبي)، والباقي متورق (صفائحي)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "3-ب-2",
+   "type": "odd",
+   "lesson": "2",
+   "idea": "B.L2.cohesive_properties",
+   "question": "من خلال دراستك لفصل المعادن، أي مما يلي لا ينتمي للمجموعة مع ذكر السبب: (اللون - المخدش - البريق - المكسر)",
+   "answer": "المكسر: من الخواص التماسكية، والباقي خواص بصرية",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-أ-1",
+   "type": "compare",
+   "lesson": "4",
+   "idea": "L4.regression",
+   "question": "قارن بين طغيان البحر وانحسار البحر من حيث الحركة الأرضية المسببة.",
+   "answer": "الطغيان: هابطة (أسفل)، الانحسار: رافعة (أعلى)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-أ-2",
+   "type": "compare",
+   "lesson": "6",
+   "idea": "B.L6.rockslide_vs_creep",
+   "question": "قارن بين الزحف والانهيارات الصخرية من حيث سرعة الحركة.",
+   "answer": "الزحف: بطيئة (منخفضة)، الانهيارات الصخرية: سريعة (عالية)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-ب-1",
+   "type": "expect",
+   "lesson": "3",
+   "idea": "L3.glassy_origin",
+   "question": "ماذا تتوقع أن يحدث عندما تتجمد المواد المنصهرة بسرعة كبيرة جداً؟",
+   "answer": "لا يكون هناك وقت كافٍ للأيونات كي تنتظم في شبكة بلورية، أو يتكون نسيج زجاجي، أو بلورات صغيرة جداً",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-ب-2",
+   "type": "expect",
+   "lesson": "0",
+   "idea": "B.L0.cyano_oxygen",
+   "question": "ماذا تتوقع أن يحدث عندما بدأت البكتيريا الخضراء المزرقة بعمليات البناء الضوئي؟",
+   "answer": "إطلاق الأكسجين",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-ب-3",
+   "type": "expect",
+   "lesson": "4",
+   "idea": "L4.coquina",
+   "question": "ماذا تتوقع أن يحدث عند تراكم كسرات الأصداف التي تجمعت بواسطة مادة لاحمة؟",
+   "answer": "تكون صخر الكوكينا",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "4-ب-4",
+   "type": "expect",
+   "lesson": "6",
+   "idea": "L6.valleys",
+   "question": "ماذا تتوقع أن يحدث إذا كانت الجداول وحدها المسؤولة عن تكوين الوديان؟",
+   "answer": "لكانت هذه الوديان عبارة عن معالم أرضية ضيقة",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "5-أ-1",
+   "type": "list",
+   "lesson": "0",
+   "idea": "L0.heating_causes",
+   "question": "اذكر العوامل التي أدت إلى زيادة درجة حرارة الأرض في بداية تكونها (اثنان).",
+   "answer": "تساقط الأجسام الصغيرة من سحابة الغبار، تحلل العناصر المشعة (أو احتكاك مواد الأرض ببعضها، أو تكون الأكاسيد والتفاعلات الكيميائية)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "5-أ-2",
+   "type": "list",
+   "lesson": "2",
+   "idea": "L2.hardness_factors",
+   "question": "عدد العوامل التي تعتمد عليها صلادة المعدن.",
+   "answer": "نوع الروابط الكيميائية، وجود مجموعة الهيدروكسيل أو الماء",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "5-ب-1",
+   "type": "draw",
+   "lesson": "4",
+   "idea": "L4.ripple",
+   "question": "ارسم علامات النيم التيارية مع رسم اتجاه التيار.",
+   "answer": "قطاع متموج غير متماثل: الجانب الهادئ (ناحية اتجاه التيار) أشد انحداراً، والسهم يوضح اتجاه التيار",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "5-ب-2",
+   "type": "draw",
+   "lesson": "5",
+   "idea": "L5.pressure_effects",
+   "question": "ارسم شكل الحبيبات المعدنية عند تعرضها للإجهاد التفاضلي.",
+   "answer": "شكل بيضاوي مستطيل، والحبيبات مفلطحة مرتبة عمودياً على اتجاه الإجهاد، مع أسهم الإجهاد على الجانبين",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "6-أ-1",
+   "type": "other",
+   "lesson": "2",
+   "idea": "L2.nonsilicate_classes",
+   "question": "تمت تسمية 4000 معدن تقريباً، وتتكون معادن القشرة الأرضية من 8 عناصر بنسبة كبيرة صنفت في مجموعتين كبيرتين، فما هما؟",
+   "answer": "المعادن السيليكاتية، والمعادن اللاسيليكاتية",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "6-أ-2",
+   "type": "other",
+   "lesson": "3",
+   "idea": "L3.texture_factors",
+   "question": "يستخدم مصطلح النسيج للصخر الناري لوصف المظهر العام للصخر بالاستناد إلى حجم وشكل وترتيب البلورات، فما العوامل المؤثرة في حجم البلورات؟",
+   "answer": "معدل تبريد الصهارة، كمية السيليكا الموجودة (أو كمية الغازات الذائبة)",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "6-ب-1",
+   "type": "diagram",
+   "lesson": "2",
+   "idea": "L2.crystal_external",
+   "question": "أكمل المخطط السهمي: الخواص الخارجية للبلورة.",
+   "answer": "حواف البلورة، الزاوية المجسمة، الوجه البلوري، الزاوية بين الوجهية",
+   "answer_source": "model",
+   "marks": 1
+  },
+  {
+   "q_no": "6-ب-2",
+   "type": "diagram",
+   "lesson": "3",
+   "idea": "B.L3.intrusive_forms",
+   "question": "أكمل المخطط السهمي: أشكال الصخور النارية الجوفية التي تتخذها في الطبيعة.",
+   "answer": "قاطع، سد، لاكوليث، باثوليث، لوبوليث",
+   "answer_source": "model",
+   "marks": 1
+  }
+ ]
+}

@@ -4,7 +4,7 @@ from collections import OrderedDict, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORDER = ['2016-2017', '2017-2018', '2018-2019', '2019-2020', 'T2-old', 'farwaniya-quiz',
-         '2021-2022', '2022-2023', '2023-2024']
+         '2021-2022', '2022-2023', '2023-2024', '2025-2026']
 QUIZ = {'farwaniya-quiz'}
 
 # id | lesson | concept (Arabic) | course source: b=bold definition, k=key point/علّل, x=slide text, q=slide/lesson quiz, -=not in current course
@@ -129,7 +129,7 @@ L3.bowen_members|3|معادن السلسلتين: الألبيت من المتو
 L3.volcanic_intrusive|3|تكون الصخور النارية البركانية (سطحية) والجوفية (متداخلة)|x
 L3.peles_hair|3|شعر بيلي: جدائل زجاج بركاني|k
 L3.peridotite_mantle|3|البريدوتيت المكون الأساسي للوشاح العلوي|x
-L3.magmatic_diff|3|يمكن الحصول على صخور فلسية ومافية من ماجما واحدة|-
+L3.magmatic_diff|3|يمكن الحصول على صخور فلسية ومافية من ماجما واحدة|x
 L3.obsidian_arrows|3|الأوبسيديان لرؤوس الأسهم: مكسر محاري حاد|k
 L4.chemical_rocks|4|تمييز الصخور الرسوبية الكيميائية (الجيري، الدولوميت، الترافرتين) عن الفتاتية والعضوية|x
 L4.env_coral|4|الرواسب المرجانية: بيئة دافئة (بحر ضحل دافئ)|x
@@ -206,9 +206,51 @@ U.L4.structure_fig|4|شكل غير مقروء: تركيب رسوبي وبيئت�
 U.L5.pt_fig|5|شكل غير مقروء: الصخر المتحول من مخطط الحرارة والضغط|-
 U.L6.rate_graph|6|شكل غير مقروء: الرسم البياني لأعلى معدل تحرك كتلي|-
 U.L6.photo|6|شكل غير مقروء: رقم عملية التحرك الكتلي في الصورة|-
+B.L1.mineral_def|1|المعدن: مادة صلبة متجانسة طبيعية غير عضوية لها تركيب كيميائي محدد ونظام بلوري|bank
+B.L0.dust_motion|0|ضغط أشعة النجوم يحرك سحابة الغبار ببطء في اتجاه واحد|bank
+B.L0.ocean_salinity|0|زيادة ملوحة المحيطات بعد أن كانت عذبة|bank
+B.L2.cohesive_properties|2|الخواص التماسكية للمعادن (المتانة، الصلادة، الانفصام، المكسر)|bank
+B.L6.rockslide_vs_creep|6|مقارنة الانهيارات الصخرية والزحف: المعدل والعوامل|bank
+B.L0.cyano_oxygen|0|البكتيريا الخضراء المزرقة زودت الأرض بالأكسجين (البناء الضوئي)|bank
+B.L3.intrusive_forms|3|أشكال الصخور النارية الجوفية: سد، قاطع، باثوليث، لاكوليث، لوبوليث (وليست سطحية)|bank
 """
 
 MAP_TXT = {
+'2025-2026': """
+1-أ-1 L2.mica_elastic
+1-أ-2 L1.opal
+1-أ-3 L3.bowen_first_olivine
+1-أ-4 L4.clastic_components
+1-ب-1 L2.angle_constant
+1-ب-2 L3.magmatic_diff
+1-ب-3 L4.geode
+2-أ-1 B.L1.mineral_def
+2-أ-2 L5.metamorphism_def
+2-أ-3 L6.slide_def
+2-ب-1 L0.two_branches
+2-ب-2 L5.gneissic
+2-ب-3 L4.coal
+2-ب-4 L6.debris_flow
+3-أ-1 B.L0.dust_motion
+3-أ-2 B.L0.ocean_salinity
+3-أ-3 L3.pumice
+3-ب-1 L5.foliated_vs_non
+3-ب-2 B.L2.cohesive_properties
+4-أ-1 L4.regression
+4-أ-2 B.L6.rockslide_vs_creep
+4-ب-1 L3.glassy_origin
+4-ب-2 B.L0.cyano_oxygen
+4-ب-3 L4.coquina
+4-ب-4 L6.valleys
+5-أ-1 L0.heating_causes
+5-أ-2 L2.hardness_factors
+5-ب-1 L4.ripple
+5-ب-2 L5.pressure_effects
+6-أ-1 L2.nonsilicate_classes
+6-أ-2 L3.texture_factors
+6-ب-1 L2.crystal_external
+6-ب-2 B.L3.intrusive_forms
+""",
 '2016-2017': """
 1-1 L0.star_mass_fate
 1-2 L2.tourmaline
@@ -698,5 +740,8 @@ def build_concepts_json():
 
 
 if __name__ == '__main__':
+  try:  # needs the analysis agent's best_data.py; the loaders above work without it
     cs = build_concepts_json()
     print('concepts', len(cs), 'readable', sum(not c['unreadable'] for c in cs))
+  except ImportError as e:
+    print("skip concepts.json:", e)
