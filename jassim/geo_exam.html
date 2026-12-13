@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار جيولوجيا تجريبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--dim:#555;--line:#222;--paper:#fff;--bg:#e9e6df;--ok:#15803d;--bad:#b91c1c;--hi:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',serif;font-size:17px;line-height:1.9}
+.bar{position:sticky;top:0;z-index:5;background:#1f2937;color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 16px;font-family:system-ui,sans-serif;font-size:15px}
+.bar b{font-size:20px;font-variant-numeric:tabular-nums}
+.bar button{font:inherit;border:0;border-radius:8px;padding:6px 14px;background:#facc15;color:#111;font-weight:700;cursor:pointer}
+.paper{max-width:820px;margin:18px auto 60px;background:var(--paper);padding:28px 34px;box-shadow:0 2px 14px rgba(0,0,0,.15)}
+@media(max-width:600px){.paper{padding:18px 14px;margin:10px 8px 40px}}
+.hd{border:2px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;gap:6px;padding:10px 12px;font-size:15px}
+.hd .c{text-align:center;font-weight:700}
+.hd .l{text-align:left}
+.hd h1{margin:0;font-size:22px}
+.note{border:1.5px solid var(--line);border-top:0;padding:6px 12px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.q{margin-top:22px}
+.qh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--line);padding-bottom:2px;font-weight:700;font-size:18px}
+.mk{border:1.5px solid var(--line);min-width:64px;text-align:center;font-size:14px;padding:0 6px}
+.sub{font-weight:700;margin:12px 0 4px;text-decoration:underline}
+ol{margin:4px 0;padding-inline-start:26px}
+li{margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(4,auto);gap:2px 14px;justify-content:start}
+@media(max-width:600px){.opts{grid-template-columns:repeat(2,auto)}}
+label.o{cursor:pointer;padding:0 6px;border-radius:6px}
+label.o input{margin-inline-end:4px}
+.tf{display:flex;gap:8px;align-items:flex-start}
+.tf .bx{display:flex;gap:2px;flex-shrink:0}
+.tf .bx label{border:1.5px solid var(--line);width:34px;text-align:center;cursor:pointer;border-radius:4px}
+.tf .bx input{display:none}
+.tf .bx input:checked+span{font-weight:700}
+.tf .bx label:has(input:checked){background:#dbeafe}
+textarea,input.ln{width:100%;font:inherit;border:0;border-bottom:1.5px dotted #777;background:transparent;resize:vertical;padding:0 4px;min-height:34px;color:#1e3a8a}
+input.ln{display:inline-block;width:auto;min-width:160px}
+.ans{display:none;margin-top:4px;background:#f0fdf4;border-inline-start:4px solid var(--ok);padding:4px 10px;font-size:15px}
+.done .ans{display:block}
+.done .right{background:#dcfce7}
+.done .wrong{background:#fee2e2}
+.self{display:none;gap:6px;margin-top:4px;font-family:system-ui,sans-serif;font-size:13px}
+.done .self{display:flex}
+.self button{border:1px solid #999;background:#fff;border-radius:6px;padding:2px 10px;cursor:pointer;font:inherit}
+.self button.on.y{background:var(--ok);color:#fff;border-color:var(--ok)}
+.self button.on.n{background:var(--bad);color:#fff;border-color:var(--bad)}
+.res{display:none;margin-top:26px;border:2px solid var(--line);padding:14px;text-align:center}
+.done .res{display:block}
+.res b{font-size:34px}
+.foot{margin-top:28px;text-align:center;font-size:13px;color:var(--dim)}
+.map{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.map span{border:1.5px solid var(--line);padding:2px 10px;border-radius:6px}
+@media print{.bar,.self,.res{display:none!important}body{background:#fff}.paper{box-shadow:none;margin:0}}
+</style>
+</head>
+<body>
+<div class="bar"><span>⏱️ الوقت المتبقي: <b id="tm">٤٥:٠٠</b></span><span id="pg"></span><button id="sub">سلّم الورقة ✋</button></div>
+<div class="paper" id="P">
+ <div class="hd">
+  <div>المجال: العلوم<br>المادة: الجيولوجيا</div>
+  <div class="c"><h1>امتحان تجريبي</h1>نهاية الفترة الدراسية الأولى</div>
+  <div class="l">الصف: الحادي عشر علمي<br>الزمن: ٤٥ دقيقة</div>
+ </div>
+ <div class="note"><span>عدد الأسئلة: ٤ · عدد الصفحات: ١</span><span>المحتوى: من المقدمة لين الخواص البلورية</span><span id="tot"></span></div>
+ <div id="Q"></div>
+ <div class="res" id="res"></div>
+ <div class="foot">امتحان تجريبي للتدريب، ومو ورقة رسمية. الأسئلة من الامتحانات السابقة ومن دروس موقعك.</div>
+</div>
+<script>
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+/* k: mc | tf | txt (self-marked) ; m = mark */
+const EXAM=[
+ {h:'السؤال الأول',parts:[
+  {t:'أ) اختر الإجابة الصحيحة علمياً لكل من العبارات التالية:',k:'mc',m:1,items:[
+   ['المعدن الذي يتضوء باللون الأخضر الساطع عند تعرضه للأشعة فوق البنفسجية:',['الملاكيت','التلك','الويليميت','الكالسيت'],2],
+   ['المجال الذي يضع ترتيباً زمنياً للتغيرات الفيزيائية والبيولوجية في الأزمنة الماضية:',['الجيولوجيا الفيزيائية','الجيولوجيا التاريخية','الجيولوجيا التركيبية','جيولوجيا التعدين'],1],
+   ['استُخدمت في أول محاولة لتحديد عمر الأرض:',['الأحافير','الطريقة الإشعاعية','طبقات الصخور','البراكين'],1],
+   ['أول الكائنات الحية التي زودت الأرض بالأكسجين:',['النباتات الزهرية','البكتيريا الخضراء المزرقة','النباتات اللازهرية','الحيوانات'],1],
+   ['المركب الذي له تركيب كيميائي ثابت وغير متبلور (شبه معدن):',['الكوارتز','الأوبال','الهاليت','الماس'],1],
+   ['يتميز معدن الهيماتيت ببريق:',['فلزي','شبه فلزي','لؤلؤي','حريري'],1],
+   ['خاصية لا تعد من الخواص التماسكية:',['الصلادة','المتانة','المخدش','الانفصام'],2],
+   ['يتميز معدن البيريت بالمكسر:',['المستوي','غير المستوي','المحاري','الليفي'],1],
+  ]},
+  {t:'ب) ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة غير الصحيحة:',k:'tf',m:1,items:[
+   ['يجب دراسة تاريخ الأرض قبل دراسة الجيولوجيا الفيزيائية.',false,'العكس: تُدرس الجيولوجيا الفيزيائية أولاً.'],
+   ['كثافة مواد الأرض تقل كلما اتجهنا نحو المركز.',false,'تزيد.'],
+   ['يعتبر الألماس الصناعي معدناً.',false,'لأنه غير طبيعي.'],
+   ['احتواء الكوارتز على أكاسيد الحديد يكسبه اللون البنفسجي.',false,'البنفسجي من أكاسيد المنجنيز، والوردي من الحديد والتيتانيوم.'],
+   ['صلادة الكالسيت على مقياس موهس تساوي ٣.',true],
+   ['يتناسب الانفصام طردياً مع قوة الرابطة.',false,'عكسياً.'],
+  ]}]},
+ {h:'السؤال الثاني',parts:[
+  {t:'أ) اكتب بين القوسين الاسم أو المصطلح العلمي الذي تدل عليه كل من العبارات التالية:',k:'txt',m:1,items:[
+   ['تحول الأرض من كتلة تتكون من مواد مختلطة مع بعضها البعض إلى جسم مقسم من الداخل إلى أغلفة متحدة المركز.','التمايز.'],
+   ['أصغر جزء في البلورة ولها صفات البلورة الكاملة نفسها.','الوحدة البنائية.'],
+   ['مركبات تفتقر إلى التركيب الكيميائي المحدد أو الشكل البلوري أو كليهما.','أشباه المعادن.'],
+   ['قدرة المعدن على تحويل أشكال الطاقة إلى ضوء يختلف عن لونه الأصلي.','التضوء.'],
+   ['قابلية المعدن للتشقق إلى أجزاء محددة منتظمة عند تعرضه للضغط.','الانفصام.'],
+   ['النسبة بين وزن حجم من المعدن إلى وزن حجم مساوٍ له من الماء عند ٤ °س.','الوزن النوعي.'],
+  ]},
+  {t:'ب) أكمل العبارات التالية بما يناسبها علمياً:',k:'txt',m:1,items:[
+   ['معدن يتميز بخاصية الانكسار المزدوج هو ......','الكالسيت.'],
+   ['القوانين الفيزيائية والكيميائية والبيولوجية القائمة الآن هي نفسها في الماضي الجيولوجي، وهذا هو مبدأ ......','الوتيرة الواحدة (الانتظام المستديم).'],
+   ['المعادن الفلزية مخدشها ......، بينما اللافلزية مخدشها ......','داكن – باهت.'],
+   ['تعتمد الصلادة على ...... و ......','نوع الرابطة – وجود الهيدروكسيل أو الماء.'],
+   ['استنتج برافيه ...... نمطاً للوحدات البنائية.','١٤ نمطاً.'],
+  ]}]},
+ {h:'السؤال الثالث',parts:[
+  {t:'أ) علّل لكل مما يلي تعليلاً علمياً سليماً:',k:'txt',m:2,items:[
+   ['تزداد الكثافة كلما اتجهنا لمركز الأرض.','بسبب عملية التمايز: صعدت المواد الأقل كثافة للسطح مكونة القشرة، وغاصت المواد الأكثر كثافة مثل الحديد للمركز مكونة اللب.'],
+   ['زادت ملوحة المحيطات بعد أن كانت عذبة.','لأن الماء الجاري أذاب الأملاح والمعادن الموجودة في القشرة بعد تفككها بالتجوية وصبها في المحيطات.'],
+   ['الثلج معدن بينما البرد ليس معدناً.','لأن الثلج يحافظ على حالته الصلبة عند سطح الأرض، بينما البرد يتحول إلى سائل بعد نزوله.'],
+   ['استخدام اللون لتحديد المعادن غير دقيق.','لأن بعض المعادن تحتوي على شوائب تعطيها ألواناً مختلفة، وقد يتشابه أكثر من معدن في اللون.'],
+   ['الجبس يخدش التلك ولا يخدش الكالسيت.','لأن صلادة الجبس (٢) أعلى من التلك (١) وأقل من الكالسيت (٣) على مقياس موهس.'],
+  ]},
+  {t:'ب) ماذا تتوقع أن يحدث في كل من الحالات التالية:',k:'txt',m:2,items:[
+   ['عند دخول شوائب من أكاسيد المنجنيز على معدن الكوارتز.','يكون معدن الكوارتز البنفسجي أو معدن الأمثيست (يتغير اللون).'],
+   ['عند تعرض بلورة الكوارتز للضغط.','تتولد عليها شحنات كهربائية (لذلك يستخدم في الساعات).'],
+  ]}]},
+ {h:'السؤال الرابع',parts:[
+  {t:'أ) أي مما يلي لا ينتمي للمجموعة مع ذكر السبب:',k:'txt',m:2,items:[
+   ['(بخار الماء – الميثان – ثاني أكسيد الكربون – الأكسجين)','لا ينتمي: الأكسجين. السبب: لأنه من نواتج عملية البناء الضوئي، والباقي من نواتج تصدعات القشرة الأرضية وثوران البراكين.'],
+  ]},
+  {t:'ب) قارن بين كل مما يلي حسب وجه المقارنة المطلوب:',k:'txt',m:2,items:[
+   ['شكل المكسر: الكوارتز ...... / الأسبستوس ......','الكوارتز: محاري – الأسبستوس: ليفي.'],
+  ]},
+  {t:'ج) عدّد:',k:'txt',m:2,items:[
+   ['اثنتين من الخواص الخارجية للبلورات.','اثنتان من: الأوجه البلورية، حواف البلورة، الزاوية بين الوجهية، الزاوية المجسمة.'],
+  ]},
+  {t:'د) ادرس الحالة التالية ثم أجب:',k:'txt',m:2,items:[
+   ['عينتان معدنيتان: الأولى مرنة وقابلة للثني وتتشقق بسهولة إلى رقائق دقيقة وتنفذ الضوء ولكن لا يمكن تمييز الصورة من خلالها، والثانية قابلة للقطع ولا يمكن نفاذ الضوء خلالها. ما توقعك أن تكون هاتين العينتين؟','الأولى عينة لمعدن الميكا، والثانية عينة لمعدن التلك.'],
+  ]},
+  {t:'هـ) أكمل المخطط التالي:',k:'txt',m:2,items:[
+   ['علاقة علم الأرض وعلم البحار تشمل: علم المحيطات و ...... و ......','علم الطبقات، وعلم الرسوبيات.'],
+  ]}]}
+];
+let total=0,html='';let id=0;
+EXAM.forEach(Q=>{let qm=0;let body='';
+ Q.parts.forEach(p=>{body+=`<div class="sub">${p.t}</div><ol>`;
+  p.items.forEach(it=>{const i=id++;qm+=p.m;
+   if(p.k==='mc')body+=`<li data-i="${i}" data-k="mc" data-a="${it[2]}" data-m="${p.m}">${it[0]}<div class="opts">${it[1].map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}</div><div class="ans">✅ ${it[1][it[2]]}</div></li>`;
+   else if(p.k==='tf')body+=`<li data-i="${i}" data-k="tf" data-a="${it[1]?1:0}" data-m="${p.m}"><div class="tf"><span class="bx"><label><input type="radio" name="q${i}" value="1"><span>✓</span></label><label><input type="radio" name="q${i}" value="0"><span>✗</span></label></span><span>${it[0]}</span></div><div class="ans">✅ ${it[1]?'صحيحة (✓)':'غير صحيحة (✗)'}${it[2]?' · '+it[2]:''}</div></li>`;
+   else body+=`<li data-i="${i}" data-k="txt" data-m="${p.m}">${it[0]}<textarea rows="${p.m>1?2:1}"></textarea><div class="ans">✅ ${it[1]}</div><div class="self">صحّح نفسك: <button class="y">✓ صح</button><button class="h">½ نص</button><button class="n">✗ غلط</button></div></li>`;
+  });body+='</ol>';});
+ total+=qm;html+=`<div class="q"><div class="qh"><span>${Q.h}</span><span class="mk">${ar(qm)} درجة</span></div>${body}</div>`;});
+document.getElementById('Q').innerHTML=html;
+document.getElementById('tot').textContent='الدرجة الكلية: '+ar(total);
+/* timer */
+let left=45*60,done=false;const tm=document.getElementById('tm');
+const tick=()=>{if(done)return;left--;if(left<=0){left=0;submit();}tm.textContent=ar(String(Math.floor(left/60)).padStart(2,'0'))+':'+ar(String(left%60).padStart(2,'0'));if(left===300)alert('باقي ٥ دقايق ⏰');};
+const T=setInterval(tick,1000);
+const P=document.getElementById('P');
+function score(){let s=0,auto=0,autoMax=0,pend=0;
+ P.querySelectorAll('li[data-k]').forEach(li=>{const m=+li.dataset.m;
+  if(li.dataset.k==='txt'){const v=li.dataset.v;if(v===undefined)pend++;else s+=m*(+v);return;}
+  autoMax+=m;const c=li.querySelector('input:checked');const ok=c&&c.value===li.dataset.a;li.classList.toggle('right',!!ok);li.classList.toggle('wrong',!ok);if(ok){s+=m;auto+=m;}});
+ const r=document.getElementById('res');
+ r.innerHTML=`<div>درجتك</div><b>${ar(Math.round(s*2)/2)} / ${ar(total)}</b><div>${ar(Math.round(s/total*100))}٪</div><small>${pend?`باقي ${ar(pend)} سؤال كتابي صححه بنفسك من الإجابة النموذجية (✓ / ½ / ✗)`:'✅ صححت كل الأسئلة'}</small>`;}
+function submit(){if(done)return;done=true;clearInterval(T);P.classList.add('done');document.getElementById('sub').textContent='🔁 من جديد';document.getElementById('pg').textContent='✍️ صحّح الأسئلة الكتابية';score();document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'});}
+document.getElementById('sub').onclick=()=>{if(done){location.reload();return;}if(confirm('أكيد تبي تسلّم الورقة؟'))submit();};
+P.addEventListener('click',e=>{const b=e.target.closest('.self button');if(!b)return;const li=b.closest('li');li.dataset.v=b.classList.contains('y')?1:b.classList.contains('h')?.5:0;li.querySelectorAll('.self button').forEach(x=>x.classList.toggle('on',x===b));score();});
+const upd=()=>{if(done)return;const all=P.querySelectorAll('li[data-k]');let a=0;all.forEach(li=>{if(li.querySelector('input:checked')||(li.querySelector('textarea')||{}).value)a++;});document.getElementById('pg').textContent=`جاوبت ${ar(a)} من ${ar(all.length)}`;};
+P.addEventListener('input',upd);P.addEventListener('change',upd);upd();
+</script>
+</body>
+</html>
