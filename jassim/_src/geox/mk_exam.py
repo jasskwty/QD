@@ -177,6 +177,16 @@ if J:  # the court's new ideas (explorer, kept by the vote)
                        options=x.get('options')), k, 'c', '')
         if it and (it[3], it[2]) not in seen:
             seen.add((it[3], it[2])); POOL.append(it)
+# ---------- importance list (every idea, even with no usable question) ----------
+RK = [[v['L'], v['t'], v['ex'], v['b'], v['s'], v['nw'], v['qz']] for k, v in CON.items()]
+OLD = [[c['lesson'], c['concept'], [LBL[e] for e in FIN if e in exams.get(cid, set())]]
+       for cid, c in C.items() if not c.get('unreadable') and c['course_src'] == '-' and not bankC.get(cid)
+       and (exams.get(cid, set()) - QUIZ)]
+LES = {}
+for k, c in M.items():
+    e = I[k]['exam']
+    if e in FIN and c in C and not c.startswith('U.') and (C[c]['course_src'] != '-' or c in bankC):
+        x = LES.setdefault(C[c]['lesson'], [0, 0]); x[0] += 1; x[1] += e == FIN[-1]
 # drop concepts that ended with no usable question
 have = {p[0] for p in POOL}
 CON = {k: v for k, v in CON.items() if k in have}
@@ -230,7 +240,7 @@ if J:
         'تصحيح: <b>أول غلاف تكوّن = اليابس</b> حسب بنك الأسئلة الرسمي (صفحة ٦، سؤال ٧). صلّحته بموقعك.'])
 
 DATA = json.dumps(dict(CON={k: [v['L'], v['t'], v['ex'], v['b'], v['s'], v['qz'], round(v['cp'], 2), v['nw']] for k, v in CON.items()},
-                       POOL=POOL, STATS=STATS), ensure_ascii=False, separators=(',', ':'))
+                       POOL=POOL, STATS=STATS, RK=RK, OLD=OLD, LES=LES, LAST=LBL[FIN[-1]], NF=len(FIN)), ensure_ascii=False, separators=(',', ':'))
 tpl = open(os.path.join(HERE, 'exam_tpl.html'), encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/', 'const D=' + DATA + ';')
 dst = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'geo_exam.html')

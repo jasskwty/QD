@@ -61,6 +61,23 @@ textarea{width:100%;font:inherit;border:0;border-bottom:1.5px dotted #777;backgr
 .res table{margin:10px auto 0;border-collapse:collapse;font-size:14px}
 .res td,.res th{border:1px solid #bbb;padding:2px 10px}
 .foot{margin-top:28px;text-align:center;font-size:13px;color:var(--dim)}
+/* importance list */
+#R{display:none}.rk #R{display:block}.rk #setup{display:none}
+#R h1{margin:0 0 4px;font-size:24px}
+.lg{display:grid;gap:2px;font-size:14px;margin:8px 0;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px}
+.lt{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+.lt td,.lt th{border:1px solid #bbb;padding:2px 6px;text-align:center}
+.lt .bar2{height:10px;background:#1f2937;border-radius:3px}
+#R details.ls{border:1.5px solid var(--line);border-radius:8px;margin:10px 0;padding:4px 12px}
+#R details.ls>summary{cursor:pointer;font-weight:700;font-size:18px}
+.grp{margin:8px 0 2px;font-weight:700;font-size:15px}
+.it{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px dotted #ccc;font-size:15px;line-height:1.6}
+.it .ic{flex-shrink:0;width:22px;text-align:center}
+.it .yr{font-family:system-ui,sans-serif;font-size:12px;color:var(--dim)}
+.it .yr b{color:#b91c1c}
+.it.hl{background:#fef3c7}
+#rq{width:100%;font:inherit;padding:4px 10px;border:1.5px solid var(--line);border-radius:8px;margin:6px 0}
+.rkb{display:block;width:100%;font:inherit;font-size:17px;font-weight:700;border:1.5px solid #1f2937;border-radius:10px;padding:8px;background:#fff;color:#1f2937;cursor:pointer;margin-top:8px}
 /* setup */
 #setup h1{margin:0 0 4px;font-size:26px}
 #setup .lead{color:var(--dim);margin:0 0 14px}
@@ -105,7 +122,28 @@ details.st td,details.st th{border:1px solid #bbb;padding:1px 6px;text-align:cen
  </fieldset>
  <button class="start" id="go">ابدأ الامتحان ✍️</button>
  <div id="cnt"></div>
+ <button class="rkb" id="rkgo">📋 ترتيب الأهمية: شنو جا وشنو ما جا (كل الأفكار)</button>
  <details class="st" id="stats"></details>
+</div>
+
+<div class="paper" id="R">
+ <h1>📋 ترتيب الأهمية</h1>
+ <p class="lead" style="color:var(--dim);margin:0">كل فكرة بالمنهج، ويمها كم مرة جات بالفاينل وبأي سنوات. العدّ من <span id="rnf"></span> امتحانات فاينل، آخرها <span id="rlast"></span>.</p>
+ <div class="lg">
+  <span>🔥 جات ٣ مرات أو أكثر: ذاكرها أكيد</span>
+  <span>⭐ جات مرتين</span>
+  <span>1️⃣ جات مرة وحدة</span>
+  <span>📘 ما جات ولا مرة، بس موجودة ببنك الأسئلة الرسمي، فممكن تجي</span>
+  <span>📝 ما جات بالفاينل، جات بكويز الفروانية بس</span>
+  <span>⚖️ ما جات ولا بالبنك، بس المحكمة تتوقع إنها ممكن تجي</span>
+  <span>⛔ ما تجي: جات بامتحانات قديمة بس انشالت من المنهج (مو بالكتاب الحالي ولا بالبنك)</span>
+  <span>السنة <b style="color:#b91c1c">بالأحمر</b> = جات بآخر فاينل</span>
+ </div>
+ <p><b>🏆 ترتيب الدروس</b> (كم سؤال جا من كل درس بكل الفاينلات):</p>
+ <table class="lt" id="rles"></table>
+ <input id="rq" type="search" placeholder="🔎 دوّر على فكرة (مثلاً: البلورة، المكسر، النيم)">
+ <div id="rbody"></div>
+ <button class="rkb" id="rkback">↩️ رجوع للامتحان</button>
 </div>
 
 <div class="paper" id="P">
@@ -263,6 +301,29 @@ document.getElementById('sub').onclick=()=>{if(done){reset(null);return;}if(conf
 P.addEventListener('click',e=>{const b=e.target.closest('.self button');if(!b)return;const li=b.closest('li');li.dataset.v=b.classList.contains('y')?1:b.classList.contains('h')?.5:0;li.querySelectorAll('.self button').forEach(x=>x.classList.toggle('on',x===b));score();});
 function upd(){if(done)return;const all=P.querySelectorAll('li[data-k]');let a=0;all.forEach(li=>{if(li.querySelector('input:checked')||(li.querySelector('textarea')||{}).value)a++;});document.getElementById('pg').textContent=`جاوبت ${ar(a)} من ${ar(all.length)}`;}
 P.addEventListener('input',upd);P.addEventListener('change',upd);
+/* ---------- importance list ---------- */
+const CAT=[['hot','🔥','جات ٣ مرات أو أكثر'],['two','⭐','جات مرتين'],['one','1️⃣','جات مرة وحدة'],['bank','📘','ما جات، بس بالبنك (ممكن تجي)'],['quiz','📝','جات بالكويز بس'],['court','⚖️','ما جات، المحكمة تتوقعها'],['old','⛔','ما تجي: انشالت من المنهج']];
+function catOf(r){const n=r[2].length;if(n>=3)return 0;if(n===2)return 1;if(n===1)return 2;if(r[3])return 3;if(r[6])return 4;return 5;}
+function yrs(ex){return ex.length?ex.map(y=>y===D.LAST?`<b>${y}</b>`:y).join('، '):'';}
+function showRank(){
+ document.getElementById('rnf').textContent=ar(D.NF);document.getElementById('rlast').textContent=D.LAST;
+ const L=Object.entries(D.LES).sort((a,b)=>b[1][0]-a[1][0]);const mx=Math.max(...L.map(x=>x[1][0]));
+ document.getElementById('rles').innerHTML='<tr><th>#</th><th>الدرس</th><th>أسئلة بكل الفاينلات</th><th>بالمتوسط بكل امتحان</th><th>بآخر فاينل</th></tr>'+
+  L.map(([l,[t,last]],i)=>`<tr><td>${ar(i+1)}</td><td style="text-align:right">${LN[l]}</td><td><div class="bar2" style="width:${Math.round(t/mx*100)}%"></div>${ar(t)}</td><td>${ar(Math.round(t/D.NF*10)/10)}</td><td>${ar(last)}</td></tr>`).join('');
+ const s=sel();const rows=D.RK.map(r=>[...r,catOf(r)]).concat(D.OLD.map(o=>[o[0],o[1],o[2],0,-1,0,0,6]));
+ document.getElementById('rbody').innerHTML=LO.map(l=>{const rs=rows.filter(r=>r[0]===l);if(!rs.length)return'';
+  const cnt=CAT.map((c,i)=>rs.filter(r=>r[7]===i).length);
+  const body=CAT.map(([k,ic,nm],ci)=>{const g=rs.filter(r=>r[7]===ci).sort((a,b)=>b[2].length-a[2].length||b[4]-a[4]);if(!g.length)return'';
+   return `<div class="grp">${ic} ${nm} (${ar(g.length)})</div>`+g.map(r=>`<div class="it" data-t="${r[1].replace(/"/g,'')}"><span class="ic">${ic}</span><span>${r[1]}${r[2].length?` <span class="yr">(${ar(r[2].length)}: ${yrs(r[2])})</span>`:''}${r[3]&&ci<6?` <span class="yr">📘×${ar(r[3])}</span>`:''}</span></div>`).join('');}).join('');
+  return `<details class="ls" ${s.has(l)?'open':''}><summary>${LN[l]} <small style="font-weight:400;font-size:13px">🔥${ar(cnt[0])} ⭐${ar(cnt[1])} 1️⃣${ar(cnt[2])} 📘${ar(cnt[3])} ⛔${ar(cnt[6])}</small></summary>${body}</details>`;}).join('');
+ document.body.classList.add('rk');window.scrollTo(0,0);}
+document.getElementById('rkgo').onclick=()=>{location.hash='rank';showRank();};
+document.getElementById('rkback').onclick=()=>{document.body.classList.remove('rk');history.replaceState(null,'',location.pathname);window.scrollTo(0,0);};
+document.getElementById('rq').addEventListener('input',e=>{const q=e.target.value.trim().replace(/^ال(?=..)/,'');
+ document.querySelectorAll('#R .it').forEach(it=>{const m=!q||it.dataset.t.includes(q);it.style.display=m?'':'none';it.classList.toggle('hl',!!q&&m);});
+ if(q)document.querySelectorAll('#R details.ls').forEach(d=>d.open=!!d.querySelector('.it.hl'));});
+if(location.hash==='#rank')showRank();
+
 </script>
 </body>
 </html>
