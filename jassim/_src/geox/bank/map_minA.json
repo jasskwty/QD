@@ -1,0 +1,122 @@
+{
+ "map": {
+  "minA-1": "B.L1.mineral_def",
+  "minA-2": "L1.opal",
+  "minA-3": "L1.mineral_or_not",
+  "minA-4": "B.L1.native_element",
+  "minA-5": "B.L1.kaolinite_earthy",
+  "minA-6": "L1.calcite_red",
+  "minA-7": "L1.willemite_green",
+  "minA-8": "B.L1.talc_opaque",
+  "minA-9": "B.L2.cohesive_properties",
+  "minA-10": "L2.mica_elastic",
+  "minA-11": "B.L2.talc_softest",
+  "minA-12": "L2.quartz_no_cleavage",
+  "minA-13": "L2.fracture_types",
+  "minA-14": "B.L2.pyrite_fracture",
+  "minA-15": "L2.calcite_double",
+  "minA-16": "L2.quartz_property",
+  "minA-17": "B.L2.graphite_greasy",
+  "minA-18": "L2.arsenopyrite_garlic",
+  "minA-19": "L2.pyrite_smell",
+  "minA-20": "L2.crystalline_amorphous",
+  "minA-21": "L2.crystal_external",
+  "minA-22": "L2s.halite_9",
+  "minA-23": "L2s.albite_no_plane",
+  "minA-24": "L2s.rotation_axes",
+  "minA-25": "L1.mineral_or_not",
+  "minA-26": "L1.mineral_or_not",
+  "minA-27": "L1.hematite_submetallic",
+  "minA-28": "B.L1.talc_opaque",
+  "minA-29": "L1.quartz_purple",
+  "minA-30": "L2.halite_brittle",
+  "minA-31": "B.L2.mohs_scale",
+  "minA-32": "B.L2.calcite_hardness",
+  "minA-33": "L2.cleavage_inverse",
+  "minA-34": "L2.fracture_types",
+  "minA-35": "B.L2.magnetite_magnetic",
+  "minA-36": "L2.crystalline_amorphous",
+  "minA-37": "B.L2.crystal_def",
+  "minA-38": "B.L2.unit_cell_patterns",
+  "minA-39": "B.L2s.symmetry_constant",
+  "minA-40": "L2s.rotation_axes",
+  "minA-41": "B.L1.mineral_def",
+  "minA-42": "L1.unit_cell",
+  "minA-43": "L1.mineraloids_def",
+  "minA-44": "L1.luster_def",
+  "minA-45": "B.L1.submetallic_def",
+  "minA-46": "L1.streak_def",
+  "minA-47": "L1.transparency_def",
+  "minA-48": "L1.luminescence_def",
+  "minA-49": "L2.tenacity_def",
+  "minA-50": "B.L2.hardness_def",
+  "minA-51": "B.L2.mohs_scale",
+  "minA-52": "L2.cleavage_def"
+ },
+ "new": {
+  "B.L1.mineral_def": {
+   "lesson": "1",
+   "text": "المعدن: مادة صلبة متجانسة طبيعية غير عضوية لها تركيب كيميائي محدد ونظام بلوري"
+  },
+  "B.L1.native_element": {
+   "lesson": "1",
+   "text": "المعادن العنصرية المنفردة (الكبريت)"
+  },
+  "B.L1.kaolinite_earthy": {
+   "lesson": "1",
+   "text": "الكاولينيت بريقه ترابي"
+  },
+  "B.L1.talc_opaque": {
+   "lesson": "1",
+   "text": "التلك معدن معتم (غير شفاف)"
+  },
+  "B.L2.cohesive_properties": {
+   "lesson": "2",
+   "text": "الخواص التماسكية للمعادن (المتانة، الصلادة، الانفصام، المكسر)"
+  },
+  "B.L2.talc_softest": {
+   "lesson": "2",
+   "text": "التلك أقل المعادن صلادة"
+  },
+  "B.L2.calcite_hardness": {
+   "lesson": "2",
+   "text": "صلادة الكالسيت 3 على مقياس موهس"
+  },
+  "B.L2.pyrite_fracture": {
+   "lesson": "2",
+   "text": "البيريت مكسره غير مستوٍ"
+  },
+  "B.L2.graphite_greasy": {
+   "lesson": "2",
+   "text": "الجرافيت دهني الملمس"
+  },
+  "B.L2.mohs_scale": {
+   "lesson": "2",
+   "text": "مقياس موهس: ترتيب عشرة معادن بالصلادة (لا يعين المخدش)"
+  },
+  "B.L2.magnetite_magnetic": {
+   "lesson": "2",
+   "text": "الماجنتيت يتأثر بالمغناطيس"
+  },
+  "B.L2.crystal_def": {
+   "lesson": "2",
+   "text": "تعريف البلورة: أسطح مستوية ناتجة عن ترتيب ذري منتظم"
+  },
+  "B.L2.unit_cell_patterns": {
+   "lesson": "2",
+   "text": "عدد أنماط الوحدات البنائية أربعة عشر"
+  },
+  "B.L1.submetallic_def": {
+   "lesson": "1",
+   "text": "البريق شبه الفلزي: طبقة باهتة تفقد لمعانها بالهواء"
+  },
+  "B.L2.hardness_def": {
+   "lesson": "2",
+   "text": "تعريف الصلادة: مقاومة المعدن للخدش"
+  },
+  "B.L2s.symmetry_constant": {
+   "lesson": "2s",
+   "text": "درجة التماثل ثابتة في بلورات المعدن الواحد"
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "map": {
+  "ign-1": "L3.bowen_continuous",
+  "ign-2": "L3.bowen_continuous",
+  "ign-13": "L3.bowen_continuous",
+  "ign-3": "L3.bowen_first_olivine",
+  "ign-4": "B.L3.bowen_last_biotite",
+  "ign-5": "L3.peridotite_minerals",
+  "ign-6": "B.L3.granitic_minerals",
+  "ign-7": "B.L3.peridotite_no_quartz",
+  "ign-8": "L3.felsic_mafic",
+  "ign-38": "L3.felsic_mafic",
+  "ign-63": "L3.felsic_mafic",
+  "ign-75": "L3.felsic_mafic",
+  "ign-76": "L3.felsic_mafic",
+  "ign-9": "B.L3.porphyritic",
+  "ign-41": "B.L3.porphyritic",
+  "ign-42": "B.L3.porphyritic",
+  "ign-51": "B.L3.porphyritic",
+  "ign-58": "B.L3.porphyritic",
+  "ign-10": "L3.texture_examples",
+  "ign-77": "L3.texture_examples",
+  "ign-11": "L3.magma_def",
+  "ign-30": "L3.magma_def",
+  "ign-12": "B.L3.intrusive_forms",
+  "ign-67": "B.L3.intrusive_forms",
+  "ign-68": "B.L3.intrusive_forms",
+  "ign-14": "B.L3.granite_continental",
+  "ign-15": "L3.peridotite_mantle",
+  "ign-29": "L3.peridotite_mantle",
+  "ign-16": "L3.slow_cooling",
+  "ign-65": "L3.slow_cooling",
+  "ign-31": "L3.slow_cooling",
+  "ign-17": "B.L3.mafic_basaltic",
+  "ign-28": "B.L3.mafic_basaltic",
+  "ign-37": "B.L3.mafic_basaltic",
+  "ign-18": "B.L3.pyroclastic_texture",
+  "ign-54": "B.L3.pyroclastic_texture",
+  "ign-19": "B.L3.silica_classification",
+  "ign-39": "B.L3.silica_classification",
+  "ign-69": "B.L3.silica_classification",
+  "ign-20": "B.L3.igneous_def",
+  "ign-21": "B.L3.lava_def",
+  "ign-22": "L3.volcanic_intrusive",
+  "ign-23": "L3.volcanic_intrusive",
+  "ign-44": "L3.volcanic_intrusive",
+  "ign-74": "L3.volcanic_intrusive",
+  "ign-24": "L3.texture_def",
+  "ign-25": "B.L3.fine_texture",
+  "ign-32": "B.L3.fine_texture",
+  "ign-49": "B.L3.fine_texture",
+  "ign-56": "B.L3.fine_texture",
+  "ign-64": "B.L3.fine_texture",
+  "ign-26": "L3.glassy_origin",
+  "ign-52": "L3.glassy_origin",
+  "ign-59": "L3.glassy_origin",
+  "ign-27": "L3.pumice",
+  "ign-53": "L3.pumice",
+  "ign-60": "L3.pumice",
+  "ign-33": "L3.pegmatite_size",
+  "ign-34": "L3.dark_silicates",
+  "ign-35": "L3.dark_silicates",
+  "ign-48": "L3.dark_silicates",
+  "ign-62": "L3.dark_silicates",
+  "ign-36": "B.L3.silica_elements",
+  "ign-40": "B.L3.coarse_texture",
+  "ign-50": "B.L3.coarse_texture",
+  "ign-57": "B.L3.coarse_texture",
+  "ign-73": "B.L3.coarse_texture",
+  "ign-43": "L3.peles_hair",
+  "ign-45": "B.L3.pegmatite_texture",
+  "ign-55": "B.L3.pegmatite_texture",
+  "ign-61": "B.L3.pegmatite_texture",
+  "ign-46": "B.L3.andesitic_intermediate",
+  "ign-47": "L3.bowen_naming",
+  "ign-66": "U.L3.bowen_fig",
+  "ign-70": "L3.bowen_members",
+  "ign-71": "L3.bowen_last_quartz",
+  "ign-72": "B.L3.muscovite_light"
+ },
+ "new": {
+  "B.L3.mafic_basaltic": {
+   "lesson": "3",
+   "text": "الصخور/الصهارة المافية (البازلتية): محتوى منخفض من السيليكا"
+  },
+  "B.L3.coarse_texture": {
+   "lesson": "3",
+   "text": "النسيج خشن التبلور: تبريد بطيء في العمق وبلورات كبيرة (جوفي)"
+  },
+  "B.L3.pyroclastic_texture": {
+   "lesson": "3",
+   "text": "النسيج الفتاتي الناري: التحام فتات الثوران البركاني (الطفة الملتحمة)"
+  },
+  "B.L3.igneous_def": {
+   "lesson": "3",
+   "text": "تعريف الصخور النارية"
+  },
+  "B.L3.fine_texture": {
+   "lesson": "3",
+   "text": "النسيج دقيق التبلور: تبريد سريع قرب السطح وبلورات صغيرة كثيرة"
+  },
+  "B.L3.porphyritic": {
+   "lesson": "3",
+   "text": "النسيج البورفيري: بلورات بارزة كبيرة في كتلة دقيقة، ويتكون على مرحلتين"
+  },
+  "B.L3.silica_elements": {
+   "lesson": "3",
+   "text": "عناصر الماجما الغنية بالسيليكا: البوتاسيوم والصوديوم والكالسيوم"
+  },
+  "B.L3.silica_classification": {
+   "lesson": "3",
+   "text": "تصنيف الصخور النارية حسب التركيب الكيميائي ونسبة السيليكا"
+  },
+  "B.L3.pegmatite_texture": {
+   "lesson": "3",
+   "text": "النسيج البجماتيتي: مراحل التبلور المتأخرة وتركيبه كالجرانيت"
+  },
+  "B.L3.andesitic_intermediate": {
+   "lesson": "3",
+   "text": "الصخور الأنديزيتية وسطية بين الجرانيتية والبازلتية"
+  },
+  "B.L3.intrusive_forms": {
+   "lesson": "3",
+   "text": "أشكال الصخور النارية الجوفية: سد، قاطع، باثوليث، لاكوليث، لوبوليث (وليست سطحية)"
+  },
+  "B.L3.bowen_last_biotite": {
+   "lesson": "3",
+   "text": "آخر معدن يتبلور في السلسلة غير المتواصلة: البيوتيت"
+  },
+  "B.L3.peridotite_no_quartz": {
+   "lesson": "3",
+   "text": "البريدوتيت (فوق مافية) لا يحتوي الكوارتز"
+  },
+  "B.L3.muscovite_light": {
+   "lesson": "3",
+   "text": "الميكا البيضاء (المسكوفيت) سيليكات فاتحة بخلاف الأوليفين والبيروكسين"
+  },
+  "B.L3.granite_continental": {
+   "lesson": "3",
+   "text": "الجرانيت من مكونات القشرة القارية"
+  },
+  "B.L3.granitic_minerals": {
+   "lesson": "3",
+   "text": "المعادن الغالبة في الصخور الجرانيتية: الكوارتز والفلسبار"
+  },
+  "B.L3.lava_def": {
+   "lesson": "3",
+   "text": "تعريف اللافا (الحمم البركانية)"
+  }
+ }
+}

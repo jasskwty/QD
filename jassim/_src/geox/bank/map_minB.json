@@ -1,0 +1,159 @@
+{
+ "map": {
+  "minB-1": "L2.fracture_def",
+  "minB-2": "L2.specific_gravity",
+  "minB-3": "B.L2.crystal_def",
+  "minB-4": "B.L2.internal_structure_def",
+  "minB-5": "L2.crystalline_amorphous",
+  "minB-6": "B.L2.crystal_face_def",
+  "minB-64": "B.L2.crystal_face_def",
+  "minB-7": "L2.crystal_edge",
+  "minB-65": "L2.crystal_edge",
+  "minB-8": "L2.interfacial_angle",
+  "minB-9": "L2.solid_angle",
+  "minB-63": "L2.solid_angle",
+  "minB-10": "L2s.symmetry_def",
+  "minB-11": "L2s.rotation_axes",
+  "minB-12": "L2s.rotation_axes",
+  "minB-13": "L2s.rotation_axes",
+  "minB-14": "L2s.rotation_axes",
+  "minB-28": "L2s.rotation_axes",
+  "minB-39": "L2s.rotation_axes",
+  "minB-50": "L2s.rotation_axes",
+  "minB-51": "L2s.rotation_axes",
+  "minB-15": "L2s.center",
+  "minB-16": "B.L2s.axis_def",
+  "minB-17": "B.L2s.plane_def",
+  "minB-18": "B.L1.silky_gypsum",
+  "minB-19": "L1.transparency_def",
+  "minB-20": "L1.luster_types",
+  "minB-21": "L2.halite_brittle",
+  "minB-22": "L2.quartz_no_cleavage",
+  "minB-23": "B.L2.pyrite_sg",
+  "minB-24": "L2.tourmaline",
+  "minB-37": "L2.tourmaline",
+  "minB-25": "L2.nonsilicate_classes",
+  "minB-26": "L2.crystal_external",
+  "minB-42": "L2.crystal_external",
+  "minB-66": "L2.crystal_external",
+  "minB-27": "L2.goniometer",
+  "minB-29": "L1.mineral_or_not",
+  "minB-30": "L1.mineral_or_not",
+  "minB-31": "L1.mineral_or_not",
+  "minB-53": "L1.mineral_or_not",
+  "minB-54": "L1.mineral_or_not",
+  "minB-55": "L1.mineral_or_not",
+  "minB-56": "L1.mineral_or_not",
+  "minB-57": "L1.mineral_or_not",
+  "minB-75": "L1.mineral_or_not",
+  "minB-76": "L1.mineral_or_not",
+  "minB-77": "L1.mineral_or_not",
+  "minB-32": "B.L1.quartz_color_variety",
+  "minB-67": "B.L1.quartz_color_variety",
+  "minB-33": "L1.color_impurities",
+  "minB-34": "B.L2.mohs_scratch",
+  "minB-35": "B.L2.malleable_metallic",
+  "minB-36": "L2.quartz_property",
+  "minB-70": "L2.quartz_property",
+  "minB-38": "B.L2.chem_comp_insufficient",
+  "minB-40": "L2s.crystal_size",
+  "minB-46": "L2s.crystal_size",
+  "minB-41": "B.L1.mineral_properties",
+  "minB-43": "B.L2s.symmetry_elements",
+  "minB-44": "L2.hardness_factors",
+  "minB-45": "L2.internal_structure",
+  "minB-62": "L2.internal_structure",
+  "minB-47": "L1.fluor_phosph",
+  "minB-48": "L2.fracture_types",
+  "minB-49": "L2s.halite_9",
+  "minB-52": "B.L1.crust_chart",
+  "minB-58": "L1.opal",
+  "minB-74": "L1.opal",
+  "minB-59": "B.L2.mohs_scale_use",
+  "minB-69": "B.L2.mohs_scale_use",
+  "minB-60": "L2.calcite_double",
+  "minB-61": "L2.calcite_double",
+  "minB-68": "B.L2.streak_plate_hardness",
+  "minB-71": "B.L2.cohesive_properties",
+  "minB-72": "B.L1.native_elements",
+  "minB-73": "B.L1.compound_minerals"
+ },
+ "new": {
+  "B.L2.crystal_def": {
+   "lesson": "2",
+   "text": "تعريف البلورة"
+  },
+  "B.L2.internal_structure_def": {
+   "lesson": "2",
+   "text": "تعريف البناء الذري الداخلي"
+  },
+  "B.L2.crystal_face_def": {
+   "lesson": "2",
+   "text": "الوجه البلوري: تعريفه وما تتوقف عليه طبيعته"
+  },
+  "B.L2s.axis_def": {
+   "lesson": "2s",
+   "text": "تعريف محور التماثل"
+  },
+  "B.L2s.plane_def": {
+   "lesson": "2s",
+   "text": "تعريف مستوى التماثل"
+  },
+  "B.L1.silky_gypsum": {
+   "lesson": "1",
+   "text": "الجبس الليفي بريقه حريري"
+  },
+  "B.L2.pyrite_sg": {
+   "lesson": "2",
+   "text": "الوزن النوعي للبيريت أكبر من الكوارتز"
+  },
+  "B.L1.quartz_color_variety": {
+   "lesson": "1",
+   "text": "اختلاف ألوان الكوارتز بسبب الشوائب (أكاسيد المنجنيز والحديد)"
+  },
+  "B.L2.mohs_scratch": {
+   "lesson": "2",
+   "text": "الجبس (2) يخدش التلك ولا يخدش الكالسيت حسب مقياس موهس"
+  },
+  "B.L2.malleable_metallic": {
+   "lesson": "2",
+   "text": "قابلية الطرق والسحب بسبب الروابط الفلزية"
+  },
+  "B.L2.chem_comp_insufficient": {
+   "lesson": "2",
+   "text": "التركيب الكيميائي وحده لا يكفي للتعرف على المعدن"
+  },
+  "B.L1.mineral_properties": {
+   "lesson": "1",
+   "text": "خواص المعدن (متبلر، صلب، تركيب كيميائي محدد، طبيعي، غير عضوي)"
+  },
+  "B.L2s.symmetry_elements": {
+   "lesson": "2s",
+   "text": "عناصر التماثل البلوري: محور ومركز ومستوى"
+  },
+  "B.L1.crust_chart": {
+   "lesson": "1",
+   "text": "المخطط السهمي: القشرة الأرضية ← صخور ← معادن ← عناصر"
+  },
+  "B.L2.mohs_scale_use": {
+   "lesson": "2",
+   "text": "مقياس موهس لقياس وتعيين صلادة المعادن"
+  },
+  "B.L2.streak_plate_hardness": {
+   "lesson": "2",
+   "text": "المعدن لا يخدش لوح المخدش لأن صلادته أعلى منه"
+  },
+  "B.L2.cohesive_properties": {
+   "lesson": "2",
+   "text": "الصلادة من الخواص التماسكية للمعادن"
+  },
+  "B.L1.native_elements": {
+   "lesson": "1",
+   "text": "تصنيف المعادن العنصرية (ذهب، فضة...)"
+  },
+  "B.L1.compound_minerals": {
+   "lesson": "1",
+   "text": "تصنيف المعادن المركبة (كوارتز، ملح، ثلج، ماجنتيت)"
+  }
+ }
+}

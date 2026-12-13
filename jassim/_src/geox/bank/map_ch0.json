@@ -1,0 +1,104 @@
+{
+ "map": {
+  "ch0-1": "L0.physical_geo",
+  "ch0-2": "L0.historical_geo",
+  "ch0-3": "L0.uniformitarianism",
+  "ch0-4": "B.L0.astronomy_relation",
+  "ch0-5": "L0.physical_first",
+  "ch0-6": "B.L0.fast_changes",
+  "ch0-7": "L0.two_branches",
+  "ch0-8": "L0.radiometric_age",
+  "ch0-9": "L0.uniformitarianism",
+  "ch0-10": "L0.uniformitarianism",
+  "ch0-11": "L0.geology_meaning",
+  "ch0-12": "L0.physical_geo",
+  "ch0-13": "L0.historical_geo",
+  "ch0-14": "L0.uniformitarianism",
+  "ch0-15": "B.L0.catastrophe",
+  "ch0-16": "L0.sciences_map",
+  "ch0-17": "B.L0.fast_changes",
+  "ch0-18": "B.L0.slow_changes",
+  "ch0-19": "L0.physical_first",
+  "ch0-20": "L0.geology_meaning",
+  "ch0-21": "B.L0.earth_challenge",
+  "ch0-22": "L0.radiometric_age",
+  "ch0-23": "L0.dust_cloud_theory",
+  "ch0-24": "B.L0.dust_motion",
+  "ch0-25": "B.L0.early_earth_cold",
+  "ch0-26": "B.L0.first_life",
+  "ch0-27": "B.L0.cyano_oxygen",
+  "ch0-28": "L0.tamayuz",
+  "ch0-29": "B.L0.first_shell",
+  "ch0-30": "L0.atm_components",
+  "ch0-31": "L0.tamayuz",
+  "ch0-32": "L0.dust_cloud_theory",
+  "ch0-33": "L0.heating_causes",
+  "ch0-34": "B.L0.cloud_cold",
+  "ch0-35": "L0.atm_components",
+  "ch0-36": "L0.density_center",
+  "ch0-37": "B.L0.eddies_planet_cores",
+  "ch0-38": "L0.density_center",
+  "ch0-39": "L0.atm_components",
+  "ch0-40": "L0.density_center",
+  "ch0-41": "B.L0.ocean_salinity",
+  "ch0-42": "B.L0.dust_motion",
+  "ch0-43": "L0.cloud_eddies",
+  "ch0-44": "L0.heating_causes",
+  "ch0-45": "L0.heating_causes",
+  "ch0-46": "L0.atm_components"
+ },
+ "new": {
+  "B.L0.astronomy_relation": {
+   "lesson": "0",
+   "text": "علاقة علم الأرض بعلم الفلك"
+  },
+  "B.L0.fast_changes": {
+   "lesson": "0",
+   "text": "تغيرات سريعة على سطح الأرض (زلازل، براكين، انزلاقات) تجعل الأرض في تغير دائم"
+  },
+  "B.L0.catastrophe": {
+   "lesson": "0",
+   "text": "نظرية الكوارث"
+  },
+  "B.L0.slow_changes": {
+   "lesson": "0",
+   "text": "تغيرات الأرض البطيئة يصعب ملاحظتها فيظن أنها ثابتة"
+  },
+  "B.L0.earth_challenge": {
+   "lesson": "0",
+   "text": "فهم الأرض تحدٍّ كبير لأنها جسم ديناميكي ذو أجزاء متفاعلة"
+  },
+  "B.L0.dust_motion": {
+   "lesson": "0",
+   "text": "ضغط أشعة النجوم يحرك سحابة الغبار ببطء في اتجاه واحد"
+  },
+  "B.L0.early_earth_cold": {
+   "lesson": "0",
+   "text": "الأرض عند تكونها كانت باردة وصلبة"
+  },
+  "B.L0.first_life": {
+   "lesson": "0",
+   "text": "أول الكائنات الحية: البكتيريا الخضراء المزرقة"
+  },
+  "B.L0.cyano_oxygen": {
+   "lesson": "0",
+   "text": "البكتيريا الخضراء المزرقة زودت الأرض بالأكسجين (البناء الضوئي)"
+  },
+  "B.L0.first_shell": {
+   "lesson": "0",
+   "text": "أول الأغلفة تكوناً: الغلاف اليابس"
+  },
+  "B.L0.cloud_cold": {
+   "lesson": "0",
+   "text": "سحابة الغبار كانت باردة"
+  },
+  "B.L0.eddies_planet_cores": {
+   "lesson": "0",
+   "text": "انكماش الدوامات الصغيرة يكوّن نوى الكواكب"
+  },
+  "B.L0.ocean_salinity": {
+   "lesson": "0",
+   "text": "زيادة ملوحة المحيطات بعد أن كانت عذبة"
+  }
+ }
+}

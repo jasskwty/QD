@@ -1,0 +1,203 @@
+{
+ "map": {
+  "sed-1": "L4.formation",
+  "sed-22": "L4.formation",
+  "sed-37": "L4.formation",
+  "sed-93": "L4.formation",
+  "sed-105": "L4.formation",
+  "sed-2": "B.L4.deposition_cause",
+  "sed-106": "B.L4.deposition_cause",
+  "sed-3": "B.L4.clastic_def",
+  "sed-38": "B.L4.clastic_def",
+  "sed-4": "L4.clastic_components",
+  "sed-24": "L4.clastic_components",
+  "sed-25": "L4.clastic_components",
+  "sed-52": "L4.clastic_components",
+  "sed-85": "L4.clastic_components",
+  "sed-5": "B.L4.grain_energy",
+  "sed-6": "B.L4.grain_energy",
+  "sed-23": "B.L4.grain_energy",
+  "sed-53": "B.L4.grain_energy",
+  "sed-7": "L4.dolomite",
+  "sed-30": "L4.dolomite",
+  "sed-60": "L4.dolomite",
+  "sed-8": "B.L4.limestone_chem",
+  "sed-54": "B.L4.limestone_chem",
+  "sed-9": "L4.oolitic",
+  "sed-48": "L4.oolitic",
+  "sed-10": "L4.evaporites_list",
+  "sed-112": "L4.evaporites_list",
+  "sed-11": "L4.stalactites",
+  "sed-65": "L4.stalactites",
+  "sed-12": "L4.flint",
+  "sed-51": "L4.flint",
+  "sed-67": "L4.flint",
+  "sed-109": "L4.flint",
+  "sed-13": "B.L4.phosphate_rock",
+  "sed-32": "B.L4.phosphate_rock",
+  "sed-14": "L4.graded",
+  "sed-69": "L4.graded",
+  "sed-94": "L4.graded",
+  "sed-116": "L4.graded",
+  "sed-15": "L4.ripple",
+  "sed-34": "L4.ripple",
+  "sed-43": "L4.ripple",
+  "sed-62": "L4.ripple",
+  "sed-74": "L4.ripple",
+  "sed-75": "L4.ripple",
+  "sed-76": "L4.ripple",
+  "sed-92": "L4.ripple",
+  "sed-16": "L4.regression",
+  "sed-17": "L4.regression",
+  "sed-50": "L4.regression",
+  "sed-63": "L4.regression",
+  "sed-71": "L4.regression",
+  "sed-78": "L4.regression",
+  "sed-80": "L4.regression",
+  "sed-81": "L4.regression",
+  "sed-82": "L4.regression",
+  "sed-115": "L4.regression",
+  "sed-117": "L4.regression",
+  "sed-18": "L4.env_coral",
+  "sed-83": "L4.env_coral",
+  "sed-19": "B.L4.env_alluvial",
+  "sed-90": "B.L4.env_alluvial",
+  "sed-20": "L4.env_carbonate",
+  "sed-89": "L4.env_carbonate",
+  "sed-21": "L4.uses",
+  "sed-102": "L4.uses",
+  "sed-103": "L4.uses",
+  "sed-104": "L4.uses",
+  "sed-26": "B.L4.feldspar_mica",
+  "sed-46": "B.L4.feldspar_mica",
+  "sed-27": "B.L4.sorting_size",
+  "sed-28": "B.L4.least_soluble_first",
+  "sed-107": "B.L4.least_soluble_first",
+  "sed-29": "B.L4.aragonite_calcite",
+  "sed-31": "B.L4.organic_limestone",
+  "sed-33": "L4.bed_def",
+  "sed-40": "L4.bed_def",
+  "sed-42": "L4.bed_def",
+  "sed-114": "L4.bed_def",
+  "sed-35": "L4.geode",
+  "sed-36": "L4.geode",
+  "sed-45": "L4.geode",
+  "sed-79": "L4.geode",
+  "sed-84": "L4.geode",
+  "sed-39": "B.L4.chemical_def",
+  "sed-41": "B.L4.cross_bedding",
+  "sed-73": "B.L4.cross_bedding",
+  "sed-44": "B.L4.depo_env_def",
+  "sed-47": "L4.grain_size",
+  "sed-49": "B.L4.silica_solubility",
+  "sed-56": "L4.primary_structures",
+  "sed-57": "L4.mud_cracks",
+  "sed-70": "L4.mud_cracks",
+  "sed-58": "B.L4.overlap",
+  "sed-77": "B.L4.overlap",
+  "sed-59": "L4.coquina",
+  "sed-61": "B.L4.evap_vs_siliceous",
+  "sed-64": "L4.travertine",
+  "sed-55": "B.L4.gypsum_anhydrite",
+  "sed-66": "B.L4.gypsum_anhydrite",
+  "sed-68": "L4.env_evaporites",
+  "sed-88": "L4.env_evaporites",
+  "sed-72": "L4.coal",
+  "sed-87": "L4.coal",
+  "sed-86": "B.L4.evap_order",
+  "sed-108": "B.L4.evap_order",
+  "sed-91": "B.L4.rock_significance",
+  "sed-95": "L4.chemical_rocks",
+  "sed-96": "L4.chemical_rocks",
+  "sed-97": "L4.chemical_rocks",
+  "sed-98": "L4.chemical_rocks",
+  "sed-99": "L4.chemical_rocks",
+  "sed-100": "L4.chemical_rocks",
+  "sed-110": "L4.chemical_rocks",
+  "sed-111": "L4.chemical_rocks",
+  "sed-113": "L4.chemical_rocks",
+  "sed-101": "L4.guano"
+ },
+ "new": {
+  "B.L4.deposition_cause": {
+   "lesson": "4",
+   "text": "سبب الترسيب: انخفاض طاقة عامل النقل (سرعة الرياح أو الماء)"
+  },
+  "B.L4.clastic_def": {
+   "lesson": "4",
+   "text": "تعريف الرواسب الفتاتية: جسيمات صلبة من التجوية الميكانيكية والكيميائية"
+  },
+  "B.L4.grain_energy": {
+   "lesson": "4",
+   "text": "حجم الحبيبة والطاقة اللازمة لنقلها وترتيب ترسبها (الحصى أكبر طاقة، الطين يترسب أخيراً)"
+  },
+  "B.L4.limestone_chem": {
+   "lesson": "4",
+   "text": "الحجر الجيري/الصخور الكربوناتية من ترسب كربونات الكالسيوم من المحاليل"
+  },
+  "B.L4.phosphate_rock": {
+   "lesson": "4",
+   "text": "صخر الفوسفات: من تراكم عظام وهياكل الكائنات الفقارية"
+  },
+  "B.L4.env_alluvial": {
+   "lesson": "4",
+   "text": "الرواسب الطمية: بيئة قارية نهرية"
+  },
+  "B.L4.feldspar_mica": {
+   "lesson": "4",
+   "text": "وجود الفلسبار والميكا يدل على سرعة التعرية والترسيب"
+  },
+  "B.L4.sorting_size": {
+   "lesson": "4",
+   "text": "فرز التيارات للحبيبات حسب الحجم"
+  },
+  "B.L4.least_soluble_first": {
+   "lesson": "4",
+   "text": "أول مادة تترسب من المحاليل المشبعة هي الأقل ذوباناً"
+  },
+  "B.L4.aragonite_calcite": {
+   "lesson": "4",
+   "text": "الأرجونيت يتكون أولاً ثم يتحول إلى الكالسيت الأكثر ثباتاً"
+  },
+  "B.L4.organic_limestone": {
+   "lesson": "4",
+   "text": "الحجر الجيري العضوي من نشاط الكائنات الحية وتراكم بقاياها"
+  },
+  "B.L4.chemical_def": {
+   "lesson": "4",
+   "text": "تعريف الرواسب الكيميائية"
+  },
+  "B.L4.cross_bedding": {
+   "lesson": "4",
+   "text": "التطبق المتقاطع: رقائق مائلة بالنسبة لمستويات التطبق"
+  },
+  "B.L4.depo_env_def": {
+   "lesson": "4",
+   "text": "تعريف البيئة الترسيبية"
+  },
+  "B.L4.silica_solubility": {
+   "lesson": "4",
+   "text": "السيليكا شحيحة الذوبان في الماء"
+  },
+  "B.L4.overlap": {
+   "lesson": "4",
+   "text": "ظاهرة التخطي (الترسيب البحري الجديد فوق التتابع الأقدم) على الشاطئ"
+  },
+  "B.L4.evap_vs_siliceous": {
+   "lesson": "4",
+   "text": "مقارنة المتبخرات والصخور السليسية"
+  },
+  "B.L4.gypsum_anhydrite": {
+   "lesson": "4",
+   "text": "الجبس يحتوي ماء فصلادته أقل من الأنهيدريت؛ فقد الماء يعطي الأنهيدريت"
+  },
+  "B.L4.evap_order": {
+   "lesson": "4",
+   "text": "ترتيب ترسب المتبخرات: جبس - أنهيدريت - ملح صخري"
+  },
+  "B.L4.rock_significance": {
+   "lesson": "4",
+   "text": "الاستدلال على البيئة القديمة من دراسة الصخور الرسوبية (فحم، طباشير، أنهيدريت)"
+  }
+ }
+}

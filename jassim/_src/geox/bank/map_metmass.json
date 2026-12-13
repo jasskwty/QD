@@ -1,0 +1,223 @@
+{
+ "map": {
+  "metmass-1": "L5.metamorphism_def",
+  "metmass-2": "B.L5.changes_by_met",
+  "metmass-3": "B.L5.equilibrium",
+  "metmass-4": "L5.pressure_effects",
+  "metmass-5": "B.L5.tasos_marble",
+  "metmass-6": "L5.slate_cleavage",
+  "metmass-7": "L5.gneissic",
+  "metmass-8": "L5.aureole_mass",
+  "metmass-9": "L5.contact_def",
+  "metmass-10": "B.L5.burial_env",
+  "metmass-11": "B.L5.changes_by_met",
+  "metmass-12": "L5.pressure_effects",
+  "metmass-13": "B.L5.fluids_catalyst",
+  "metmass-14": "L5.pressure_effects",
+  "metmass-15": "L5.pressure_effects",
+  "metmass-16": "B.L5.foliation_depends",
+  "metmass-17": "L5.schistose",
+  "metmass-18": "L5.foliated_vs_non",
+  "metmass-19": "L5.aureole_mass",
+  "metmass-20": "L5.garnet_chlorite",
+  "metmass-21": "L5.hornfels",
+  "metmass-22": "L5.hydrothermal",
+  "metmass-23": "B.L5.hydro_changes_chem",
+  "metmass-24": "L5.metamorphism_def",
+  "metmass-25": "L5.heat",
+  "metmass-26": "L5.differential_def",
+  "metmass-27": "L5.foliation_def",
+  "metmass-28": "L5.slate_cleavage",
+  "metmass-29": "L5.schistose",
+  "metmass-30": "B.L5.granular_texture",
+  "metmass-31": "B.L5.marble_origin",
+  "metmass-32": "L5.contact_def",
+  "metmass-33": "B.L5.aureole_def",
+  "metmass-34": "L5.hornfels",
+  "metmass-35": "L5.heat",
+  "metmass-36": "L5.pressure_effects",
+  "metmass-37": "B.L5.earth_heat_source",
+  "metmass-38": "L5.differential_def",
+  "metmass-39": "B.L5.fluid_volatiles",
+  "metmass-40": "B.L5.schist_grains",
+  "metmass-41": "L5.gneissic",
+  "metmass-42": "L5.nonfoliated_examples",
+  "metmass-43": "B.L5.aureole_factors",
+  "metmass-44": "L5.garnet_chlorite",
+  "metmass-45": "L5.hydrothermal",
+  "metmass-46": "B.L5.regional_def",
+  "metmass-47": "L5.heat",
+  "metmass-48": "L5.pressure_effects",
+  "metmass-49": "L5.schistose",
+  "metmass-50": "L5.burial_helps",
+  "metmass-51": "L5.pressure_effects",
+  "metmass-52": "L5.foliated_vs_non",
+  "metmass-53": "L5.garnet_chlorite",
+  "metmass-54": "L5.foliated_vs_non",
+  "metmass-55": "B.L5.burial_vs_regional",
+  "metmass-56": "L5.agents",
+  "metmass-57": "B.L5.slate_rock",
+  "metmass-58": "B.L5.marble_origin",
+  "metmass-59": "B.L5.schist_rock",
+  "metmass-60": "L5.foliated_vs_non",
+  "metmass-61": "B.L5.contact_rocks",
+  "metmass-62": "B.L5.rock_cycle",
+  "metmass-63": "L5.foliated_vs_non",
+  "metmass-64": "U.L6.rate_graph",
+  "metmass-65": "L6.triggers",
+  "metmass-66": "L6.valleys",
+  "metmass-67": "B.L6.slope_relation",
+  "metmass-68": "L6.repose_angle",
+  "metmass-69": "L6.liquefaction",
+  "metmass-70": "B.L6.creep_cause",
+  "metmass-71": "L6.mm_def",
+  "metmass-72": "L6.slide_def",
+  "metmass-73": "B.L6.rotational_slide",
+  "metmass-74": "L6.translational",
+  "metmass-75": "L6.debris_flow",
+  "metmass-76": "B.L6.earth_flow",
+  "metmass-77": "B.L6.creep_def",
+  "metmass-78": "L6.mm_def",
+  "metmass-79": "B.L6.erosion_after_weathering",
+  "metmass-80": "L6.valleys",
+  "metmass-81": "L6.young_mountains",
+  "metmass-82": "B.L6.relief_needs_transport",
+  "metmass-83": "L6.vegetation",
+  "metmass-84": "L6.slide_def",
+  "metmass-85": "B.L6.rockfall_speed",
+  "metmass-86": "L6.vegetation",
+  "metmass-87": "L6.vegetation",
+  "metmass-88": "L6.triggers",
+  "metmass-89": "L6.mm_def",
+  "metmass-90": "L6.creep_slow",
+  "metmass-91": "L6.flow_types",
+  "metmass-92": "L6.flow_types",
+  "metmass-93": "L6.flow_types",
+  "metmass-94": "B.L6.rockslide_vs_creep",
+  "metmass-95": "B.L6.rockslide_vs_creep",
+  "metmass-96": "L6.movement_types",
+  "metmass-97": "L6.debris_flow",
+  "metmass-98": "L6.fall",
+  "metmass-99": "L6.translational",
+  "metmass-100": "B.L6.rotational_slide",
+  "metmass-101": "L6.movement_types"
+ },
+ "new": {
+  "B.L5.changes_by_met": {
+   "lesson": "5",
+   "text": "ما يتغير في الصخر بالتحول: النسيج والتركيب المعدني والكيميائي"
+  },
+  "B.L5.equilibrium": {
+   "lesson": "5",
+   "text": "يستجيب الصخر لعوامل التحول حتى يبلغ التوازن مع الظروف الجديدة"
+  },
+  "B.L5.tasos_marble": {
+   "lesson": "5",
+   "text": "رخام الحرم المكي يسمى تاسوس"
+  },
+  "B.L5.burial_env": {
+   "lesson": "5",
+   "text": "التحول بالدفن: بيئة التحول للطبقات العميقة ذات مستوى التحول الضعيف"
+  },
+  "B.L5.fluids_catalyst": {
+   "lesson": "5",
+   "text": "السوائل المحيطة بالحبيبات المعدنية محفزات لإعادة التبلور"
+  },
+  "B.L5.foliation_depends": {
+   "lesson": "5",
+   "text": "التورق يعتمد على مستوى التحول والمحتوى المعدني للصخر الأم"
+  },
+  "B.L5.hydro_changes_chem": {
+   "lesson": "5",
+   "text": "المحاليل الحارة تغير التركيب الكيميائي للصخر المضيف"
+  },
+  "B.L5.granular_texture": {
+   "lesson": "5",
+   "text": "النسيج الحبيبي: حبيبات متبلرة متساوية الحجم ومتراصة"
+  },
+  "B.L5.marble_origin": {
+   "lesson": "5",
+   "text": "الرخام ينتج من التحول الحراري للحجر الجيري واستخداماته"
+  },
+  "B.L5.aureole_def": {
+   "lesson": "5",
+   "text": "تعريف هالة التحول: نطاق ملاصق للجسم الناري تغيرت صخوره"
+  },
+  "B.L5.earth_heat_source": {
+   "lesson": "5",
+   "text": "مصدر حرارة الأرض الداخلية: التحلل الإشعاعي والطاقة المخزنة"
+  },
+  "B.L5.fluid_volatiles": {
+   "lesson": "5",
+   "text": "المكونات المتطايرة في السوائل النشطة (ثاني أكسيد الكربون)"
+  },
+  "B.L5.schist_grains": {
+   "lesson": "5",
+   "text": "الشيست يحوي حبيبات مشوهة من الكوارتز والفلسبار"
+  },
+  "B.L5.aureole_factors": {
+   "lesson": "5",
+   "text": "عوامل حجم هالة التحول: كتلة الجسم الناري وحرارته وتركيب الصخر المضيف"
+  },
+  "B.L5.regional_def": {
+   "lesson": "5",
+   "text": "التحول الإقليمي: مصاحب لحركات القشرة البانية للجبال والقارات"
+  },
+  "B.L5.burial_vs_regional": {
+   "lesson": "5",
+   "text": "مقارنة التحول بالدفن والإقليمي من حيث مناطق الانتشار"
+  },
+  "B.L5.slate_rock": {
+   "lesson": "5",
+   "text": "الإردواز: صخر متحول صفائحي داكن واستخداماته"
+  },
+  "B.L5.schist_rock": {
+   "lesson": "5",
+   "text": "الشيست: صخر متورق رتبة تحول أعلى وبلورات أكبر من الإردواز"
+  },
+  "B.L5.contact_rocks": {
+   "lesson": "5",
+   "text": "صخور التحول التلامسي: الهورنفلس والكوارتزيت والرخام"
+  },
+  "B.L5.rock_cycle": {
+   "lesson": "5",
+   "text": "دورة الصخر في الطبيعة"
+  },
+  "B.L6.slope_relation": {
+   "lesson": "6",
+   "text": "العلاقة بين التحرك الكتلي وشدة الانحدار"
+  },
+  "B.L6.creep_cause": {
+   "lesson": "6",
+   "text": "سبب الزحف: تغير درجات الحرارة أو الرطوبة"
+  },
+  "B.L6.rotational_slide": {
+   "lesson": "6",
+   "text": "الانزلاق الدوراني: سطح فاصل منحنٍ مقعر كالملعقة"
+  },
+  "B.L6.earth_flow": {
+   "lesson": "6",
+   "text": "الانسياب الأرضي: على جوانب التلال في المناطق الرطبة أثناء المطر الغزير"
+  },
+  "B.L6.creep_def": {
+   "lesson": "6",
+   "text": "الزحف: نقل التربة والغطاء الصخري ببطء وتدريج"
+  },
+  "B.L6.erosion_after_weathering": {
+   "lesson": "6",
+   "text": "التعرية هي الخطوة التي تلي التجوية في تكوين التضاريس"
+  },
+  "B.L6.relief_needs_transport": {
+   "lesson": "6",
+   "text": "التضاريس لا تنتج عن التجوية وحدها بل بنقل النواتج"
+  },
+  "B.L6.rockfall_speed": {
+   "lesson": "6",
+   "text": "الانهيارات الصخرية سريعة عند شدة الانحدار"
+  },
+  "B.L6.rockslide_vs_creep": {
+   "lesson": "6",
+   "text": "مقارنة الانهيارات الصخرية والزحف: المعدل والعوامل"
+  }
+ }
+}
