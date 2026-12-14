@@ -46,6 +46,9 @@ summary{cursor:pointer;color:var(--acc);font-size:14.5px;font-weight:700}
 .ez{background:#ecfdf5;border-right:4px solid #10b981;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:15px;line-height:1.7}
 .hf{background:#fef2f2;border-right:4px solid #ef4444;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:14px;line-height:1.7}
 .hf b{display:block}
+.uu{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.uu .ug{background:#7c3aed;color:#fff;text-decoration:none;border-radius:8px;padding:4px 10px;font-size:14px}
+.uu .up{font:inherit;font-size:13px;border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:8px;padding:2px 8px;cursor:pointer}
 .pg span{font-size:13px;color:#555;align-self:center}
 .full{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;overflow:auto;padding:10px}
 .full img{width:100%;max-width:900px;display:block;margin:0 auto;background:#fff}
@@ -56,7 +59,7 @@ summary{cursor:pointer;color:var(--acc);font-size:14.5px;font-weight:700}
 <body>
 <div class="wrap">
 <h1>🧬 أسئلة الأحياء الصعبة</h1>
-<p class="lead">شلت الملغي اللي متأكد منه (الضغط الجذري والممرات، من درس النقل). اللي عليه ❓ مو متأكد منه، شيّكه بالكتاب. كل سؤال يا على هالدروس بفاينلات الفترة الأولى من ٢٠١٧ لين ٢٠٢٦ (٩ امتحانات، ما في ٢٠٢١). جنب كل سؤال السنين اللي يا فيها، و🔥 يعني يا ٣ مرات وأكثر، و💀 يعني صعب حسب تقديري، وتحته ليش. اضغط «الجواب» بعد ما تجاوب بنفسك.</p>
+<p class="lead">▶️ جنب كل سؤال زر يفتح زبدة UULA بحسابك. أول مرة اضغط «📌 حدد الدقيقة»، الصق رابط الفيديو واكتب الدقيقة، والمرة الياية يوديك عليها على طول (تنحفظ بهالمتصفح بس). شلت الملغي اللي متأكد منه (الضغط الجذري والممرات، من درس النقل). اللي عليه ❓ مو متأكد منه، شيّكه بالكتاب. كل سؤال يا على هالدروس بفاينلات الفترة الأولى من ٢٠١٧ لين ٢٠٢٦ (٩ امتحانات، ما في ٢٠٢١). جنب كل سؤال السنين اللي يا فيها، و🔥 يعني يا ٣ مرات وأكثر، و💀 يعني صعب حسب تقديري، وتحته ليش. اضغط «الجواب» بعد ما تجاوب بنفسك.</p>
 <div class="warn">⚠️ <b>نسبة ٠٪ ما أقدر أضمنها.</b> هذي كل الأسئلة اللي لقيتها بنص الأوراق (قريتها بالـ OCR، فممكن فاتني سؤال أو سنة). الامتحان ممكن يييب فكرة من الكتاب ما يات قبل. اللي أقدر أقوله: إذا فاهم كل سؤال هني وتعرف ليش جوابه جذي، فأغلب اللي بيي بالفاينل على هالدروس بتعرفه.</div>
 <div class="tabs" id="tabs"></div>
 <div class="opts"><label><input type="checkbox" id="fHard"> 💀 الصعب بس</label><label><input type="checkbox" id="fHot"> 🔥 المتكرر بس</label><label><input type="checkbox" id="fOpen"> 👀 افتح كل الأجوبة</label></div>
@@ -123,9 +126,25 @@ function draw(){
  l.q.forEach((x,i)=>{if(H&&!x[3])return;if(T&&x[2].length<3)return;
   if(x[0]!==sec){sec=x[0];h+=`<div class="sec">${sec}</div>`;}
   const n=x[2].length;
-  h+=`<div class="card"><div class="q">${x[1]}</div><div class="tags">${n>=3?`<span class="t hot">🔥 ${ar(n)} مرات</span>`:`<span class="t">${n==2?'مرتين':'مرة'}</span>`}<span class="t">${x[2].map(ar).join('، ')}</span>${x[3]?'<span class="t hard">💀 صعب</span>':''}${mg(i)==1?'<span class="t old">❓ يمكن ملغي، شيّك</span>':''}</div>${M[l.k+i]?`<div class="mlg">❓ ${M[l.k+i][1]}</div>`:''}<div style="display:none"></div>${x[3]&&x[4]?`<div class="why">💀 ${x[4]}</div>`:''}${(()=>{const e=E[l.k+i];if(!e)return'';return `<div class="ez"><b>🟢 بالسهل:</b> ${e[0]}</div>`+(e[1].length?`<div class="hf"><b>🔴 جذي يا بالامتحان (الصيغة الصعبة):</b>${e[1].map(t=>`<div>• ${t}</div>`).join('')}</div>`:'')})()}<div class="pg"><span>📸 صورة السؤال من ورقة:</span>${x[2].map(y=>`<button data-k="${l.k}${i}-${y}">${ar(y)}</button>`).join('')}</div><div class="cw"></div><details${O?' open':''}><summary>الجواب</summary><div class="a">${x[5]}${x[6]?`<div style="font-size:13.5px;color:#92400e;margin-top:3px">⚠️ ${x[6]}</div>`:''}</div></details></div>`;});
+  h+=`<div class="card"><div class="q">${x[1]}</div><div class="tags">${n>=3?`<span class="t hot">🔥 ${ar(n)} مرات</span>`:`<span class="t">${n==2?'مرتين':'مرة'}</span>`}<span class="t">${x[2].map(ar).join('، ')}</span>${x[3]?'<span class="t hard">💀 صعب</span>':''}${mg(i)==1?'<span class="t old">❓ يمكن ملغي، شيّك</span>':''}</div>${M[l.k+i]?`<div class="mlg">❓ ${M[l.k+i][1]}</div>`:''}<div style="display:none"></div>${x[3]&&x[4]?`<div class="why">💀 ${x[4]}</div>`:''}${(()=>{const e=E[l.k+i];if(!e)return'';return `<div class="ez"><b>🟢 بالسهل:</b> ${e[0]}</div>`+(e[1].length?`<div class="hf"><b>🔴 جذي يا بالامتحان (الصيغة الصعبة):</b>${e[1].map(t=>`<div>• ${t}</div>`).join('')}</div>`:'')})()}${ubtn(l.k+i)}<div class="pg"><span>📸 صورة السؤال من ورقة:</span>${x[2].map(y=>`<button data-k="${l.k}${i}-${y}">${ar(y)}</button>`).join('')}</div><div class="cw"></div><details${O?' open':''}><summary>الجواب</summary><div class="a">${x[5]}${x[6]?`<div style="font-size:13.5px;color:#92400e;margin-top:3px">⚠️ ${x[6]}</div>`:''}</div></details></div>`;});
  document.getElementById('list').innerHTML=h||'<div class="card">ما في أسئلة بهالفلتر.</div>';
 }
+
+const UV={A:['15713','30834','زبدة تركيب النباتات'],B:['15714','30856','زبدة التغذية في النباتات'],C:['15714','30856','زبدة التغذية في النباتات']};
+const ub=(l,v)=>`https://www.uula.com/kw/courses/22/biology/lessons/${l}/videos/${v}?termId=34`;
+let US={};try{US=JSON.parse(localStorage.getItem('bio_uula')||'{}')}catch(e){}
+const usave=()=>{try{localStorage.setItem('bio_uula',JSON.stringify(US))}catch(e){}};
+const tsec=t=>{t=String(t||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!t)return 0;const p=t.split(/[:.،,]/).map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)};
+const tfmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function uurl(k){const c=US[k];if(c){const u=new URL(c.u);if(c.t)u.searchParams.set('timestamp',c.t);return u.href}const v=UV[k[0]];return ub(v[0],v[1])}
+function ubtn(k){const c=US[k];return `<div class="uu"><a class="ug" href="${uurl(k)}" target="_blank" rel="noopener">▶️ ${c?`الشرح بـUULA (دقيقة ${tfmt(c.t||0)})`:'افتح زبدة UULA'}</a><button class="up" data-u="${k}">${c?'✏️ غيّر':'📌 حدد الدقيقة'}</button></div>`}
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.up');if(!b)return;const k=b.dataset.u,c=US[k]||{};
+ const u=prompt('الصق رابط فيديو UULA اللي فيه شرح هالجزئية (من المتصفح وانت فاتحه):',c.u||uurl(k).split('&timestamp')[0]);if(u===null)return;
+ if(!u.trim()){delete US[k];usave();draw();return}
+ if(!/^https:\/\/(www\.)?uula\.com\//.test(u.trim())){alert('لازم يكون رابط من uula.com');return}
+ let t0=new URL(u.trim()).searchParams.get('timestamp');
+ const t=prompt('الشرح يبدا من أي دقيقة؟ اكتبها مثل 3:20',t0?tfmt(+t0):(c.t?tfmt(c.t):''));if(t===null)return;const x=tsec(t);if(isNaN(x)){alert('اكتب الوقت مثل 3:20');return}
+ const uu=new URL(u.trim());uu.searchParams.delete('timestamp');US[k]={u:uu.href,t:x};usave();draw();});
 draw();
 
 document.getElementById('list').addEventListener('click',e=>{
