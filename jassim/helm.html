@@ -494,6 +494,7 @@ html.lite .breath{animation:none}
 .xlk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.xlk a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.xlk b{display:block;font-size:15px}.xlk small{color:var(--dim);font-size:12px}
 .xlk1{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--acc);color:#fff;border-radius:12px;padding:10px;margin:8px 0}
 .qdone{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:var(--ok,#16a34a);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}.qdone small{opacity:.85;margin-inline-start:4px}.qfr{position:fixed;left:0;right:0;width:100%;border:0;background:var(--bg);z-index:5}
+.uu{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.uu .ug{background:#7c3aed;color:#fff;text-decoration:none;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}.uu .up{font:inherit;font-size:13px;border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:10px;padding:4px 10px;cursor:pointer}
 </style>
 
 <style>.splash .hgb{color:#f6a98d;font-weight:800;letter-spacing:.5px;margin-bottom:12px;font-size:1.15rem}.fcr,.fobi .fcr{}</style></head><body><header class="site" id="hdr"></header>
@@ -2536,6 +2537,25 @@ window.__L=L;window.__plain=plain;
 /* ---------- views ---------- */
 const app=$('#app'),nav=$('#nav');
 const setH=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}};
+/* ===== UULA: زر يفتح شرح الجزئية بزبدة UULA على الثانية (الفيديو يبقى عندهم بحساب الطالب) ===== */
+const UUB=SUBJ==='bio'?[['15713','30834','زبدة تركيب النباتات'],['15713','30834','زبدة تركيب النباتات'],['15714','30856','زبدة التغذية في النباتات'],['15714','30856','زبدة التغذية في النباتات'],['15716','30930','زبدة مبادئ علم الوراثة'],['15715','31061','زبدة الأنماط الوراثية'],['15718','30955','زبدة الارتباط والعبور']]:[];
+const uuBase=i=>UUB[i]?`https://www.uula.com/kw/courses/22/biology/lessons/${UUB[i][0]}/videos/${UUB[i][1]}?termId=34`:'';
+function uuGet(){try{return JSON.parse(localStorage.getItem('jsm_uula')||'{}')}catch(e){return{}}}
+function uuSet(o){try{localStorage.setItem('jsm_uula',JSON.stringify(o))}catch(e){}}
+const uuSec=t=>{t=String(t||'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!t)return 0;const p=t.split(/[:.،,]/).map(Number);return p.some(isNaN)?NaN:p.reduce((a,b)=>a*60+b,0)};
+const uuFmt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');
+function uuURL(i,k){const c=uuGet()[SUBJ+':'+i+':'+k];if(c){try{const u=new URL(c.u);if(c.t)u.searchParams.set('timestamp',c.t);return u.href}catch(e){}}return uuBase(i)}
+function uuHTML(i,k){const c=uuGet()[SUBJ+':'+i+':'+k],u=uuURL(i,k);
+ return `<div class="uu">${u?`<a class="ug" href="${u}" target="_blank" rel="noopener">▶️ ${c?`شرحها بـUULA (دقيقة ${uuFmt(c.t||0)})`:'افتح الزبدة بـUULA'}</a>`:''}<button class="up" id="uup">${c?'✏️ غيّر الدقيقة':'📌 حدد دقيقة شرحها'}</button></div>`}
+function bindUU(i,k){const b=document.getElementById('uup');if(!b)return;b.onclick=()=>{const key=SUBJ+':'+i+':'+k,o=uuGet(),c=o[key]||{};
+ const u=prompt('الصق رابط فيديو UULA اللي يشرح هالجزئية (انسخه من المتصفح وانت فاتحه):',c.u||uuBase(i));if(u===null)return;
+ if(!u.trim()){delete o[key];uuSet(o);lesson(i,k);return}
+ let uu;try{uu=new URL(u.trim())}catch(e){alert('الرابط مو صحيح');return}
+ if(!/(^|\.)uula\.com$/.test(uu.hostname)){alert('لازم يكون رابط من uula.com');return}
+ const t0=uu.searchParams.get('timestamp');
+ const t=prompt('الشرح يبدا من أي دقيقة؟ اكتبها مثل 3:20',t0?uuFmt(+t0):(c.t?uuFmt(c.t):''));if(t===null)return;
+ const x=uuSec(t);if(isNaN(x)){alert('اكتب الوقت مثل 3:20');return}
+ uu.searchParams.delete('timestamp');o[key]={u:uu.href,t:x};uuSet(o);lesson(i,k);};}
 function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){if(hasM(SUBJ,'fey')&&!feyDone(i)){feyPage(i);return;}quiz(i);return;}trackSeen('l',i);
  setH('l'+(i+1));store['p'+i]=Math.max(store['p'+i]||0,(k+1)/(l.slides.length+1));store.last={i,k};save();
  const s=l.slides[k];
@@ -2544,11 +2564,12 @@ function lesson(i,k){stopSay();const l=L[i];if(k>=l.slides.length){if(hasM(SUBJ,
  ${s.b?`<div class="book"><small>${s.bt||'التعريف (احفظه)'}</small><span>${s.b}</span></div>`:''}
  ${s.k?`<ul class="keys">${s.k.map((x,j)=>`<li style="animation-delay:${.15+j*.18}s">${x}</li>`).join('')}</ul>`:''}
  ${s.tip?`<div class="tip">${s.tip}</div>`:''}
+ ${uuHTML(i,k)}
  ${s.lab?`<button class="tryit" id="ty">🧪 جرّبها بنفسك في المختبر ←</button>`:''}
  <div class="aiact" id="aiact" hidden><button data-a="re">✨ ما فهمت، اشرحها بطريقة ثانية</button><button data-a="ex">✨ أسئلة متوقعة</button><button data-a="q">✨ اسأل المعلم</button></div><div class="aiout" id="aiout" hidden></div>
  ${hqCard(i,k,s)}${prHTML(s)}</div>`;
  $('#hm').onclick=home;markNav('lessons');bindHQ(i,k,s);if(s.lab)$('#ty').onclick=()=>lab(s.lab);slideHook(i,k,s);
- bindPR(s);bindImg();bindCalc(s);
+ bindPR(s);bindImg();bindCalc(s);bindUU(i,k);
  nav.hidden=false;nav.innerHTML=`<button id="pv">السابق</button>${HAS_AUDIO?'<button class="spk" id="sp">🔊 اسمع</button>':''}<span>${k+1} / ${l.slides.length}</span><button class="go" id="nx">${k===l.slides.length-1?'الاختبار':'التالي'}</button>`;
  $('#pv').onclick=()=>k>0?lesson(i,k-1):home();$('#nx').onclick=()=>lesson(i,k+1);
  if(HAS_AUDIO)$('#sp').onclick=e=>play(`${AP}l${i}s${k}.mp3`,e.currentTarget);
