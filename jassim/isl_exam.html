@@ -120,6 +120,13 @@ a.sex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
 .fcst{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--dim);margin:4px 0;flex-wrap:wrap;gap:6px}
 .fcst button{font:inherit;font-size:13px;border:1px solid #9bb3a7;background:#fff;border-radius:99px;padding:0 10px;cursor:pointer}
 .fcst button.on{background:var(--line);color:#fff}
+.ft{margin:8px 0 10px;text-align:center}
+.fp{display:inline-block;background:var(--c);color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:1px 14px;position:relative}
+.fp:after{content:'';position:absolute;left:50%;bottom:-10px;width:2px;height:10px;background:var(--c)}
+.fk{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 6px;margin-top:10px;padding-top:10px;border-top:2px solid var(--c);border-radius:6px 6px 0 0}
+.fk span{position:relative;background:#fff;border:1.5px solid var(--c);border-radius:8px;padding:0 8px;font-size:13.5px;line-height:1.6;max-width:100%}
+.fr{font-size:13.5px;margin-top:6px;text-align:right;background:#f8fbf9;border-radius:6px;padding:2px 8px}
+.fk span:before{content:'';position:absolute;left:50%;top:-12px;width:2px;height:10px;background:var(--c)}
 @media print{.lsel,#FC,#MM,.tabs,.chips,.opts,.snav,.spager,.lead,a.sex,#S,#Q,#H{display:none}.spage{display:block!important;box-shadow:none;break-after:page}body{background:#fff}}
 </style>
 </head>
@@ -422,13 +429,24 @@ const leaf=x=>{if(typeof x==='object'&&x.h)return ['📿 حديث','<div class="
  if(m)return [(/sq">علل/.test(h)?'علّل: ':'')+m[1].replace(/:$/,''),h];
  const t=strip(h);m=/^([^:]{2,30}):/.exec(t);if(m)return [m[1],h];
  const w=t.split(' ');return [w.slice(0,6).join(' ')+(w.length>6?'…':''),h];};
+const splitKids=h=>{if(/sq">علل/.test(h))return null;let m=/^\s*<b>([^<]{2,40}?)<\/b>\s*:?\s*([\s\S]+)$/.exec(h),lab,t;
+ if(m){lab=m[1];t=strip(m[2]);}else{const s2=strip(h),mm=/^([^:]{2,30}):\s*(.+)$/.exec(s2);if(!mm)return null;lab=mm[1];t=mm[2];}
+ if(/^(التعريف|علل|علّل)/.test(lab.trim()))return null;
+ let rest='';const cut=t.search(/\.\s+(?=[^.]{2,25}:)/);if(cut>0){rest=t.slice(cut+1).trim();t=t.slice(0,cut);}
+ t=t.replace(/[.]\s*$/,'');
+ const sp=(str,re)=>{const out=[];let d=0,cur='';for(let i=0;i<str.length;i++){const c=str[i];if('(«﴿'.includes(c))d++;if(')»﴾'.includes(c))d--;
+  if(d<=0){const mm=re.exec(str.slice(i));if(mm&&mm.index===0){out.push(cur);cur='';i+=mm[0].length-1;continue;}}cur+=c;}out.push(cur);return out;};
+ let parts;if(/[١٢٣٤٥1-5]\)/.test(t))parts=t.split(/\s*[١٢٣٤٥٦٧٨٩1-9]\)\s*/).filter(Boolean);
+ else if(t.includes('،'))parts=sp(t,/^،\s*/);else if(t.includes(' / '))parts=sp(t,/^\s*\/\s*/);else return null;
+ parts=parts.map((x,i)=>{x=x.trim().replace(/[.،]$/,'');if(i>0&&/^و\S{2,}/.test(x)&&!/^(وسائل|وحدة|وصيا?|وطن|وقت|وجه|وزن|وعد|ولد|وقف|ودود|ولود|ومن)(\s|$)/.test(x))x=x.slice(1);return x;}).filter(x=>x.length>1);
+ if(parts.length<2||parts.length>9||parts.some(x=>x.length>48||/[«»]/.test(x)))return null;return {k:parts,r:rest};};
 const sel=(id,key,cb)=>{const el=document.getElementById(id);let cur=LS(key)||STAR;
  const draw=()=>{el.innerHTML=LO.map(l=>`<button data-l="${l}" class="${l===cur?'on':''} ${l===STAR?'star':''}">${l===STAR?'⭐ ':''}${SN[+l]}</button>`).join('');};
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.l;LS(key,cur);draw();cb(cur);};draw();cb(cur);};
 /* mind map */
 sel('mm_l','isl_mm',l=>{const pg=LP[l];let h=`<div class="mm"><div class="mmroot">${LN[l]}</div>`;let ci=0;
  pg.forEach(pi=>{const [pt,boxes]=window.__P[pi];if(pg.length>1)h+=`<div class="mmsub"><span>${pt.replace(/^[^:]+:\s*/,'')}</span></div>`;
-  h+='<div class="mmg">'+boxes.map(b=>{const c=COL[ci++%COL.length];return `<div class="mmb" style="--c:${c}"><h4>${b[0]}${b[1]?`<small>📅 ${b[1]}</small>`:''}</h4>`+b[2].map(x=>{const [t,full]=leaf(x);return `<details><summary>${t}</summary><div>${typeof x==='object'?full:x}</div></details>`;}).join('')+'</div>';}).join('')+'</div>';});
+  h+='<div class="mmg">'+boxes.map(b=>{const c=COL[ci++%COL.length];return `<div class="mmb" style="--c:${c}"><h4>${b[0]}${b[1]?`<small>📅 ${b[1]}</small>`:''}</h4>`+b[2].map(x=>{const [t,full]=leaf(x);const kids=typeof x==='string'?splitKids(x):null;if(kids)return `<div class="ft"><div class="fp">${t}</div><div class="fk">${kids.k.map(k=>`<span>${k}</span>`).join('')}</div>${kids.r?`<div class="fr">${kids.r}</div>`:''}</div>`;return `<details><summary>${t}</summary><div>${typeof x==='object'?full:x}</div></details>`;}).join('')+'</div>';}).join('')+'</div>';});
  h+='<p class="src">اضغط على أي فرع عشان يفتح لك الشرح كامل. كل الكلام من الملخص (مذكرة علا ٢٦/٢٧).</p></div>';document.getElementById('mm_v').innerHTML=h;});
 /* flashcards */
 const first=a=>String(a).split('|')[0];
