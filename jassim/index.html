@@ -495,7 +495,7 @@ html.lite .breath{animation:none}
 .xlk1{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--acc);color:#fff;border-radius:12px;padding:10px;margin:8px 0}
 .qdone{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 16px;background:var(--ok,#16a34a);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}.qdone small{opacity:.85;margin-inline-start:4px}.qfr{position:fixed;left:0;right:0;width:100%;border:0;background:var(--bg);z-index:5}
 .uu{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.uu .ug{background:#7c3aed;color:#fff;text-decoration:none;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}.uu .up{font:inherit;font-size:13px;border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:10px;padding:4px 10px;cursor:pointer}
-</style>
+.pimg.bf{background:transparent}.pimg.bf img{mix-blend-mode:multiply;filter:brightness(1.07) contrast(1.15)}[data-theme="dark"] .pimg.bf img{filter:invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);mix-blend-mode:screen}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pimg.bf img{filter:invert(1) hue-rotate(180deg) brightness(1.1) contrast(1.1);mix-blend-mode:screen}}</style>
 
 </head><body><header class="site" id="hdr"></header>
 <div class="wrap" id="app"></div>
@@ -6081,7 +6081,7 @@ function bindCalc(s){const C=s.calc;if(!C)return;const box=app.querySelector('.c
   const sub=/Math/.test(C.f)?'':C.f.replace(/[A-Za-z][A-Za-z0-9]*/g,k=>k in vals?vals[k]:k).replace(/\*/g,' × ').replace(/\//g,' ÷ ');
   $('#cout').innerHTML=`${C.o} = ${sub?sub+' = ':''}<b>${fmt(ev(C.f))} ${C.u}</b>`;if(C.x)$('#cx').innerHTML=`${C.xl}: <b dir="ltr">${fmt(ev(C.x))}</b>`;};
  ins.forEach(i=>i.oninput=()=>{upd();if(++moved===8)addXP(2,'جربت بنفسك');});upd();}
-function imgHTML(s){if(!s.img)return '';return [].concat(s.img).map(m=>`<figure class="pimg" data-src="${m.src}"><div class="crop" style="aspect-ratio:${(1/(imgR*m.h)).toFixed(3)}"><img src="${m.src}" loading="lazy" alt="" style="margin-top:-${(m.y*imgR*100).toFixed(2)}%" onerror="this.closest('figure').remove()"></div><figcaption>${m.c||'📄 من مذكرتك'} · اضغط للتكبير 🔍</figcaption></figure>`).join('');}
+function imgHTML(s){if(!s.img)return '';return [].concat(s.img).map(m=>`<figure class="pimg${/bio_fig|bio_q/.test(m.src)?' bf':''}" data-src="${m.src}"><div class="crop" style="aspect-ratio:${(1/(imgR*m.h)).toFixed(3)}"><img src="${m.src}" loading="lazy" alt="" style="margin-top:-${(m.y*imgR*100).toFixed(2)}%" onerror="this.closest('figure').remove()"></div><figcaption>${m.c||'📄 من مذكرتك'} · اضغط للتكبير 🔍</figcaption></figure>`).join('');}
 function bindImg(){app.querySelectorAll('.pimg').forEach(f=>f.onclick=()=>{const d=document.createElement('div');d.className='zoom';d.innerHTML=`<img src="${f.dataset.src}"><button>✕ سكّر</button>`;d.onclick=()=>d.remove();document.body.appendChild(d);});}
 function prHTML(s){const P=s.pr||s.q;if(!P)return '';return `<div class="check turn"><b>🎯 ${s.pr?'دورك تحل (مثل اللي فوق)':'دورك تجاوب'}</b><p>${P.q}</p><div class="opts">${P.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="why" id="cw"></div></div>`;}
 function bindPR(s){const P=s.pr||s.q;if(!P)return;let tries=0;const all=[...app.querySelectorAll('.check .opt')];const cw=$('#cw');
