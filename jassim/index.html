@@ -2629,7 +2629,7 @@ function md(t){const e=esc(t);const lines=e.split('\n');let h='',inT=false,inL=f
   if(/^#{1,4}\s/.test(s)){h+='<h4>'+inl(s.replace(/^#+\s/,''))+'</h4>';continue;}
   if(s)h+='<p>'+inl(s)+'</p>';}
  if(inT)h+='</table></div>';if(inL)h+='</ul>';return h;}
-const aiErr=e=>({not_granted:'ما سمحت للصفحة تستخدم Claude. تقدر تفعّلها من صلاحيات الصفحة.',rate_limited:'وايد طلبات ورا بعض، انتظر شوي وجرب مرة ثانية.',session_expired:'سجّل دخول مرة ثانية.',refused:'ما قدرت أجاوب على هذا، جرّب تصيغه بطريقة ثانية.',prompt_too_large:'الكلام طويل وايد، اختصره.'}[e&&e.code]||'صار خطأ بالاتصال، جرّب مرة ثانية.');
+const aiErr=e=>({not_granted:'ما سمحت للصفحة تستخدم Claude. تقدر تفعّلها من صلاحيات الصفحة.',rate_limited:'وايد طلبات ورا بعض، انتظر شوي وجرب مرة ثانية.',session_expired:'سجّل دخول مرة ثانية.',refused:'ما قدرت أجاوب على هذا، جرّب تصيغه بطريقة ثانية.',prompt_too_large:'الكلام طويل وايد، اختصره.',timeout:'الذكاء تأخر وايد وما رد.',bad_key:'مفتاح الذكاء غلط أو انتهى. غيّره من الإعدادات ⚙️.'}[e&&e.code]||'صار خطأ بالاتصال، جرّب مرة ثانية.');
 function aiOffBox(){return `<div class="aioff"><b>✨ شغّل المعلم الذكي هني</b><p>حط مفتاح Gemini المجاني من ⚙️ الإعدادات ويشتغل على هالرابط. <button class="ghost2" onclick="document.getElementById('stg').click()">⚙️ افتح الإعدادات</button><br>أو افتح نسخة Claude من الموقع وبتشتغل كل ميزات الذكاء: المعلم، تصحيح علّل، توليد أسئلة، وتصوير السؤال.</p><a class="big" href="${ART}" target="_blank" rel="noopener">افتح نسخة Claude ←</a></div>`;}
 
 /* ---------- header ---------- */
@@ -6033,12 +6033,28 @@ function keyAI(){const call=async(input,opt={})=>{const k=AIK();const turns=toTu
     let text='';for await(const ev of st){if(ev.type==='content_block_delta'&&ev.delta.type==='text_delta'){text+=ev.delta.text;opt.onText&&opt.onText({text,delta:ev.delta.text});}}
     const fin=await st.finalMessage();if(fin.stop_reason==='refusal')throw {code:'refused'};if(!text)throw {code:'empty_completion'};return {text,truncated:fin.stop_reason==='max_tokens'};}
    const contents=turns.map((m,i)=>({role:m.role==='assistant'?'model':'user',parts:[...(i===turns.length-1&&imgs.length?imgs.map(x=>({inline_data:{mime_type:x.type,data:x.data}})):[]),{text:m.content}]}));
-   const m0=(!k.model||/gemini-2/.test(k.model))?'gemini-3.5-flash':k.model;let r,j;
-   for(const m of [m0,'gemini-3.5-flash-lite',m0,'gemini-3.5-flash-lite']){r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k.key},body:JSON.stringify({contents}),signal:opt.signal});
-    j=await r.json().catch(()=>({}));if(r.ok||![429,500,503,504,404].includes(r.status))break;await new Promise(z=>setTimeout(z,1200));}if(!r.ok)throw {code:r.status===429?'rate_limited':r.status===400||r.status===403?'bad_key':'upstream_error',message:j.error&&j.error.message};
+   const quick=opt.modelTier==='quick';const bad=rd('jai_bad');const good=rd('jai_good');
+   const FL=['gemini-flash-latest','gemini-3.5-flash','gemini-3-flash-preview','gemini-2.5-flash'],LT=['gemini-flash-lite-latest','gemini-3.5-flash-lite','gemini-2.5-flash-lite'];
+   let chain=[...new Set((quick?[good.lite,...LT,good.main,k.model,...FL]:[good.main,k.model,...FL,...LT]).filter(x=>x&&!bad[x]))];if(!chain.length){wr('jai_bad',{});chain=quick?[...LT,...FL]:[...FL,...LT];}
+   const CF=m=>/2\.5/.test(m)?[{thinkingBudget:0},null]:[{thinkingLevel:'low'},{thinkingBudget:0},null];
+   let r=null,j={},used=null,t0=Date.now();const lim=quick?14000:60000;
+   outer:for(const m of chain){if(Date.now()-t0>lim)break;for(const tc of CF(m)){for(let tries=0;tries<2;tries++){
+     const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),quick?10000:45000);const kill=()=>ac.abort();opt.signal&&opt.signal.addEventListener('abort',kill);
+     const gc={...(tc?{thinkingConfig:tc}:{}),...(opt.json?{responseMimeType:'application/json'}:{})};
+     try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k.key},body:JSON.stringify({contents,...(Object.keys(gc).length?{generationConfig:gc}:{})}),signal:ac.signal});j=await r.json().catch(()=>({}));}
+     catch(e){r=null;j={};if(opt.signal&&opt.signal.aborted)throw {code:'cancelled'};}finally{clearTimeout(tm);opt.signal&&opt.signal.removeEventListener('abort',kill);}
+     if(r&&r.ok){used=m;break outer;}
+     if(!r){continue outer;}
+     if(r.status===404){bad[m]=1;wr('jai_bad',bad);continue outer;}
+     if(r.status===400&&tc&&/think/i.test(JSON.stringify(j)))break;
+     if(r.status===400||r.status===403||r.status===401)break outer;
+     if([429,500,503,504].includes(r.status)&&tries===0){await new Promise(z=>setTimeout(z,r.status===429?1500:800));continue;}
+     continue outer;}}}
+   if(!r||!r.ok)throw {code:!r?'timeout':r.status===429?'rate_limited':r.status===400||r.status===403||r.status===401?'bad_key':'upstream_error',message:j&&j.error&&j.error.message};
+   if(used){if(LT.includes(used))good.lite=used;else good.main=used;wr('jai_good',good);}
    const text=((j.candidates||[])[0]||{}).content?.parts?.map(p=>p.text||'').join('')||'';if(!text)throw {code:'empty_completion'};opt.onText&&opt.onText({text,delta:text});return {text,truncated:false};}
   catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};if(e&&e.code)throw e;const st=e&&e.status;throw {code:st===401||st===403?'bad_key':st===429?'rate_limited':'upstream_error',message:String(e&&e.message||e)};}};
- call.json=async(input,opt={})=>{const r=await call((typeof input==='string'?input:input.map(m=>m.content).join('\n'))+'\n\nرد فقط بـ JSON صالح بدون أي كلام ثاني.',opt);const t=r.text;const m=t.match(/```(?:json)?\s*([\s\S]*?)```/);const s=m?m[1]:t.slice(Math.min(...['{','['].map(c=>t.indexOf(c)).filter(x=>x>=0)),Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'))+1);try{return JSON.parse(s);}catch(e){throw {code:'invalid_json',text:t};}};
+ call.json=async(input,opt={})=>{const r=await call((typeof input==='string'?input:input.map(m=>m.content).join('\n'))+'\n\nرد فقط بـ JSON صالح بدون أي كلام ثاني.',{...opt,json:1});const t=r.text;const m=t.match(/```(?:json)?\s*([\s\S]*?)```/);const s=m?m[1]:t.slice(Math.min(...['{','['].map(c=>t.indexOf(c)).filter(x=>x>=0)),Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'))+1);try{return JSON.parse(s);}catch(e){throw {code:'invalid_json',text:t};}};
  call.limits=async()=>({images:{maxCount:1}});return call;}
 function aiKeyBox(){const k=AIK();return `<div class="sbox"><b>✨ الذكاء الاصطناعي على الرابط العادي</b><small>حط مفتاحك مرة وحدة ويشتغل المعلم والتصحيح وشرح الأخطاء هني. المفتاح ينحفظ على جهازك بس.</small>
  <div class="row"><select id="kp"><option value="gemini" ${k.prov!=='claude'?'selected':''}>Gemini (مجاني)</option><option value="claude" ${k.prov==='claude'?'selected':''}>Claude (مدفوع)</option></select><select id="km"></select></div>
@@ -6321,7 +6337,7 @@ function runQuiz(Q,o){stopSay();markNav(o.nav||'');setH(o.hash||'');let n=0,sc=0
     try{const r=await AI.json(`أنت مصحح ${SUBN} للصف الحادي عشر بالكويت. صحح جواب الطالب مقارنة بالإجابة النموذجية. اقبل المعنى حتى لو الصياغة مختلفة.\nالسؤال: ${q.q}\nالإجابة النموذجية: ${q.a}\nجواب الطالب: ${v}\nرد فقط بـ JSON بهالشكل: {"score":2,"verdict":"صح","feedback":"..."} حيث score: 2 كامل، 1 ناقص، 0 غلط. feedback جملتين بالكويتي: وش صح ووش ناقص بالضبط.`,{modelTier:'quick',cache:false});
      const s=Math.max(0,Math.min(2,+r.score||0));const m=q.m||1;g.innerHTML=`<div class="aibox g${s}"><b>${s===2?'✅ صح':s===1?'🟡 ناقص':'❌ غلط'}</b><p>${esc(String(r.feedback||''))}</p><p><b>النموذجية:</b> ${esc(q.a)}</p></div>`;
      record(q,m*s/2,v);if(s===2)addXP(8,'جواب علّل');$('#sh').remove();$('#gr').remove();next();}
-    catch(e){g.innerHTML=`<p class="why">${aiErr(e)}</p>`;$('#gr').disabled=false;}};}
+    catch(e){if(e&&e.code==='cancelled'){$('#gr').disabled=false;return;}const r=smartGrade(v,q.a);g.innerHTML=`<p class="why">⚠️ ${aiErr(e)} صححته لك تصحيح تقريبي بدون ذكاء:</p>`+r.html;const m=q.m||1;record(q,m*r.s/2,v);if(r.s===2)addXP(8,'جواب علّل');$('#sh')&&$('#sh').remove();$('#gr')&&$('#gr').remove();next();}};}
   window.scrollTo(0,0);}
  draw();}
 
