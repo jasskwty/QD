@@ -127,21 +127,54 @@ a.sex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
 .fk span{position:relative;background:#fff;border:1.5px solid var(--c);border-radius:8px;padding:0 8px;font-size:13.5px;line-height:1.6;max-width:100%}
 .fr{font-size:13.5px;margin-top:6px;text-align:right;background:#f8fbf9;border-radius:6px;padding:2px 8px}
 .fk span:before{content:'';position:absolute;left:50%;top:-12px;width:2px;height:10px;background:var(--c)}
-@media print{.lsel,#FC,#MM,.tabs,.chips,.opts,.snav,.spager,.lead,a.sex,#S,#Q,#H{display:none}.spage{display:block!important;box-shadow:none;break-after:page}body{background:#fff}}
+@media print{.lsel,#FC,#MM,#G,.tabs,.chips,.opts,.snav,.spager,.lead,a.sex,#S,#Q,#H{display:none}.spage{display:block!important;box-shadow:none;break-after:page}body{background:#fff}}
+.gmenu h3{margin:14px 0 6px;font-size:16px}
+.gnote{font-size:15px;line-height:1.8;color:var(--dim);margin:4px 0 8px}
+.gpages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.gpages button{font:inherit;text-align:right;border:1.5px solid #9bb3a7;background:#fff;border-radius:10px;padding:4px 10px;cursor:pointer;line-height:1.5}
+.gpages button small{display:block;font-size:12.5px;color:var(--dim)}
+.gpages button.dn{background:#f0fdf4;border-color:#86efac}
+.gpages button.on{background:var(--acc);border-color:var(--acc);color:#fff}.gpages button.on small{color:#e3f1ea}
+.gsec{display:flex;gap:6px}.gsec button{flex:1;font:inherit;font-size:15px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px;cursor:pointer}
+.gsec button.on{background:var(--line);color:#fff}
+.ghd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px;margin-top:6px}
+.ghd span{font-family:system-ui,sans-serif;font-weight:700;color:#b45309;white-space:nowrap}
+.gdots{display:flex;gap:5px;margin:6px 0}.gdots i{flex:1;height:7px;border-radius:9px;background:#cfdcd5}
+.gdots i.d{background:var(--ok)}.gdots i.c{background:#f59e0b}.gdots i.f{background:#7c3aed;flex:.6}
+.gtimer{position:sticky;top:58px;z-index:4;background:var(--bg);padding:4px 0 8px}
+.gt{text-align:center;font-family:system-ui,sans-serif;font-size:40px;font-weight:800;color:var(--line);line-height:1.2}
+.gt.low{color:var(--bad);animation:gp 1s infinite}@keyframes gp{50%{transform:scale(1.08)}}
+.gbar{height:9px;border-radius:9px;background:#cfdcd5;overflow:hidden;margin:4px 0 8px}.gbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,var(--ok));border-radius:9px;transition:width .25s linear}
+.gbtn{display:flex;gap:8px}.gbtn button{flex:1;font:inherit;font-weight:700;font-size:16px;border:1.5px solid var(--line);background:#fff;color:var(--line);border-radius:10px;padding:6px;cursor:pointer}
+.gbtn button.ok{background:var(--line);color:#fde68a;flex:2}
+.gttl{margin:6px 0 0;font-size:17px;color:var(--acc)}
+.gstudy{margin-top:6px}
+.gre{border:1px solid #fca5a5;background:#fff7f7;border-radius:10px;padding:6px 12px;margin:8px 0}
+.gq1{font-size:15.5px}.ga1{font-weight:700;color:var(--ok);font-size:17px}
+.gsrc summary{cursor:pointer;font-weight:700;color:var(--acc);margin-top:8px}
+.gcard{padding:16px}.gtop{font-family:system-ui,sans-serif;font-size:13px;color:var(--dim)}
+.gp{font-size:19px;font-weight:700;line-height:1.9;margin:8px 0 12px}
+.go{display:flex;flex-direction:column;gap:8px}
+.go button{font:inherit;font-size:16.5px;text-align:right;line-height:1.7;border:2px solid #cfdcd5;background:#fff;border-radius:12px;padding:8px 14px;cursor:pointer}
+.go button.ok{background:#dcfce7;border-color:var(--ok);font-weight:700}.go button.no{background:#fee2e2;border-color:var(--bad);text-decoration:line-through}
+.go.dn button:not(.ok):not(.no){opacity:.55}
+.gres{text-align:center}.gres h2{color:var(--acc)}.gbig{font-size:54px;line-height:1.2}
+@media(max-width:600px){.tabs{flex-wrap:wrap}.tabs button{flex:1 0 22%}.gtimer{position:static}}
+.gwl{text-align:right;font-size:15px;line-height:1.8}.gwl li{margin:4px 0}.gwl b{color:var(--ok)}
 </style>
 </head>
 <body>
 <div class="wrap">
  <h1>🕌 زبدة الإسلامية</h1>
  <p class="lead">على نظام الامتحان الجديد: <b>مصطلح، وأكمل، وصل</b>، مع حفظ الأحاديث. كل سؤال مأخوذ من مذكرة علا ٢٠٢٦/٢٠٢٧، وجنب كل سؤال السنوات اللي جا فيها موضوعه بأوراق الامتحانات اللي بالموقع (🔥 ٣ مرات وأكثر، ⭐ مرتين، 1️⃣ مرة). السنوات طالعة من بحث بنص الأوراق، يعني تقريبية: الأكيد إن الموضوع انذكر، مو بالضرورة بنفس صيغة السؤال.</p>
- <div class="tabs"><button data-t="SUM">📄 الملخص</button><button data-t="S" class="on">📖 الزبدة</button><button data-t="Q">✍️ اختبار</button><button data-t="H">📿 الأحاديث</button><button data-t="MM">🧠 خرائط</button><button data-t="FC">🃏 بطاقات</button></div>
+ <div class="tabs"><button data-t="SUM">📄 الملخص</button><button data-t="G">🎮 لعبة</button><button data-t="S" class="on">📖 الزبدة</button><button data-t="Q">✍️ اختبار</button><button data-t="H">📿 الأحاديث</button><button data-t="MM">🧠 خرائط</button><button data-t="FC">🃏 بطاقات</button></div>
  <div class="chips" id="chips"></div>
  <div class="opts"><label><input type="checkbox" id="onlyHot"> 🔥⭐ اللي جا مرتين وأكثر بس</label></div>
 
  <div id="SUM" class="hide">
 <div class="snav" id="s_nav"></div>
 <div id="s_pages"></div>
-<div class="spager"><button id="s_prev">→ السابقة</button><button id="s_all">📜 الكل</button><button id="s_next">التالية ←</button></div>
+<div class="spager"><button id="s_prev">→ السابقة</button><button id="s_all">📜 الكل</button><button id="s_game">🎮 احفظها</button><button id="s_next">التالية ←</button></div>
  </div>
 
  <div id="S"></div>
@@ -167,6 +200,7 @@ a.sex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
  <div id="H" class="hide"></div>
  <div id="MM" class="hide"><div class="lsel" id="mm_l"></div><div id="mm_v"></div></div>
  <div id="FC" class="hide"><div class="lsel" id="fc_l"></div><div id="fc_v"></div></div>
+ <div id="G" class="hide"></div>
  <div class="bar" id="bar"><span id="prog"></span><button id="sub">صحّح ✅</button></div>
 </div>
 <script>
@@ -473,11 +507,11 @@ sel('fc_l','isl_fcl',l=>{fl=l;build();});
 });
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
- const nx=['SUM','MM','FC'].includes(b.dataset.t);document.getElementById('chips').classList.toggle('hide',nx);document.getElementById('onlyHot').closest('.opts').classList.toggle('hide',nx);
- ['SUM','S','Q','H','MM','FC'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==b.dataset.t));
+ const nx=['SUM','MM','FC','G'].includes(b.dataset.t);document.getElementById('chips').classList.toggle('hide',nx);document.getElementById('onlyHot').closest('.opts').classList.toggle('hide',nx);
+ ['SUM','S','Q','H','MM','FC','G'].forEach(id=>document.getElementById(id).classList.toggle('hide',id!==b.dataset.t));
  document.getElementById('bar').classList.toggle('on',b.dataset.t==='Q'&&!!ITEMS.length&&!!document.getElementById('pp'));LS('isl_tab',b.dataset.t);let h='#'+b.dataset.t;if(b.dataset.t==='SUM'){let n=0;try{n=+localStorage.getItem('isl_sum_p')||0;}catch(x){}h+=(n+1);}history.replaceState(null,'',h);});
 renderS();renderH();
-const t0=(location.hash.match(/^#(SUM|MM|FC|S|Q|H)/)||[])[1]||LS('isl_tab');if(t0&&t0!=='S'){const b=document.querySelector(`.tabs button[data-t="${t0}"]`);if(b)b.click();}
+const t0=(location.hash.match(/^#(SUM|MM|FC|G|S|Q|H)/)||[])[1]||LS('isl_tab');if(t0&&t0!=='S'){const b=document.querySelector(`.tabs button[data-t="${t0}"]`);if(b)b.click();}
 
 /* ===== الملخص ===== */
 (function(){
@@ -577,6 +611,140 @@ document.getElementById('s_prev').onclick=()=>show(cur-1);document.getElementByI
 document.getElementById('s_all').onclick=()=>{all=true;document.querySelectorAll('.spage').forEach(s=>s.style.display='');document.querySelectorAll('.snav button').forEach(b=>b.classList.remove('on'));};
 let st=parseInt((window.__h0.match(/^#SUM(\d+)/)||[])[1])-1;if(isNaN(st)){try{st=+localStorage.getItem('isl_sum_p')||0;}catch(e){st=0;}}show(st);
 
+})();
+</script>
+<script>
+/* ===== لعبة الحفظ: توليد الأسئلة من الملخص P ===== */
+const gStrip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function gShort(s,n=100){s=gStrip(s);const i=s.search(/\.(\s|$)/);if(i>8&&i<s.length-1)s=s.slice(0,i);if(s.length>n){const c=s.lastIndexOf('،',n);s=(c>30?s.slice(0,c):s.slice(0,n))+'…';}return s.replace(/[.:،]+$/,'').trim();}
+function gCtx(s,n=230){if(s.length<=n)return s;const k=s.indexOf('____');let a=Math.max(0,k-110),b=Math.min(s.length,k+120);return(a>0?'… ':'')+s.slice(a,b)+(b<s.length?' …':'');}
+function gGen(P,pi){const out=[];const page=P[pi];
+ const add=q=>{if(q.a&&q.a.length>1&&q.p&&gStrip(q.p).length>1)out.push(q);};
+ page[1].forEach((b,bi)=>b[2].forEach((l,li)=>{const S={bi,li};
+  if(typeof l==='string'){let h=l,m;
+   if((m=h.match(/^<span class="sq">علل<\/span>\s*([^:]{3,}?):\s*(.+)$/))){add({k:'why',p:'علّل: '+gStrip(m[1]),a:gShort(m[2]),...S});h=m[2];}
+   else if((m=h.match(/^<b>([^<]{2,40}?):?<\/b>:?\s*(.+)$/))){add({k:'def',p:gStrip(m[1]).replace(/:$/,''),a:gShort(m[2]),...S});h=m[2];}
+   else if((m=h.match(/^([^<:«﴿(]{3,34}):\s*(.+)$/))){add({k:'def',p:m[1].trim(),a:gShort(m[2]),...S});h=m[2];}
+   const sents=h.split(/(?<=\.)\s+/);
+   sents.forEach(s=>{const re=/<b>(.+?)<\/b>|«([^»]{3,140})»|﴿([^﴾]{3,140})﴾/g;let t;
+    while((t=re.exec(s))){const ty=t[1]!=null?'b':t[2]!=null?'q':'v';let a=gStrip(t[1]??t[2]??t[3]).replace(/[:،]+$/,'').trim();if(a.length<2)continue;
+     const rep=ty==='q'?'«____»':ty==='v'?'﴿____﴾':'____'+(/:\s*$/.test(gStrip(t[1]))?':':'');
+     const ctx=gStrip(s.slice(0,t.index)+rep+s.slice(t.index+t[0].length));if(ctx.replace(/[«»﴿﴾_:.\s]/g,'').length<6)continue;
+     add({k:'cl',ty,p:gCtx(ctx),a:a.length>110?gShort(a,110):a,...S});}
+   });
+  }else if(l&&l.t){const H=l.t[0];const kv=!gStrip(H[0])||/^(النوع|الحالة|الكلمة|الوسيلة|الفن|الحكم|الحق|الإمام)/.test(gStrip(H[0]));
+   if(!kv){const hs=H.map(gStrip);l.t.slice(1).forEach(r=>r.forEach((x,c)=>{const v=gShort(x);if(v&&hs[c])add({k:'cat',p:'«'+v+'» ← '+hs.filter(Boolean).join(' ولا ')+'؟',a:hs[c],opts:hs,...S});}));return;}
+   l.t.slice(1).forEach((r,ri)=>{for(let c=1;c<r.length;c++){if(!gStrip(r[c]))continue;const row=gStrip(r[0]);
+     add({k:'tb',tid:bi+'_'+li+'_'+c,p:(row||gStrip(r[1]))+(gStrip(H[c])?' ← '+gStrip(H[c]):''),a:gShort(r[c]),...S});}});}
+  else if(l&&l.h){const txt=gStrip(l.h).replace(/^«|»\.?$/g,'');const parts=txt.split('،').map(x=>x.trim()).filter(Boolean);
+   if(parts.length>=4){const n=Math.min(3,parts.length-1);for(let j=0;j<n;j++){const ix=1+Math.round(j*(parts.length-2)/Math.max(1,n-1));const a=parts[ix].replace(/^و/,'').replace(/[».]+$/,'');
+     const p='أكمل: «'+parts.map((x,k)=>k===ix?(x.startsWith('و')?'و':'')+'____':x).join('، ')+'»';add({k:'hd',p,a,pool:parts.map(x=>x.split('…').pop().trim().replace(/^و/,'').replace(/[».]+$/,'')),...S});}}}
+ }));
+ out.forEach((q,i)=>q.id=pi+'_'+i);return out;}
+function gOpts(q,all,P){if(q.opts)return [...q.opts].sort(()=>Math.random()-.5);const A=q.a;const norm=s=>s.replace(/[ً-ْـ]/g,'');const seen=new Set([norm(A)]);const pick=[];
+ const tryAdd=arr=>{const c=arr.filter(x=>x&&!seen.has(norm(x)));c.sort((x,y)=>Math.abs(x.length-A.length)-Math.abs(y.length-A.length));const top=c.slice(0,6).sort(()=>Math.random()-.5);
+  for(const x of top){if(pick.length>=3)break;if(seen.has(norm(x)))continue;seen.add(norm(x));pick.push(x);}};
+ if(q.k==='hd')tryAdd(q.pool);
+ if(q.k==='tb')tryAdd(all.filter(o=>o.tid===q.tid).map(o=>o.a));
+ if(q.k==='cl')tryAdd(all.filter(o=>o.k==='cl'&&o.ty===q.ty).map(o=>o.a));
+ if(q.k==='def'||q.k==='why')tryAdd(all.filter(o=>o.k===q.k).map(o=>o.a));
+ if(pick.length<3)tryAdd(all.filter(o=>o.k===q.k||(o.k==='cl')===(q.k==='cl')).map(o=>o.a));
+ if(pick.length<3)tryAdd(all.map(o=>o.a));
+ if(pick.length<3&&P){for(let pj=0;pj<P.length&&pick.length<3;pj++)tryAdd(gGen(P,pj).filter(o=>o.k===q.k).map(o=>o.a));}
+ return [A,...pick].sort(()=>Math.random()-.5);}
+function gChunks(P,pi,Q){const ch=[];P[pi][1].forEach((b,bi)=>{const qs=Q.filter(q=>q.bi===bi);if(!qs.length)return;
+  if(qs.length<=10){ch.push({bi,lines:b[2].map((_,i)=>i),qs});return;}
+  let cur={bi,lines:[],qs:[]};b[2].forEach((l,li)=>{const lq=qs.filter(q=>q.li===li);if(cur.qs.length&&cur.qs.length+lq.length>9){ch.push(cur);cur={bi,lines:[],qs:[]};}cur.lines.push(li);cur.qs.push(...lq);});if(cur.qs.length)ch.push(cur);});
+ for(let i=0;i<ch.length;i++){if(ch[i].qs.length<3&&ch.length>1){const j=i+1<ch.length?i+1:i-1;const [a,b]=i<j?[ch[i],ch[j]]:[ch[j],ch[i]];const m={parts:[...(a.parts||[{bi:a.bi,lines:a.lines}]),...(b.parts||[{bi:b.bi,lines:b.lines}])],qs:[...a.qs,...b.qs]};ch.splice(Math.min(i,j),2,m);i=-1;}}
+ return ch.map(c=>c.parts?c:{parts:[{bi:c.bi,lines:c.lines}],qs:c.qs});}
+/* ===== لعبة الحفظ: الواجهة ===== */
+(function(){
+const P=window.__P,root=document.getElementById('G');if(!P||!root)return;
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ld=()=>{try{return JSON.parse(localStorage.getItem('isl_game')||'{}')}catch(e){return{}}};
+const sv=o=>{try{localStorage.setItem('isl_game',JSON.stringify(o))}catch(e){}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const line=l=>typeof l==='string'?`<li>${l}</li>`:l.h?`<div class="shd">${l.h}</div>`:`<table>${l.t.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table>`;
+const lines=ls=>{let h='',ul=false;ls.forEach(l=>{const li=typeof l==='string';if(li&&!ul){h+='<ul>';ul=true;}if(!li&&ul){h+='</ul>';ul=false;}h+=line(l);});return h+(ul?'</ul>':'');};
+let G=null,T=null;
+const stopT=()=>{if(T){clearInterval(T.iv);T=null;}};
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);o.start();o.stop(c.currentTime+.5);}catch(e){}}
+function head(extra){const n=G.C.length;const dots=G.C.map((_,i)=>`<i class="${i<G.ci||G.final?'d':i===G.ci?'c':''}"></i>`).join('');
+ return `<div class="ghd"><b>صفحة ${A(G.pi+1)}: ${P[G.pi][0]}</b><span>⭐ ${A(G.pts)}${G.streak>1?` · 🔥 ${A(G.streak)}`:''}</span></div><div class="gdots">${dots}${G.final?'<i class="f"></i>':''}</div>${extra||''}`;}
+function save(){const s=ld();s.cur={pi:G.pi,ci:G.ci,missed:[...G.missed],pts:G.pts,final:G.final};sv(s);}
+
+/* ===== القائمة ===== */
+function menu(sel){stopT();G=null;const s=ld();const done=s.done||{};const sec=s.sec||90;let pi=sel!=null?sel:(s.last!=null?s.last:(+localStorage.getItem('isl_sum_p')||0));
+ const cur=s.cur&&P[s.cur.pi]?s.cur:null;
+ root.innerHTML=`<div class="card gmenu"><h2>🎮 لعبة الحفظ</h2>
+ <p class="gnote">تدرس جزء صغير من الصفحة بمؤقت ⏱️، وبعدها اختبار عليه. اللي تغلط فيه تدرسه مرة ثانية وتنعاد الأسئلة لين تحفظها كلها. وبآخر الصفحة امتحان بس على اللي غلطت فيه.</p>
+ ${cur?`<button class="big" id="g_res">▶️ كمّل صفحة ${A(cur.pi+1)} (الجزء ${A(Math.min(cur.ci+1,99))}${cur.final?'، الامتحان الأخير':''})</button>`:''}
+ <h3>اختار الصفحة</h3><div class="gpages">${P.map((p,i)=>`<button data-i="${i}" class="${i===pi?'on':''}${done[i]?' dn':''}"><b>${A(i+1)}</b>${done[i]?' ✅':''}<small>${p[0]}</small></button>`).join('')}</div>
+ <h3>وقت الدراسة لكل جزء</h3><div class="gsec">${[60,90,120].map(v=>`<button data-s="${v}" class="${v===sec?'on':''}">${v===60?'دقيقة':v===90?'دقيقة ونص':'دقيقتين'}</button>`).join('')}</div>
+ <button class="big" id="g_go">ابدأ صفحة ${A(pi+1)} 🚀</button></div>`;
+ root.querySelector('.gpages').onclick=e=>{const b=e.target.closest('button');if(!b)return;pi=+b.dataset.i;root.querySelectorAll('.gpages button').forEach(x=>x.classList.toggle('on',x===b));root.querySelector('#g_go').textContent=`ابدأ صفحة ${A(pi+1)} 🚀`;};
+ root.querySelector('.gsec').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=ld();o.sec=+b.dataset.s;sv(o);root.querySelectorAll('.gsec button').forEach(x=>x.classList.toggle('on',x===b));};
+ root.querySelector('#g_go').onclick=()=>start(pi);
+ if(cur)root.querySelector('#g_res').onclick=()=>start(cur.pi,cur);
+}
+function start(pi,cur){const s=ld();s.last=pi;sv(s);const Q=gGen(P,pi);
+ G={pi,Q,C:gChunks(P,pi,Q),ci:0,missed:new Set(),seen:new Set(),pts:0,streak:0,final:false,sec:s.sec||90};
+ if(cur&&cur.pi===pi){G.ci=Math.min(cur.ci,G.C.length);G.missed=new Set(cur.missed||[]);G.pts=cur.pts||0;G.final=!!cur.final;}
+ try{history.replaceState(null,'','#G'+(pi+1));}catch(e){}
+ if(G.final||G.ci>=G.C.length)finalIntro();else study(false);}
+
+/* ===== الدراسة بمؤقت ===== */
+function study(re,wrong){stopT();const ch=G.C[G.ci];let body;
+ if(!re){body=ch.parts.map(p=>{const b=P[G.pi][1][p.bi];return `<div class="sbox"><h3>${b[0]}</h3>${lines(p.lines.map(i=>b[2][i]))}</div>`;}).join('');}
+ else{body=wrong.map(q=>`<div class="gre"><div class="gq1">❓ ${esc(q.p)}</div><div class="ga1">✅ ${esc(q.a)}</div></div>`).join('')+`<details class="gsrc"><summary>📄 شوف الجزء كامل</summary>${ch?ch.parts.map(p=>{const b=P[G.pi][1][p.bi];return `<div class="sbox"><h3>${b[0]}</h3>${lines(p.lines.map(i=>b[2][i]))}</div>`;}).join(''):''}</details>`;}
+ const sec=re?Math.min(90,20+15*wrong.length):G.sec;
+ const ttl=re?`📖 ادرس اللي غلطت فيه (${A(wrong.length)})`:G.final?'':`📖 الجزء ${A(G.ci+1)} من ${A(G.C.length)}: احفظه`;
+ root.innerHTML=head(`<div class="gtimer"><div class="gt" id="g_t"></div><div class="gbar"><i id="g_b"></i></div><div class="gbtn"><button id="g_add">+٣٠ ثانية</button><button id="g_ok" class="ok">جاهز ✅ اختبرني</button></div></div><h3 class="gttl">${ttl}</h3><div class="spage gstudy">${body}</div>`);
+ window.scrollTo(0,0);
+ const go=()=>{stopT();quiz(re&&G.final?wrong:(G.final?G.fset:ch.qs),re);};
+ let end=Date.now()+sec*1000,tot=sec*1000;
+ let lt=Date.now();const tick=()=>{const nw=Date.now();if(root.classList.contains('hide')||document.hidden)end+=nw-lt;lt=nw;const l=Math.max(0,end-nw);const t=document.getElementById('g_t');if(!t){stopT();return;}const s=Math.ceil(l/1000);t.textContent=`⏱️ ${A(Math.floor(s/60))}:${A(String(s%60).padStart(2,'0'))}`;t.classList.toggle('low',s<=10);document.getElementById('g_b').style.width=(100*l/tot)+'%';
+  if(l<=0){stopT();beep();t.textContent='⏰ خلص الوقت!';setTimeout(()=>{if(document.getElementById('g_t'))go();},900);}};
+ T={iv:setInterval(tick,250)};tick();
+ root.querySelector('#g_add').onclick=()=>{end+=30000;tot+=30000;tick();};
+ root.querySelector('#g_ok').onclick=go;}
+
+/* ===== الاختبار ===== */
+function quiz(list,afterRe){const L=shuf(list);let i=0;const wrong=[];
+ const show=()=>{if(i>=L.length)return result(L,wrong);const q=L[i];const first=!G.seen.has(q.id);const opts=gOpts(q,G.Q,P);
+  root.innerHTML=head(`<div class="card gcard"><div class="gtop">${G.final?'🏁 الامتحان الأخير · ':''}سؤال ${A(i+1)} من ${A(L.length)}</div><div class="gp">${esc(q.p)}</div><div class="go">${opts.map(o=>`<button>${esc(o)}</button>`).join('')}</div><div id="g_n"></div></div>`);
+  root.querySelectorAll('.go button').forEach((b,k)=>b.onclick=()=>{if(root.querySelector('.go.dn'))return;root.querySelector('.go').classList.add('dn');G.seen.add(q.id);const ok=opts[k]===q.a;
+   root.querySelectorAll('.go button').forEach((x,j)=>{if(opts[j]===q.a)x.classList.add('ok');else if(j===k)x.classList.add('no');});
+   if(ok){G.pts+=first?10:5;G.streak++;root.querySelector('.ghd span').textContent=`⭐ ${A(G.pts)}${G.streak>1?` · 🔥 ${A(G.streak)}`:''}`;setTimeout(()=>{i++;show();},700);}
+   else{G.streak=0;G.missed.add(q.id);wrong.push(q);const n=root.querySelector('#g_n');n.innerHTML=`<button class="big">التالي ←</button>`;n.firstChild.onclick=()=>{i++;show();};}});
+  window.scrollTo(0,0);};
+ show();}
+function result(L,wrong){save();const n=L.length,ok=n-wrong.length;
+ if(!wrong.length){
+  if(G.final){return finish();}
+  const last=G.ci===G.C.length-1;
+  root.innerHTML=head(`<div class="card gres"><div class="gbig">🎉</div><h2>حفظت الجزء ${A(G.ci+1)}!</h2><p>${A(ok)} من ${A(n)} صح</p><button class="big" id="g_nx">${last?'🏁 للامتحان الأخير':'الجزء اللي بعده ←'}</button></div>`);
+  root.querySelector('#g_nx').onclick=()=>{G.ci++;save();if(G.ci>=G.C.length)finalIntro();else study(false);};return;}
+ root.innerHTML=head(`<div class="card gres"><div class="gbig">💪</div><h2>${A(ok)} من ${A(n)} صح</h2><p>غلطت بـ ${A(wrong.length)}. ادرسهم شوي، وبعدين ${G.final?'تنعاد عليك الأسئلة اللي غلطت فيها':'تنعاد عليك <b>كل</b> أسئلة الجزء'}.</p>
+ <ul class="gwl">${wrong.map(q=>`<li>${esc(q.p)}<br><b>✅ ${esc(q.a)}</b></li>`).join('')}</ul><button class="big" id="g_re">📖 ادرسهم (${A(Math.min(90,20+15*wrong.length))} ثانية)</button></div>`);
+ root.querySelector('#g_re').onclick=()=>{if(G.final)G.fset=wrong;study(true,wrong);};}
+function finalIntro(){stopT();G.final=true;save();const list=G.Q.filter(q=>G.missed.has(q.id));
+ if(!list.length)return finish();G.fset=list;
+ root.innerHTML=head(`<div class="card gres"><div class="gbig">🏁</div><h2>الامتحان الأخير</h2><p>بس الأسئلة اللي غلطت فيها قبل وبعدين حفظتها (${A(list.length)}). خلنا نتأكد إنها ثبتت.</p><button class="big" id="g_f">ابدأ</button></div>`);
+ root.querySelector('#g_f').onclick=()=>quiz(list);}
+function finish(){stopT();const s=ld();s.done=s.done||{};s.done[G.pi]={t:Date.now(),pts:G.pts,miss:G.missed.size,n:G.Q.length};delete s.cur;sv(s);
+ const nx=G.pi+1<P.length?G.pi+1:null;
+ root.innerHTML=head(`<div class="card gres"><div class="gbig">🏆</div><h2>حفظت صفحة ${A(G.pi+1)} كاملة!</h2><p>⭐ ${A(G.pts)} نقطة · ${A(G.Q.length)} سؤال · غلطت أول مرة بـ ${A(G.missed.size)}</p>
+ ${nx!=null?`<button class="big" id="g_np">صفحة ${A(nx+1)} ←</button>`:''}<button class="big w" id="g_m">ارجع للقائمة</button></div>`);
+ if(nx!=null)root.querySelector('#g_np').onclick=()=>start(nx);root.querySelector('#g_m').onclick=()=>menu(nx);}
+
+/* ربط التبويب */
+const tb=document.querySelector('.tabs button[data-t="G"]');
+if(tb)tb.addEventListener('click',()=>{if(!G)menu(null);else if(G)try{history.replaceState(null,'','#G'+(G.pi+1));}catch(e){}});
+const sg=document.getElementById('s_game');if(sg)sg.onclick=()=>{let n=0;try{n=+localStorage.getItem('isl_sum_p')||0;}catch(e){}tb&&tb.click();menu(n);};
+const m0=(window.__h0||'').match(/^#G(\d+)?/);
+if(m0||!root.classList.contains('hide')){if(tb&&root.classList.contains('hide'))tb.click();menu(m0&&m0[1]?+m0[1]-1:null);}
 })();
 </script>
 </body>
