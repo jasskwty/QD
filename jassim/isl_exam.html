@@ -168,6 +168,10 @@ a.sex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
 .gin:read-only{background:#f8fafc}
 .gv{font-weight:800;font-size:20px;margin:8px 0 4px}.gv.ok{color:var(--ok)}.gv.no{color:var(--bad)}.gv small{font-size:13px;font-weight:400;color:var(--dim)}
 .gh{color:var(--ok)}.gm{color:var(--bad);text-decoration:underline wavy}
+.gtag{font-family:system-ui,sans-serif;font-size:12.5px;color:#92400e;background:#fef3c7;border-radius:99px;display:inline-block;padding:0 10px;margin-top:4px}
+.gu{text-decoration:underline;text-decoration-thickness:2px;color:var(--bad);font-weight:700}
+.gtf{flex-direction:row}.gtf button{flex:1;text-align:center;font-weight:700}
+.galt{margin:2px 0}.gnone{display:block;font-size:14px;color:#92400e;font-weight:400}
 .gwl{text-align:right;font-size:15px;line-height:1.8}.gwl li{margin:4px 0}.gwl b{color:var(--ok)}
 </style>
 </head>
@@ -622,6 +626,55 @@ let st=parseInt((window.__h0.match(/^#SUM(\d+)/)||[])[1])-1;if(isNaN(st)){try{st
 })();
 </script>
 <script>
+/* أسئلة الامتحانات السابقة لكل صندوق بالملخص (لعبة الحفظ). منقولة من نماذج إجابة الوزارة (أوراق لملوم + ٢٠٢٥ و٢٠٢٦).
+   المفتاح = رقم الصفحة في P (من صفر). b = رقم الصندوق. y = السنوات (؟ = سنة مو واضحة بالمذكرة).
+   k: w = يكتب (a بدائل، n كم لازم يجيب)، mc = اختيار (o خيارات، c الصح)، tf = صح/خطأ (c true/false، fix التصحيح)، fx = صحح ما تحته خط (s الجملة، u الكلمة الغلط، a الصح) */
+const EXQ={
+5:[
+ {b:0,k:'w',p:'عرّف: الكبائر.',a:['كل ما فيه حد في الدنيا أو وعيد بالعقاب الشديد في الآخرة'],n:1,y:['2026']},
+ {b:0,k:'w',p:'ما معنى «الغافلات» في حديث السبع الموبقات؟',a:['السليمات الصدور، البعيدات عما يتهمن به من الفواحش'],n:1,y:['2025']},
+ {b:0,k:'w',p:'ما معنى «التولي يوم الزحف»؟',a:['الفرار من المعركة'],n:1,y:['2025']},
+ {b:1,k:'w',p:'علّل: الشرك بالله تعالى أعظم الكبائر. (يكفي سبب واحد)',a:['لا يغفره الله تعالى إلا لمن تاب منه','محبط لجميع الأعمال','من مات عليه يخلد في النار'],n:1,y:['2024','2020','2019','2017']},
+ {b:1,k:'w',p:'علّل: تحريم قتل النفس إلا بالحق. (اذكر سببين)',a:['يدفع إلى الثأر وتقطيع الأرحام','يشيع الذعر والفساد ويخل بالأمن والنظام في المجتمع','يحرم المقتول من نعمة الحياة بالاعتداء عليه وإزهاق روحه','يهدر المال ويذل الأهل بحاجتهم لدفع الدية'],n:2,y:['2025','2024']},
+ {b:2,k:'w',p:'عرّف: الربا.',a:['الزيادة المنهي عنها شرعاً في أشياء مخصوصة'],n:1,y:['2026','2020']},
+ {b:2,k:'w',p:'ما أنواع الربا؟',a:['ربا الفضل','ربا النسيئة'],n:2,y:['2020']},
+ {b:2,k:'w',p:'علّل: تحريم الربا (ربا النسيئة وربا الفضل). (اذكر سببين)',a:['ظلم واستغلال للمحتاج','أكل لأموال الناس بالباطل','سبب للحقد والكراهية بين الناس','توعد الرسول ﷺ المتعاملين بالربا بالطرد من رحمة الله تعالى'],n:2,y:['?','2017']},
+ {b:2,k:'w',p:'بيّن اثنين من آثار التعامل بالربا على الاقتصاد.',a:['سوء توزيع الثروة وتركزها في أيدي أصحاب البنوك الربوية','ضعف التنمية الاقتصادية وانتشار البطالة','التعرض للأزمات الاقتصادية الكبرى'],n:2,y:['2022']},
+ {b:2,k:'w',p:'يعاني الاقتصاد العالمي من أزمات كبيرة. ما الحلول المناسبة لعلاجها وفق الشريعة الإسلامية؟',a:['محاربة الربا','تطبيق النظام المالي الإسلامي القائم على الزكاة والمضاربة الإسلامية والقرض الحسن'],n:2,y:['2019']},
+ {b:3,k:'w',p:'علّل: تحريم التولي يوم الزحف. (اذكر سببين)',a:['مخالفة لأمر الله بالثبات واقتراف ما نهى عنه من فرار','ظلم للدين والوطن والمسلمين بخيانة الأمانة والتمكين للباطل'],n:2,y:['?']},
+ {b:3,k:'w',p:'اذكر اثنين من آثار القذف على الفرد والمجتمع.',a:['يشيع الفاحشة بين الناس','يهتك الأعراض ويسيء إلى السمعة','يوقع بين الناس العداوة والبغضاء'],n:2,y:['2026','2022']}
+],
+6:[
+ {b:0,k:'w',p:'اكتب الخلق الكريم الذي يدل عليه قوله ﷺ لمن ارتعد هيبةً منه: «هوّن عليك فإنما أنا ابن امرأة من قريش كانت تأكل القديد».',a:['التواضع'],n:1,y:['2019','2016','2016']},
+ {b:0,k:'w',p:'اكتب الخلق الكريم الذي يدل عليه قول علي رضي الله عنه: «كنا إذا حمي البأس ولقي القوم القوم اتقينا برسول الله ﷺ فلا يكون أحد منا أدنى إلى القوم منه».',a:['الشجاعة'],n:1,y:['2019']},
+ {b:0,k:'w',p:'اكتب الخلق الكريم: كان على النبي ﷺ برد نجراني غليظ الحاشية، فأدركه أعرابي فجذبه، فالتفت إليه ثم ضحك ثم أمر له بعطاء.',a:['الحلم','الصبر','العفو','الإحسان'],n:1,y:['2019']},
+ {b:0,k:'w',p:'دلّل بموقفين من حياة النبي ﷺ على تواضعه.',a:['لم يكن يميز نفسه عن أصحابه، فلا يمشي أمامهم ولا يجلس وسطهم ولا يرضى أن يقوموا له','إذا لقيه أحد أصحابه فتناول يده لم ينزع يده حتى يكون الرجل هو الذي ينزع يده','لا يأنف أن يمشي مع الأرملة والمسكين والعبد حتى يقضي له حاجته','قال لمن ارتعد هيبة منه: هون عليك فإنما أنا ابن امرأة من قريش كانت تأكل القديد'],n:2,y:['2025','2017','2016']},
+ {b:0,k:'mc',p:'كان ﷺ إذا لقيه أحد من أصحابه فتناول يده ناوله إياها فلم ينزع يده حتى يكون الرجل هو الذي ينزع يده، وهذا دليل على:',o:['شجاعته','تواضعه','صبره'],c:1,y:['2016']},
+ {b:0,k:'w',p:'فسّر بإيجاز قوله تعالى لرسوله ﷺ: ﴿وإنك لعلى خلق عظيم﴾.',a:['جمع الله تعالى لنبيه ﷺ محاسن الأخلاق كلها من التواضع والشجاعة والصبر'],n:1,y:['2016']},
+ {b:1,k:'fx',s:'أمر النبي ﷺ صحابته الكرام بالهجرة أولاً إلى اليمن.',u:'اليمن',a:'الحبشة',y:['2024']},
+ {b:1,k:'tf',p:'درّب النبي ﷺ أصحابه على الصبر والتخطيط للوصول إلى الهدف حيث أمرهم بالهجرة إلى الحبشة.',c:true,y:['2016']},
+ {b:1,k:'fx',s:'أول من بدأ بهم النبي ﷺ دعوته إلى الإسلام أعداءه.',u:'أعداءه',a:'أهله وعشيرته',y:['2024']},
+ {b:1,k:'mc',p:'«أبي الإسلام لا أب لي سواه إذا افتخروا بقيس أو تميم»، قائل هذه العبارة هو:',o:['عمر بن الخطاب','علي بن أبي طالب','سلمان الفارسي'],c:2,y:['2016']},
+ {b:1,k:'mc',p:'غيّر النبي ﷺ مكان نزول الجيش يوم بدر استجابة لرأي:',o:['علي بن أبي طالب','الحباب بن المنذر','عمر بن الخطاب'],c:1,y:['2016','2016']},
+ {b:1,k:'fx',s:'أشار الصحابي سلمان الفارسي في غزوة بدر على النبي ﷺ بأن يجعل الماء خلف خطوط المسلمين.',u:'سلمان الفارسي',a:'الحباب بن المنذر',y:['2020']},
+ {b:1,k:'mc',p:'غيّر النبي ﷺ مكان الجيش استجابة لرأي الحباب بن المنذر في غزوة:',o:['حنين','أحد','بدر'],c:2,y:['2026']},
+ {b:1,k:'tf',p:'يعد تغيير النبي ﷺ مكان نزول الجيش يوم بدر مثالاً لحرية الكلمة والرأي.',c:true,y:['2025']},
+ {b:1,k:'tf',p:'أصرّ النبي ﷺ على مكان الجيش يوم حنين ولم يعتدّ برأي غيره.',c:false,fix:'غيّر مكان الجيش يوم بدر لرأي الحباب بن المنذر',y:['2016']},
+ {b:1,k:'w',p:'اكتب من سيرة الرسول ﷺ ما يدل على تربيته أصحابه على مبدأ الشورى وإبداء الرأي وإن كان مخالفاً لرأيه. (مثال واحد)',a:['غيّر مكان نزول الجيش يوم بدر استجابة لرأي الحباب بن المنذر','في أحد لم يكن يفضل الخروج من المدينة لكنه نزل على رأي الأغلبية'],n:1,y:['2019']},
+ {b:1,k:'w',p:'أبطل حجة من يدعي أن عمل الرجل في المنزل إهانة له.',a:['كان النبي ﷺ في بيته يخيط ثوبه ويخصف نعله'],n:1,y:['2016']},
+ {b:2,k:'fx',s:'من الأساليب التربوية للنبي ﷺ، وهي أمر محبب إلى القلب وتترك أثرها في النفس: التربية بالعقوبة.',u:'بالعقوبة',a:'بالقصة',y:['2024']},
+ {b:2,k:'w',p:'قول النبي ﷺ: «ما بال أقوام يفعلون كذا» يُعد من أي أسلوب تربوي؟',a:['التوجيه غير المباشر'],n:1,y:['2025','?','2016']},
+ {b:2,k:'mc',p:'عالج النبي ﷺ موقف الشاب الذي استأذنه بالزنا بأسلوب:',o:['التربية بالقصة','الإقناع العقلي','التوجيه غير المباشر'],c:1,y:['2026','2016']},
+ {b:2,k:'w',p:'لخّص مثالاً على أسلوب الإقناع العقلي من تربية النبي ﷺ لأصحابه.',a:['جاء شاب يستأذن النبي ﷺ في الزنا فلم ينهره ولم يزجره، بل حاوره «أتحبه لأمك؟» وأوصله إلى أن ما لا يرضاه لمحارمه لا يرضاه الناس لمحارمهم'],n:1,y:['2019']},
+ {b:2,k:'w',p:'اذكر أسلوبين من الأساليب التربوية للنبي ﷺ.',a:['التربية بالقصة','الإقناع العقلي','التوجيه غير المباشر'],n:2,y:['2017','2016']},
+ {b:3,k:'w',p:'علّل: اهتمام النبي ﷺ بالجار.',a:['لأن الجار أقرب الناس إليك نجدة، وأعلمهم بأحوالك وإقامتك وترحالك'],n:1,y:['2026']},
+ {b:3,k:'w',p:'دوّن اثنين من مظاهر اهتمام النبي ﷺ بالجار.',a:['جعل محبة الخير للجيران من الإيمان («لا يؤمن عبد حتى يحب لجاره ما يحب لنفسه»)','نفى الإيمان عن الذين يؤذون جيرانهم («والله لا يؤمن… الذي لا يأمن جاره بوائقه»)'],n:2,y:['2025','2024']},
+ {b:3,k:'fx',s:'أُسر العباس عم النبي ﷺ في غزوة أحد.',u:'أحد',a:'بدر',y:['2020']},
+ {b:3,k:'fx',s:'قال رسول الله ﷺ لعمرو بن العاص: «يا غلام سمّ الله وكل بيمينك».',u:'عمرو بن العاص',a:'عمر بن أبي سلمة',y:['2020']},
+ {b:3,k:'w',p:'علّل: اهتم النبي ﷺ بالصدق مع الأطفال.',a:['لأن الأطفال يراقبون سلوك الكبار ويقتدون بهم، فلا يجوز خداعهم بأي حال'],n:1,y:['2026']},
+ {b:3,k:'w',p:'اكتب الخلق الكريم: حُمل إلى الرسول ﷺ تسعون ألف درهم فوضعت على حصير فقسمها كلها حتى فرغ منها.',a:['الكرم والجود'],n:1,y:['2019']}
+]
+};
 /* ===== لعبة الحفظ: توليد الأسئلة من الملخص P ===== */
 const gStrip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 function gShort(s,n=100){s=gStrip(s);const i=s.search(/\.(\s|$)/);if(i>8&&i<s.length-1)s=s.slice(0,i);if(s.length>n){const c=s.lastIndexOf('،',n);s=(c>30?s.slice(0,c):s.slice(0,n))+'…';}return s.replace(/[.:،]+$/,'').trim();}
@@ -691,8 +744,16 @@ function menu(sel){stopT();G=null;const s=ld();const done=s.done||{};const sec=s
  root.querySelector('#g_go').onclick=()=>start(pi);
  if(cur)root.querySelector('#g_res').onclick=()=>start(cur.pi,cur);
 }
-function start(pi,cur){const s=ld();s.last=pi;sv(s);const Q=gGen(P,pi);
- G={pi,Q,C:gChunks(P,pi,Q),ci:0,missed:new Set(),seen:new Set(),pts:0,streak:0,final:false,sec:s.sec||90};
+function gNorm(pi){const ys=y=>y.map(v=>v==='?'?'؟':A(v));
+ if(EXQ[pi])return EXQ[pi].map((q,i)=>{const o={...q,id:'x'+pi+'_'+i,bi:q.b,ex:true};
+  if(q.k==='fx'){o.p='صحّح ما تحته خط: '+q.s;o.ph='صحّح ما تحته خط واكتب الصحيح:<br>'+esc(q.s).replace(esc(q.u),'<u class="gu">'+esc(q.u)+'</u>');o.ans=q.a;o.alts=[q.a];o.n=1;}
+  else if(q.k==='w'){o.ans=q.a.join(' / ')+(q.n<q.a.length?' (يكفي '+A(q.n)+')':'');o.alts=q.a;}
+  else if(q.k==='mc')o.ans=q.o[q.c];
+  else if(q.k==='tf')o.ans=(q.c?'صح ✔':'خطأ ✘')+(q.fix?': '+q.fix:'');
+  o.tag='📝 يا بالامتحان'+(q.y.length>1?' '+A(q.y.length)+' مرات':'')+': '+[...new Set(ys(q.y))].join('، ');return o;});
+ return gGen(P,pi).map(q=>({k:'w',p:/[؟?]$/.test(q.p)||q.p.includes('____')?q.p:q.p.includes('←')?q.p+'؟':q.p+': ؟',ans:q.a,alts:[q.a],n:1,id:q.id,bi:q.bi,li:q.li,tag:'🔧 من التلخيص (أسئلة الامتحانات لهالصفحة للحين ما انضافت)'}));}
+function start(pi,cur){const s=ld();s.last=pi;sv(s);const Q=gNorm(pi);
+ G={pi,Q,C:EXQ[pi]?P[pi][1].map((b,bi)=>({parts:[{bi,lines:b[2].map((_,i)=>i)}],qs:Q.filter(q=>q.bi===bi)})):gChunks(P,pi,Q),ci:0,missed:new Set(),seen:new Set(),pts:0,streak:0,final:false,sec:s.sec||90};
  if(cur&&cur.pi===pi){G.ci=Math.min(cur.ci,G.C.length);G.missed=new Set(cur.missed||[]);G.pts=cur.pts||0;G.final=!!cur.final;}
  try{history.replaceState(null,'','#G'+(pi+1));}catch(e){}
  if(G.final||G.ci>=G.C.length)finalIntro();else study(false);}
@@ -700,9 +761,9 @@ function start(pi,cur){const s=ld();s.last=pi;sv(s);const Q=gGen(P,pi);
 /* ===== الدراسة بمؤقت ===== */
 function study(re,wrong){stopT();const ch=G.C[G.ci];let body;
  if(!re){body=ch.parts.map(p=>{const b=P[G.pi][1][p.bi];return `<div class="sbox"><h3>${b[0]}</h3>${lines(p.lines.map(i=>b[2][i]))}</div>`;}).join('');}
- else{body=wrong.map(q=>`<div class="gre"><div class="gq1">❓ ${esc(q.p)}</div><div class="ga1">✅ ${esc(q.a)}</div></div>`).join('')+`<details class="gsrc"><summary>📄 شوف الجزء كامل</summary>${ch?ch.parts.map(p=>{const b=P[G.pi][1][p.bi];return `<div class="sbox"><h3>${b[0]}</h3>${lines(p.lines.map(i=>b[2][i]))}</div>`;}).join(''):''}</details>`;}
- const sec=re?Math.min(90,20+15*wrong.length):(ch.qs.length<=6?90:120);
- const ttl=re?`📖 ادرس اللي غلطت فيه (${A(wrong.length)})`:G.final?'':`📖 الجزء ${A(G.ci+1)} من ${A(G.C.length)}: احفظه`;
+ else{body=wrong.map(q=>`<div class="gre"><div class="gq1">❓ ${q.ph||esc(q.p)}</div><div class="ga1">✅ ${esc(q.ans)}</div></div>`).join('')+`<details class="gsrc"><summary>📄 شوف الجزء كامل</summary>${ch?ch.parts.map(p=>{const b=P[G.pi][1][p.bi];return `<div class="sbox"><h3>${b[0]}</h3>${lines(p.lines.map(i=>b[2][i]))}</div>`;}).join(''):''}</details>`;}
+ const sec=re?Math.min(90,20+15*wrong.length):(ch.qs.length?(ch.qs.length<=6?90:120):60);
+ const ttl=!re&&ch&&!ch.qs.length?`📖 الجزء ${A(G.ci+1)} من ${A(G.C.length)} <span class="gnone">📭 ما يا عليه ولا سؤال بالامتحانات اللي عندي، بس احفظه</span>`:re?`📖 ادرس اللي غلطت فيه (${A(wrong.length)})`:G.final?'':`📖 الجزء ${A(G.ci+1)} من ${A(G.C.length)}: احفظه`;
  root.innerHTML=head(`<div class="gtimer"><div class="gt" id="g_t"></div><div class="gbar"><i id="g_b"></i></div><div class="gbtn"><button id="g_ok" class="ok">جاهز ✅ اختبرني</button></div></div><h3 class="gttl">${ttl}</h3><div class="spage gstudy">${body}</div>`);
  window.scrollTo(0,0);
  const go=()=>{stopT();quiz(re&&G.final?wrong:(G.final?G.fset:ch.qs),re);};
@@ -720,26 +781,39 @@ function gMark(u,a){const U=gKeys(u);const hit=w=>U.some(x=>x===w||(w.length>=4&
  const html=String(a).split(/(\s+)/).map(t=>{if(!t.trim())return t;const k=gKeys(t);if(!k.length)return esc(t);return k.every(hit)?`<span class="gh">${esc(t)}</span>`:`<span class="gm">${esc(t)}</span>`;}).join('');
  return {ok:K.length>0&&got>=need,got,tot:K.length,html};}
 window.__gMark=gMark;
+function gAlts(u,alts,n){const U=gKeys(u);const hit=w=>U.some(x=>x===w||(w.length>=4&&lev(x,w)<=1)||(w.length>=7&&lev(x,w)<=2)||(w.length>=4&&(x.endsWith(w)||w.endsWith(x))&&Math.min(x.length,w.length)>=4));
+ const R=alts.map(a=>{const K=gKeys(a);const got=K.filter(hit).length;const need=K.length<=2?K.length:Math.ceil(K.length*0.7);
+  const html=String(a).split(/(\s+)/).map(t=>{if(!t.trim())return t;const k=gKeys(t);if(!k.length)return esc(t);return k.every(hit)?`<span class="gh">${esc(t)}</span>`:`<span class="gm">${esc(t)}</span>`;}).join('');
+  return {ok:K.length>0&&got>=need,html};});
+ const m=R.filter(r=>r.ok).length;return {ok:m>=n,m,R};}
 function quiz(list,afterRe){const L=shuf(list);let i=0;const wrong=[];
  const star=()=>{const e=root.querySelector('.ghd span');if(e)e.textContent=`⭐ ${A(G.pts)}${G.streak>1?` · 🔥 ${A(G.streak)}`:''}`;};
  const show=()=>{if(i>=L.length)return result(L,wrong);const q=L[i];const first=!G.seen.has(q.id);
-  const pr=/[؟?]$/.test(q.p)||q.p.includes('____')?q.p:q.p.includes('←')?q.p+'؟':q.p+': ؟';
-  root.innerHTML=head(`<div class="card gcard"><div class="gtop">${G.final?'🏁 الامتحان الأخير · ':''}سؤال ${A(i+1)} من ${A(L.length)}</div><div class="gp">${esc(pr)}</div><textarea id="g_in" class="gin" placeholder="اكتب الجواب من حفظك…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="big" id="g_ck" disabled>صحّح ✍️</button><div id="g_a"></div></div>`);
-  const inp=root.querySelector('#g_in'),ck=root.querySelector('#g_ck');inp.oninput=()=>{ck.disabled=!inp.value.trim();};setTimeout(()=>inp.focus(),50);
-  ck.onclick=()=>{if(ck.disabled)return;const r=gMark(inp.value,q.a);inp.readOnly=true;ck.remove();G.seen.add(q.id);
-   if(r.ok){G.pts+=first?10:5;G.streak++;}else{G.streak=0;G.missed.add(q.id);wrong.push(q);}star();
-   const a=root.querySelector('#g_a');a.innerHTML=`<div class="gv ${r.ok?'ok':'no'}">${r.ok?'✅ صح':'❌ غلط'} <small>(${A(r.got)} من ${A(r.tot)} كلمات مهمة)</small></div><div class="gans">${r.html}</div><p class="gtk">الأخضر كتبته، والأحمر نسيته.</p><button class="big" id="g_nx2">التالي ←</button>`;
-   a.querySelector('#g_nx2').onclick=()=>{i++;show();};};
+  const done=(ok,html)=>{G.seen.add(q.id);if(ok){G.pts+=first?10:5;G.streak++;}else{G.streak=0;G.missed.add(q.id);wrong.push(q);}star();
+   const a=root.querySelector('#g_a');a.innerHTML=`<div class="gv ${ok?'ok':'no'}">${ok?'✅ صح':'❌ غلط'}</div>${html}<button class="big" id="g_nx2">التالي ←</button>`;a.querySelector('#g_nx2').onclick=()=>{i++;show();};};
+  let body='';
+  if(q.k==='mc')body=`<div class="go">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+  else if(q.k==='tf')body=`<div class="go gtf"><button data-k="1">✔ صح</button><button data-k="0">✘ خطأ</button></div>`;
+  else body=`<textarea id="g_in" class="gin" placeholder="اكتب الجواب من حفظك…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="big" id="g_ck" disabled>صحّح ✍️</button>`;
+  root.innerHTML=head(`<div class="card gcard"><div class="gtop">${G.final?'🏁 الامتحان الأخير · ':''}سؤال ${A(i+1)} من ${A(L.length)}</div><div class="gtag">${q.tag||''}</div><div class="gp">${q.ph||esc(q.p)}</div>${body}<div id="g_a"></div></div>`);
+  if(q.k==='mc'||q.k==='tf'){root.querySelectorAll('.go button').forEach(b=>b.onclick=()=>{const g=root.querySelector('.go');if(g.classList.contains('dn'))return;g.classList.add('dn');const k=+b.dataset.k;
+    const ok=q.k==='mc'?k===q.c:(k===1)===q.c;const right=q.k==='mc'?q.c:(q.c?1:0);
+    root.querySelectorAll('.go button').forEach(x=>{if(+x.dataset.k===right)x.classList.add('ok');else if(x===b)x.classList.add('no');});
+    done(ok,q.k==='tf'&&q.fix?`<div class="gans">التصحيح: ${esc(q.fix)}</div>`:'');});}
+  else{const inp=root.querySelector('#g_in'),ck=root.querySelector('#g_ck');inp.oninput=()=>{ck.disabled=!inp.value.trim();};setTimeout(()=>inp.focus(),50);
+   ck.onclick=()=>{if(ck.disabled)return;const r=gAlts(inp.value,q.alts,q.n||1);inp.readOnly=true;ck.remove();
+    const many=q.alts.length>1;
+    done(r.ok,`${many?`<p class="gtk">لازم ${A(q.n||1)} من ${A(q.alts.length)}، وانت جبت ${A(r.m)}:</p>`:''}<div class="gans">${r.R.map(x=>`<div class="galt">${many?(x.ok?'✅ ':'⬜ '):''}${x.html}</div>`).join('')}</div><p class="gtk">الأخضر كتبته، والأحمر نسيته.</p>`);};}
   window.scrollTo(0,0);};
  show();}
-function result(L,wrong){save();const n=L.length,ok=n-wrong.length;
+function result(L,wrong){save();const n=L.length,ok=n-wrong.length;const none=!n;
  if(!wrong.length){
   if(G.final){return finish();}
   const last=G.ci===G.C.length-1;
-  root.innerHTML=head(`<div class="card gres"><div class="gbig">🎉</div><h2>حفظت الجزء ${A(G.ci+1)}!</h2><p>${A(ok)} من ${A(n)} صح</p><button class="big" id="g_nx">${last?'🏁 للامتحان الأخير':'الجزء اللي بعده ←'}</button></div>`);
+  root.innerHTML=head(`<div class="card gres"><div class="gbig">🎉</div><h2>${none?'خلصت':'حفظت'} الجزء ${A(G.ci+1)}!</h2><p>${none?'هالصندوق ما عليه أسئلة امتحانات':A(ok)+' من '+A(n)+' صح'}</p><button class="big" id="g_nx">${last?'🏁 للامتحان الأخير':'الجزء اللي بعده ←'}</button></div>`);
   root.querySelector('#g_nx').onclick=()=>{G.ci++;save();if(G.ci>=G.C.length)finalIntro();else study(false);};return;}
  root.innerHTML=head(`<div class="card gres"><div class="gbig">💪</div><h2>${A(ok)} من ${A(n)} صح</h2><p>غلطت بـ ${A(wrong.length)}. ادرسهم شوي، وبعدين ${G.final?'تنعاد عليك الأسئلة اللي غلطت فيها':'تنعاد عليك <b>كل</b> أسئلة الجزء'}.</p>
- <ul class="gwl">${wrong.map(q=>`<li>${esc(q.p)}<br><b>✅ ${esc(q.a)}</b></li>`).join('')}</ul><button class="big" id="g_re">📖 ادرسهم (${A(Math.min(90,20+15*wrong.length))} ثانية)</button></div>`);
+ <ul class="gwl">${wrong.map(q=>`<li>${q.ph||esc(q.p)}<br><b>✅ ${esc(q.ans)}</b></li>`).join('')}</ul><button class="big" id="g_re">📖 ادرسهم (${A(Math.min(90,20+15*wrong.length))} ثانية)</button></div>`);
  root.querySelector('#g_re').onclick=()=>{if(G.final)G.fset=wrong;study(true,wrong);};}
 function finalIntro(){stopT();G.final=true;save();const list=G.Q.filter(q=>G.missed.has(q.id));
  if(!list.length)return finish();G.fset=list;
