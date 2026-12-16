@@ -161,9 +161,13 @@ a.sex{display:inline-block;margin-top:4px;font-size:14.5px;color:var(--acc)}
 .gres{text-align:center}.gres h2{color:var(--acc)}.gbig{font-size:54px;line-height:1.2}
 @media(max-width:600px){.tabs{flex-wrap:wrap}.tabs button{flex:1 0 22%}.gtimer{position:static}}
 .gtk{font-size:14.5px;color:var(--dim);margin:0 0 4px}
-.gans{font-size:19px;font-weight:700;color:var(--ok);background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:10px 14px;line-height:1.9;margin:6px 0 10px}
+.gans{font-size:19px;font-weight:700;color:var(--ink);background:#f8fafc;border:2px solid #cbd5e1;border-radius:12px;padding:10px 14px;line-height:1.9;margin:6px 0 10px}
 .gsg{display:flex;gap:8px}.gsg button{flex:1;font:inherit;font-size:18px;font-weight:700;border:0;border-radius:12px;padding:10px;cursor:pointer;color:#fff}
 .gsg .ok{background:var(--ok)}.gsg .no{background:var(--bad)}
+.gin{width:100%;min-height:70px;font:inherit;font-size:17px;border:2px solid #9bb3a7;border-radius:12px;padding:8px 12px;background:#fff;color:#1e3a8a}
+.gin:read-only{background:#f8fafc}
+.gv{font-weight:800;font-size:20px;margin:8px 0 4px}.gv.ok{color:var(--ok)}.gv.no{color:var(--bad)}.gv small{font-size:13px;font-weight:400;color:var(--dim)}
+.gh{color:var(--ok)}.gm{color:var(--bad);text-decoration:underline wavy}
 .gwl{text-align:right;font-size:15px;line-height:1.8}.gwl li{margin:4px 0}.gwl b{color:var(--ok)}
 </style>
 </head>
@@ -709,15 +713,23 @@ function study(re,wrong){stopT();const ch=G.C[G.ci];let body;
  root.querySelector('#g_ok').onclick=go;}
 
 /* ===== الاختبار ===== */
+const gSW=new Set(['و','في','من','على','عن','الى','الي','او','ثم','به','بها','له','لها','ما','لا','ان','قد','كل','هو','هي','مع','عند','التي','الذي','هذا','ذلك']);
+function gKeys(a){return nz(a).split(' ').map(w=>w.replace(/^و(?=.{3,})/,'')).map(w=>w.length>=4&&w.startsWith('ال')?w.slice(2):w).filter(w=>w&&!gSW.has(w)&&(w.length>1||/\d/.test(w)));}
+function gMark(u,a){const U=gKeys(u);const hit=w=>U.some(x=>x===w||(w.length>=4&&lev(x,w)<=1)||(w.length>=7&&lev(x,w)<=2)||(w.length>=4&&(x.endsWith(w)||w.endsWith(x))&&Math.min(x.length,w.length)>=4));
+ const K=gKeys(a);const got=K.filter(hit).length;const need=K.length<=2?K.length:Math.ceil(K.length*0.8);
+ const html=String(a).split(/(\s+)/).map(t=>{if(!t.trim())return t;const k=gKeys(t);if(!k.length)return esc(t);return k.every(hit)?`<span class="gh">${esc(t)}</span>`:`<span class="gm">${esc(t)}</span>`;}).join('');
+ return {ok:K.length>0&&got>=need,got,tot:K.length,html};}
+window.__gMark=gMark;
 function quiz(list,afterRe){const L=shuf(list);let i=0;const wrong=[];
  const star=()=>{const e=root.querySelector('.ghd span');if(e)e.textContent=`⭐ ${A(G.pts)}${G.streak>1?` · 🔥 ${A(G.streak)}`:''}`;};
  const show=()=>{if(i>=L.length)return result(L,wrong);const q=L[i];const first=!G.seen.has(q.id);
   const pr=/[؟?]$/.test(q.p)||q.p.includes('____')?q.p:q.p.includes('←')?q.p+'؟':q.p+': ؟';
-  root.innerHTML=head(`<div class="card gcard"><div class="gtop">${G.final?'🏁 الامتحان الأخير · ':''}سؤال ${A(i+1)} من ${A(L.length)}</div><div class="gp">${esc(pr)}</div><p class="gtk">🤔 جاوب بمخك أو قوله بصوت، وبعدين شوف الجواب</p><button class="big" id="g_sh">👁️ شوف الجواب</button><div id="g_a"></div></div>`);
-  root.querySelector('#g_sh').onclick=()=>{root.querySelector('#g_sh').remove();root.querySelector('.gtk').remove();const a=root.querySelector('#g_a');
-   a.innerHTML=`<div class="gans">✅ ${esc(q.a)}</div><div class="gsg"><button class="no">❌ ما عرفتها</button><button class="ok">✅ عرفتها</button></div>`;
-   a.querySelector('.ok').onclick=()=>{G.seen.add(q.id);G.pts+=first?10:5;G.streak++;star();i++;show();};
-   a.querySelector('.no').onclick=()=>{G.seen.add(q.id);G.streak=0;G.missed.add(q.id);wrong.push(q);i++;show();};};
+  root.innerHTML=head(`<div class="card gcard"><div class="gtop">${G.final?'🏁 الامتحان الأخير · ':''}سؤال ${A(i+1)} من ${A(L.length)}</div><div class="gp">${esc(pr)}</div><textarea id="g_in" class="gin" placeholder="اكتب الجواب من حفظك…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="big" id="g_ck" disabled>صحّح ✍️</button><div id="g_a"></div></div>`);
+  const inp=root.querySelector('#g_in'),ck=root.querySelector('#g_ck');inp.oninput=()=>{ck.disabled=!inp.value.trim();};setTimeout(()=>inp.focus(),50);
+  ck.onclick=()=>{if(ck.disabled)return;const r=gMark(inp.value,q.a);inp.readOnly=true;ck.remove();G.seen.add(q.id);
+   if(r.ok){G.pts+=first?10:5;G.streak++;}else{G.streak=0;G.missed.add(q.id);wrong.push(q);}star();
+   const a=root.querySelector('#g_a');a.innerHTML=`<div class="gv ${r.ok?'ok':'no'}">${r.ok?'✅ صح':'❌ غلط'} <small>(${A(r.got)} من ${A(r.tot)} كلمات مهمة)</small></div><div class="gans">${r.html}</div><p class="gtk">الأخضر كتبته، والأحمر نسيته.</p><button class="big" id="g_nx2">التالي ←</button>`;
+   a.querySelector('#g_nx2').onclick=()=>{i++;show();};};
   window.scrollTo(0,0);};
  show();}
 function result(L,wrong){save();const n=L.length,ok=n-wrong.length;
