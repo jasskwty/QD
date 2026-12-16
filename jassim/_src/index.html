@@ -6240,10 +6240,20 @@ function slideHook(i,k,s){const id=i+'.'+k;if(!store.seen[id]){store.seen[id]=1;
 /* ---------- unified quiz engine ---------- */
 function misAdd(q,y){store.hadMis=1;if(!store.mis.some(m=>m.li===q.li&&m.qi===q.qi&&!m.gen)){store.mis.push({li:q.li,qi:q.qi,y:y==null?'':String(y).slice(0,200)});save();}}
 function misDel(q){const n=store.mis.length;store.mis=store.mis.filter(m=>!(m.li===q.li&&m.qi===q.qi));if(n!==store.mis.length)save();}
-function quiz(i,n){if(i>=0&&n==null&&L[i].quiz.length>30){stopSay();nav.hidden=true;const N=L[i].quiz.length,c=k=>L[i].quiz.filter(q=>q.src===k).length;
+function dedupQ(arr){const nt=x=>String(x==null?'':x).replace(/<[^>]+>/g,' ').replace(/[ً-ْـ]/g,'').replace(/[^ء-يa-zA-Z0-9₀-₉²³¹⁰-⁹]+/g,' ').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').split(' ').map(w=>w.replace(/^ال(?=..)/,'').slice(0,5)).filter(w=>w.length>1||/[a-zA-Z0-9]/.test(w));
+ const S=a=>new Set(a),ov=(a,b)=>{if(!a.size||!b.size)return 0;let c=0;a.forEach(w=>{if(b.has(w))c++});return c/Math.min(a.size,b.size)},jc=(a,b)=>{if(!a.size||!b.size)return 0;let c=0;a.forEach(w=>{if(b.has(w))c++});return c/(a.size+b.size-c)};
+ const ans=q=>q.k==='mc'&&q.o?q.o[q.a]:q.a;const out=[];
+ if(['chem','phys','math'].includes(SUBJ))return arr;arr.forEach(q=>{const t=S(nt(q.q)),at=S(nt(ans(q)));const d=out.find(o=>{if(o.k!==q.k||ov(o._t,t)<.75||Math.min(o._t.size,t.size)/Math.max(o._t.size,t.size)<.5)return false;
+   let ua=0,ub=0;o._t.forEach(w=>{if(!t.has(w))ua++});t.forEach(w=>{if(!o._t.has(w))ub++});const sub=ua&&ub;
+   if(q.k==='tf')return !sub&&o.a===q.a;
+   if(q.k==='mc')return [...o._a].join(' ')===[...at].join(' ')&&(!sub||ov(o._t,t)>=.8);
+   if(sub){const x=nt(ans(o)).join(' '),y=nt(ans(q)).join(' ');return !!x&&!!y&&(x.includes(y)||y.includes(x));}return ov(o._a,at)>=.5;});
+  if(d){d._n=(d._n||1)+1;if(q.src==='past'&&d.src!=='past'){d.src='past';if(q.yr)d.yr=q.yr;}}else out.push({...q,_t:t,_a:at});});
+ return out;}
+function quiz(i,n){if(i>=0&&n==null&&L[i].quiz.length>30){stopSay();nav.hidden=true;const DQ=dedupQ(L[i].quiz),N=DQ.length,c=k=>DQ.filter(q=>q.src===k).length;
  app.innerHTML=`<div class="labhd"><h1>📝 ${L[i].t}</h1><p>هالدرس فيه ${ar(N)} سؤال (${ar(N-c('past')-c('note')-c('bank'))} من الدرس${c('past')?' + '+ar(c('past'))+' من الامتحانات السابقة':''}${c('note')?' + '+ar(c('note'))+' من المذكرة':''}${c('bank')?' + '+ar(c('bank'))+' من بنك الأسئلة':''}). تبي اختبار سريع ولا كل الأسئلة؟</p></div><div class="row" style="flex-direction:column;gap:10px"><button class="go" id="qz1">⚡ اختبار سريع (${ar(20)} سؤال عشوائي)</button><button class="ghost2" id="qz2">📚 كل الأسئلة (${ar(N)})</button><button class="ghost2" id="qz0">← رجوع</button></div>`;
  $('#qz1').onclick=()=>quiz(i,20);$('#qz2').onclick=()=>quiz(i,0);$('#qz0').onclick=()=>history.back();window.scrollTo(0,0);return;}
- let Q=i<0?shuffle(L.flatMap((l,li)=>l.quiz.map((q,qi)=>({...q,li,qi})))).slice(0,30):shuffle(L[i].quiz.map((q,qi)=>({...q,li:i,qi})));if(i>=0&&n)Q=Q.slice(0,n);
+ let Q=i<0?shuffle(dedupQ(L.flatMap((l,li)=>l.quiz.map((q,qi)=>({...q,li,qi}))))).slice(0,30):shuffle(dedupQ(L[i].quiz.map((q,qi)=>({...q,li:i,qi}))));if(i>=0&&n)Q=Q.slice(0,n);
  runQuiz(Q,{title:i<0?'الاختبار الشامل':'اختبار: '+L[i].t,nav:i<0?'':'lessons',hash:i<0?'all':'q'+(i+1),again:()=>quiz(i,n),done:p=>{if(i>=0){store['s'+i]=p;store['p'+i]=1;save();}},review:i>=0?()=>lesson(i,0):null});}
 /* ---------- long rotating motivation after each lesson ---------- */
 const MOTL={
@@ -6289,7 +6299,7 @@ function runQuiz(Q,o){stopSay();markNav(o.nav||'');setH(o.hash||'');let n=0,sc=0
  function draw(){if(n>=Q.length){fin();return;}
   const q=Q[n];const tag=q.k==='why'&&!/^\s*(علل|علّل)/.test(String(q.q).replace(/<[^>]+>/g,''))?'سؤال مقالي':{mc:'اختر',tf:'صح أو خطأ',why:'علّل'}[q.k];
   app.innerHTML=`<div class="top"><button class="home" id="hm">الرئيسية</button><h2>${o.title}</h2>${exam?'<span class="tm" id="tm"></span>':''}</div><div class="prog"><i style="width:${n/Q.length*100}%"></i></div>
-  <div class="q"><span class="tag">${tag}${q.li!=null?' · درس '+ar(q.li+1):''}${q.m&&q.m!==1?' · '+ar(q.m)+' درجة':''}${q.gen?' · ✨ جديد':''}${q.src==='past'?' · 📜 امتحان سابق'+(q.yr&&!q.px?' '+lmYr(q.yr):''):q.src==='bank'?' · 🏦 بنك الأسئلة':q.src==='note'?' · 📒 من المذكرة':''}</span><h3>${q.q}</h3><div id="ar"></div><div class="why" id="qw"></div></div>`;
+  <div class="q"><span class="tag">${tag}${q.li!=null?' · درس '+ar(q.li+1):''}${q.m&&q.m!==1?' · '+ar(q.m)+' درجة':''}${q.gen?' · ✨ جديد':''}${q.src==='past'?' · 📜 امتحان سابق'+(q.yr&&!q.px?' '+lmYr(q.yr):''):q.src==='bank'?' · 🏦 بنك الأسئلة':q.src==='note'?' · 📒 من المذكرة':''}${q._n>1?' · 🔁 مكرر':''}</span><h3>${q.q}</h3><div id="ar"></div><div class="why" id="qw"></div></div>`;
   $('#hm').onclick=()=>{tmr&&clearInterval(tmr);home();};const arx=$('#ar');
   const next=()=>{nav.hidden=false;nav.innerHTML=`<span>${ar(n+1)} / ${ar(Q.length)}</span><button class="go" id="nq">${n===Q.length-1?'النتيجة':'التالي'} ←</button>`;$('#nq').onclick=()=>{n++;draw();};$('#nq').focus();};
   nav.hidden=false;nav.innerHTML=`<span>${ar(n+1)} / ${ar(Q.length)}</span>${q.gen||q.src||!HAS_AUDIO?'':`<button class="spk" id="sq">🔊 اسمع</button>`}`;if(!q.gen&&!q.src&&HAS_AUDIO)$('#sq').onclick=e=>play(`${AP}l${q.li}q${q.qi}.mp3`,e.currentTarget);
