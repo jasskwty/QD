@@ -1,0 +1,196 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تحدي ماما</title>
+<meta name="claude:search" content="لعبة تحدي لمراجعة التربية الإسلامية بين جهازين: الأم تختار سؤالاً من قائمة أسئلة الامتحانات السابقة أو المكررة أو الأفكار المتوقعة، فيظهر على جهاز الطالب ليجيب، ثم تصححه الأم. خمس مراحل بترتيب مجالات الامتحان، ستة أسئلة لكل مرحلة، بنقاط ونجوم وسلسلة إجابات صحيحة. تصميم ليلي أخضر وذهبي مثل لعبة مسابقات.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#072a24;--bg2:#0c3d34;--card:#11483e;--line:#1f6355;--ink:#f3efe2;--mut:#a9c7bd;--gold:#f2c14e;--gold2:#ffdf8a;--ok:#4ade80;--half:#fbbf24;--bad:#ff6f59;--sky:#7dd3fc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;min-height:100vh;direction:rtl;
+background-image:radial-gradient(circle at 15% 0%,#145a4b 0,transparent 45%),radial-gradient(circle at 90% 30%,#0f4a3f 0,transparent 40%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-opacity='.07'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(4vw,16px,env(safe-area-inset-left,0px)) 60px}
+h1{font:400 clamp(34px,7vw,52px)/1.05 Lalezar,Tajawal,sans-serif;margin:6px 0 2px;color:var(--gold);text-shadow:0 3px 0 #6b4d0c}
+.sub{color:var(--mut);margin:0 0 14px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:8px 16px;color:var(--ink);background:var(--card);border:1px solid var(--line)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.gold{background:linear-gradient(#ffd66b,#e3a81f);color:#3a2700;font-weight:800;border:0;box-shadow:0 4px 0 #8a5d05}
+.gold:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5d05}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.hud div{background:#0a3530;border:1px solid var(--line);border-radius:16px;padding:8px 10px;text-align:center}
+.hud b{display:block;font:400 28px/1.1 Lalezar,sans-serif;color:var(--gold)}
+.hud span{font-size:13px;color:var(--mut)}
+.path{display:flex;gap:6px;align-items:center;margin:14px 0 6px;overflow-x:auto;padding-bottom:4px}
+.st{flex:1 1 0;min-width:84px;text-align:center;padding:10px 4px;border-radius:18px;background:#0a3530;border:2px solid var(--line);font-size:13px;color:var(--mut)}
+.st i{display:block;font-style:normal;font:400 24px/1.1 Lalezar,sans-serif}
+.st.on{border-color:var(--gold);color:var(--ink);background:#164f43;box-shadow:0 0 0 4px #f2c14e22}
+.st.done{color:var(--gold2)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.pips{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}
+.pips i{width:14px;height:14px;border-radius:50%;background:#0a3530;border:2px solid var(--line)}
+.pips i.s2{background:var(--ok);border-color:var(--ok)}.pips i.s1{background:var(--half);border-color:var(--half)}.pips i.s0{background:var(--bad);border-color:var(--bad)}
+.card{background:linear-gradient(#134c41,#0e3f36);border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;box-shadow:0 10px 30px #0006}
+.qtxt{font-size:clamp(19px,4.4vw,24px);font-weight:700;line-height:1.55}
+.qtxt u{text-decoration-color:var(--gold);text-decoration-thickness:3px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:#0a3530;border:1px solid var(--line);color:var(--mut);margin-inline-end:6px}
+.tag.hot{color:#ffd0c7;border-color:#ff6f5966;background:#ff6f5918}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:start;font-weight:600}
+.opts button.pick{background:#f2c14e22;border-color:var(--gold)}
+textarea{width:100%;min-height:120px;font:17px/1.6 Tajawal,sans-serif;border-radius:14px;border:1px solid var(--line);background:#082e28;color:var(--ink);padding:12px;margin-top:12px;resize:vertical}
+.ans{background:#0a3530;border-radius:14px;padding:12px;margin-top:10px;border-inline-start:4px solid var(--gold)}
+.ans small{display:block;color:var(--mut);font-size:13px}
+.his{border-inline-start-color:var(--sky)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.g2{background:#15803d;border:0;font-weight:800}.g1{background:#b7791f;border:0;font-weight:800}.g0{background:#c2412d;border:0;font-weight:800}
+.tabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.tabs button{flex:1 1 0;min-width:110px;font-weight:700}
+.tabs button.on{background:var(--gold);color:#3a2700;border-color:var(--gold)}
+.list{display:grid;gap:8px}
+.it{display:block;width:100%;text-align:start;padding:12px;border-radius:14px;line-height:1.5;font-size:16px}
+.it.used{opacity:.4}
+.it .tag{margin-top:6px}
+.big{text-align:center;padding:30px 16px}
+.big .e{font-size:64px;line-height:1}
+.wait{color:var(--mut);text-align:center;padding:24px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:p 1s infinite alternate;margin-inline-start:6px}
+@keyframes p{to{opacity:.2}}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.who button{min-height:150px;font-size:22px;font-weight:800;border-radius:22px}
+.who button span{display:block;font-size:54px}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:40px;padding:4px}
+.flash{animation:f .6s}
+@keyframes f{from{transform:scale(.9);opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div class="wrap" id="app"><h1>تحدي ماما</h1><p class="sub">يحمّل الأسئلة…</p></div>
+<script>
+{
+const DOMS=[{n:'الحديث',s:'فهم الحديث'},{n:'العقيدة',s:''},{n:'السيرة والتراجم',s:''},{n:'الفقه',s:''},{n:'التهذيب والثقافة',s:''}];
+const PER=6,PTS=[0,5,10];
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const blank=()=>({stage:0,n:0,phase:'idle',qid:null,ans:'',hist:[],pts:0,streak:0,best:0,last:null,ts:0});
+let pq=null,Q=[],QM={},S=blank(),role=LS('mom_role'),db=null,ref=null,mode='wait',tab='all',draft='',pick=null,sure=false;
+const app=document.getElementById('app');
+
+const qHTML=q=>q.k==='fx'?esc(q.s).split(esc(q.u)).join('<u>'+esc(q.u)+'</u>'):esc(q.p);
+const kind=q=>q.idea?'💡 فكرة متوقعة':q.k==='mc'?'🔘 اختر':q.k==='tf'?'✔✘ صح أو خطأ':q.k==='fx'?'🖍 صحّح':'✍️ اكتب';
+const tags=q=>`<span class="tag">${kind(q)}</span>`+(q.r?`<span class="tag${q.r>=2?' hot':''}">${q.r>=3?'🔥':q.r>=2?'🔁':'📌'} ${esc(q.y)}</span>`:'');
+const stageStars=st=>{const h=S.hist.filter(x=>x.st===st);if(h.length<PER)return'';const sc=h.reduce((a,x)=>a+x.s,0);return sc>=11?'★★★':sc>=8?'★★☆':sc>=5?'★☆☆':'☆☆☆';};
+const used=()=>new Set(S.hist.map(h=>h.id));
+
+async function save(next){
+  next.ts=Date.now();
+  if(mode==='live'){try{await ref.set(next)}catch(e){toast('ما انحفظ، جرب مرة ثانية');return}}
+  else{S=next;LS('mom_local',JSON.stringify(S));render();}
+}
+let tt=null;function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;z-index:9';document.body.append(d);setTimeout(()=>d.remove(),2500);}
+
+function hud(){
+  const cur=Math.min(S.stage,4),h=S.hist.filter(x=>x.st===cur);
+  return `<div class="path">${DOMS.map((d,i)=>`<div class="st ${i===S.stage?'on':''} ${i<S.stage?'done':''}"><i>${A(i+1)}</i>${esc(d.n)}<div class="stars">${stageStars(i)||'&nbsp;'}</div></div>`).join('')}</div>
+  <div class="hud"><div><b>${A(S.pts)}</b><span>نقاط</span></div><div><b>${S.streak?'🔥'+A(S.streak):'٠'}</b><span>سلسلة صح</span></div><div><b>${A(Math.min(S.hist.length,30))}/٣٠</b><span>سؤال</span></div></div>
+  ${S.stage<5?`<div class="pips">${Array.from({length:PER},(_,i)=>`<i class="${h[i]?'s'+h[i].s:''}"></i>`).join('')}</div>`:''}`;
+}
+function top(){return `<div class="bar"><h1>تحدي ماما</h1><button class="link" id="sw">${role==='mom'?'👩 ماما':'🧑‍🎓 جاسم'} · تغيير</button></div>`;}
+
+function render(){
+  if(!role){app.innerHTML=`<h1>تحدي ماما</h1><p class="sub">٥ مراحل بترتيب الامتحان، ٦ أسئلة بكل مرحلة. ماما تختار وتصحح، وجاسم يحل.</p>
+   <div class="who"><button class="gold" data-r="mom"><span>👩</span>أنا ماما</button><button data-r="kid"><span>🧑‍🎓</span>أنا جاسم</button></div>
+   <p class="note">افتحوا نفس الرابط على الجوالين: كل واحد يختار نفسه.</p>`;
+   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;LS('mom_role',role);render();});return;}
+  if(mode==='wait'){app.innerHTML=top()+`<div class="wait">يتصل باللعبة<span class="dot"></span></div>`;bindTop();return;}
+  let h=top()+(mode==='local'?`<p class="note">📱 وضع جهاز واحد: ماما تختار وتعطي الجهاز لجاسم. <button class="link" id="flip">${role==='mom'?'سلّم الجهاز لجاسم ←':'← رجّع الجهاز لماما'}</button></p>`:'')+hud();
+  if(S.stage>=5)h+=endScreen();
+  else h+=role==='mom'?momView():kidView();
+  app.innerHTML=h;bindTop();bind();
+}
+function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{role=null;LS('mom_role','');render();};
+  const f=document.getElementById('flip');if(f)f.onclick=()=>{role=role==='mom'?'kid':'mom';LS('mom_role',role);render();};}
+
+function lastBox(){const l=S.last;if(!l)return'';const q=QM[l.id];const m=['❌ غلط','🟡 نص الدرجة','✅ صح'][l.s];
+  return `<div class="card flash"><div class="row"><b style="font-size:20px">${m}</b>${l.s===2&&S.streak>=3?`<span class="tag hot">🔥 سلسلة ${A(S.streak)}!</span>`:''}</div>${q?`<div class="ans"><small>الجواب النموذجي</small>${esc(q.a)}</div>`:''}</div>`;}
+
+function kidView(){
+  const q=QM[S.qid];
+  if(S.phase==='ask'&&q){
+    const opts=q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-o="${i}" class="${pick===i?'pick':''}">${esc(o)}</button>`).join('')}</div>`:'';
+    const ta=q.k!=='mc'?`<textarea id="ta" placeholder="${q.k==='tf'?'إذا خطأ، اكتب التصحيح (اختياري)':'اكتب جوابك هني، أو حل على الورقة'}">${esc(draft)}</textarea>`:'';
+    return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:10px">${qHTML(q)}</div>${opts}${ta}
+      <div class="row" style="margin-top:14px"><button class="gold" id="send" style="flex:1">سلّمت ✋</button></div></div>`;}
+  if(S.phase==='answered')return `<div class="card"><div class="wait">ماما قاعدة تصحح<span class="dot"></span></div><div class="ans his"><small>جوابك</small>${esc(S.ans)||'(حليت على الورقة)'}</div></div>`;
+  return lastBox()+`<div class="card wait">ماما تختار السؤال الجاي من <b>${esc(DOMS[S.stage].n)}</b><span class="dot"></span></div>`;
+}
+
+function momView(){
+  const q=QM[S.qid];
+  if(S.phase==='answered'&&q)return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
+     ${q.o&&q.k==='mc'?`<p class="note">${q.o.map(esc).join(' / ')}</p>`:''}
+     <div class="ans his"><small>جواب جاسم</small>${esc(S.ans)||'(حل على الورقة: شوفي ورقته)'}</div>
+     <div class="ans"><small>الجواب الصح</small>${esc(q.a)}</div>
+     <div class="grade"><button class="g2" data-g="2">✅ صح</button><button class="g1" data-g="1">🟡 نص</button><button class="g0" data-g="0">❌ غلط</button></div></div>`;
+  if(S.phase==='ask'&&q)return `<div class="card"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
+     <div class="ans"><small>الجواب الصح (لا تقرينه له)</small>${esc(q.a)}</div>
+     <div class="wait">جاسم قاعد يحل<span class="dot"></span></div><div class="row"><button id="cancel">↩︎ غيّري السؤال</button></div></div>`;
+  const u=used(),d=S.stage;let L=Q.filter(x=>x.d===d);
+  L=tab==='all'?L.filter(x=>!x.idea):tab==='rep'?L.filter(x=>x.r>=2).sort((a,b)=>b.r-a.r):L.filter(x=>x.idea);
+  const n=S.hist.filter(x=>x.st===d).length;
+  return lastBox()+`<div class="card"><div class="qtxt">المرحلة ${A(d+1)}: ${esc(DOMS[d].n)}</div><p class="note" style="margin-top:2px">باقي ${A(PER-n)} من ${A(PER)}. اختاري سؤال يطلع عند جاسم.</p>
+   <div class="tabs"><button data-t="all" class="${tab==='all'?'on':''}">📋 كل اللي يات</button><button data-t="rep" class="${tab==='rep'?'on':''}">🔁 المكرر وايد</button><button data-t="idea" class="${tab==='idea'?'on':''}">💡 الأفكار المتوقعة</button></div>
+   <div class="row" style="margin-bottom:10px"><button class="gold" id="rnd">🎲 سؤال عشوائي من هالقائمة</button><span class="note">${A(L.length)} سؤال</span></div>
+   <div class="list">${L.map(x=>`<button class="it ${u.has(x.id)?'used':''}" data-q="${esc(x.id)}">${qHTML(x)}<div>${tags(x)}${u.has(x.id)?'<span class="tag">انسأل</span>':''}</div></button>`).join('')}</div></div>
+   <div class="row"><button class="link" id="reset">${sure?'متأكدة؟ اضغطي مرة ثانية للتصفير':'🔄 ابدأ التحدي من جديد'}</button></div>`;
+}
+
+function endScreen(){const tot=S.hist.reduce((a,x)=>a+x.s,0),ok=S.hist.filter(x=>x.s===2).length;
+  const wrong=S.hist.filter(x=>x.s<2).map(x=>QM[x.id]).filter(Boolean);
+  return `<div class="card big flash"><div class="e">🏆</div><h1>خلص التحدي!</h1><p class="qtxt">${A(ok)} صح من ${A(S.hist.length)} · ${A(S.pts)} نقطة · أطول سلسلة 🔥${A(S.best)}</p>
+   <p class="stars" style="font-size:26px">${DOMS.map((_,i)=>stageStars(i)).join(' · ')}</p></div>
+   ${wrong.length?`<div class="card"><div class="qtxt">راجع هذول (${A(wrong.length)})</div>${wrong.map(q=>`<div class="ans"><b>${qHTML(q)}</b><br>${esc(q.a)}</div>`).join('')}</div>`:''}
+   ${role==='mom'?`<div class="row"><button class="gold" id="reset">${sure?'متأكدة؟ اضغطي مرة ثانية':'🔄 تحدي جديد'}</button></div>`:''}`;}
+
+function bind(){
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
+  const r=document.getElementById('rnd');if(r)r.onclick=()=>{const u=used();let L=Q.filter(x=>x.d===S.stage&&(tab==='all'?!x.idea:tab==='rep'?x.r>=2:x.idea));const f=L.filter(x=>!u.has(x.id));const p=(f.length?f:L);if(p.length)ask(p[Math.floor(Math.random()*p.length)].id);};
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pick=+b.dataset.o;const ta=document.getElementById('ta');if(ta)draft=ta.value;render();});
+  const ta=document.getElementById('ta');if(ta)ta.oninput=()=>{draft=ta.value;};
+  const sd=document.getElementById('send');if(sd)sd.onclick=()=>{const q=QM[S.qid];if(!q)return;let a=draft.trim();if(q.o&&pick!=null)a=q.o[pick]+(a?' — '+a:'');
+    if(q.o&&pick==null&&!a){toast('اختار جواب أول');return;}
+    const n={...S,phase:'answered',ans:a.slice(0,1500)};draft='';pick=null;if(mode==='local'){role='mom';LS('mom_role',role);}save(n);};
+  const c=document.getElementById('cancel');if(c)c.onclick=()=>save({...S,phase:'idle',qid:null,ans:''});
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
+  const rs=document.getElementById('reset');if(rs)rs.onclick=()=>{if(!sure){sure=true;render();setTimeout(()=>{sure=false},4000);return;}sure=false;save(blank());};
+}
+function ask(id){draft='';pick=null;const n={...S,phase:'ask',qid:id,ans:''};if(mode==='local'){role='kid';LS('mom_role',role);}save(n);}
+function grade(s){
+  const hist=[...S.hist,{id:S.qid,s,st:S.stage}];let n=S.n+1,stage=S.stage;
+  if(n>=PER){n=0;stage++;}
+  const streak=s===2?S.streak+1:0,bonus=s===2&&streak>=3?5:0;
+  save({...S,hist,n,stage,phase:'idle',qid:null,ans:'',pts:S.pts+PTS[s]+bonus,streak,best:Math.max(S.best,streak),last:{id:S.qid,s}});
+}
+
+async function boot(){
+  try{const r=await fetch('isl_mom_q.json');Q=await r.json();}catch(e){app.innerHTML='<h1>تحدي ماما</h1><p class="sub">ما قدرت أحمّل الأسئلة. سكّر الصفحة وافتحها مرة ثانية.</p>';return;}
+  Q.forEach(q=>QM[q.id]=q);render();
+  const fall=setTimeout(()=>{if(mode==='wait')goLocal();},10000);
+  try{db=await window.claude?.use?.('db');}catch(e){db=null;}
+  if(!db){clearTimeout(fall);goLocal();return;}
+  ref=db.doc('game/live');
+  ref.onSnapshot(snap=>{clearTimeout(fall);if(mode==='local')return;mode='live';const d=snap.exists?snap.data():null;S=d?{...blank(),...JSON.parse(JSON.stringify(d))}:blank();
+     const ae=document.activeElement;if(ae&&ae.id==='ta'&&role==='kid'&&S.phase==='ask'&&S.qid===pq){return;}pq=S.qid;render();},
+   err=>{clearTimeout(fall);if(mode==='wait')goLocal();});
+}
+function goLocal(){mode='local';try{const d=JSON.parse(LS('mom_local')||'null');if(d)S={...blank(),...d};}catch(e){}if(!role){role='mom';}render();}
+boot();
+}
+</script>
+
+</html>
