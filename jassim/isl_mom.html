@@ -77,12 +77,13 @@ const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const blank=()=>({stage:0,n:0,phase:'idle',qid:null,ans:'',hist:[],pts:0,streak:0,best:0,last:null,ts:0});
-let pq=null,Q=[],QM={},S=blank(),role=LS('mom_role'),db=null,ref=null,mode='wait',tab='all',draft='',pick=null,sure=false;
+let pq=null,Q=[],QM={},S=blank(),role=LS('mom_role'),db=null,ref=null,mode='wait',tab='all',lvf=3,draft='',pick=null,sure=false;
 const app=document.getElementById('app');
 
 const qHTML=q=>q.k==='fx'?esc(q.s).split(esc(q.u)).join('<u>'+esc(q.u)+'</u>'):esc(q.p);
 const kind=q=>q.idea?'💡 فكرة متوقعة':q.k==='mc'?'🔘 اختر':q.k==='tf'?'✔✘ صح أو خطأ':q.k==='fx'?'🖍 صحّح':'✍️ اكتب';
-const tags=q=>`<span class="tag">${kind(q)}</span>`+(q.r?`<span class="tag${q.r>=2?' hot':''}">${q.r>=3?'🔥':q.r>=2?'🔁':'📌'} ${esc(q.y)}</span>`:'');
+const LV={3:['🔥 متوقع حيل','hot'],2:['✨ متوقع شوي',''],1:['📎 متوقع عادي','']};
+const tags=q=>`<span class="tag">${kind(q)}</span>`+(q.idea&&LV[q.lv]?`<span class="tag ${LV[q.lv][1]}">${LV[q.lv][0]}</span>`:'')+(q.r?`<span class="tag${q.r>=2?' hot':''}">${q.r>=3?'🔥':q.r>=2?'🔁':'📌'} ${esc(q.y)}</span>`:'');
 const stageStars=st=>{const h=S.hist.filter(x=>x.st===st);if(h.length<PER)return'';const sc=h.reduce((a,x)=>a+x.s,0);return sc>=11?'★★★':sc>=8?'★★☆':sc>=5?'★☆☆':'☆☆☆';};
 const used=()=>new Set(S.hist.map(h=>h.id));
 
@@ -137,15 +138,17 @@ function momView(){
      <div class="ans"><small>الجواب الصح</small>${esc(q.a)}</div>
      <div class="grade"><button class="g2" data-g="2">✅ صح</button><button class="g1" data-g="1">🟡 نص</button><button class="g0" data-g="0">❌ غلط</button></div></div>`;
   if(S.phase==='ask'&&q)return `<div class="card"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
-     <div class="ans"><small>الجواب الصح (لا تقرينه له)</small>${esc(q.a)}</div>
+     ${q.why?`<p class="note">💭 ${esc(q.why)}</p>`:''}<div class="ans"><small>الجواب الصح (لا تقرينه له)</small>${esc(q.a)}</div>
      <div class="wait">جاسم قاعد يحل<span class="dot"></span></div><div class="row"><button id="cancel">↩︎ غيّري السؤال</button></div></div>`;
   const u=used(),d=S.stage;let L=Q.filter(x=>x.d===d);
-  L=tab==='all'?L.filter(x=>!x.idea):tab==='rep'?L.filter(x=>x.r>=2).sort((a,b)=>b.r-a.r):L.filter(x=>x.idea);
+  L=tab==='all'?L.filter(x=>!x.idea):tab==='rep'?L.filter(x=>x.r>=2).sort((a,b)=>b.r-a.r):L.filter(x=>x.idea&&(!lvf||x.lv===lvf)).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  const LC=l=>Q.filter(x=>x.d===d&&x.idea&&x.lv===l).length;
   const n=S.hist.filter(x=>x.st===d).length;
   return lastBox()+`<div class="card"><div class="qtxt">المرحلة ${A(d+1)}: ${esc(DOMS[d].n)}</div><p class="note" style="margin-top:2px">باقي ${A(PER-n)} من ${A(PER)}. اختاري سؤال يطلع عند جاسم.</p>
    <div class="tabs"><button data-t="all" class="${tab==='all'?'on':''}">📋 كل اللي يات</button><button data-t="rep" class="${tab==='rep'?'on':''}">🔁 المكرر وايد</button><button data-t="idea" class="${tab==='idea'?'on':''}">💡 الأفكار المتوقعة</button></div>
+   ${tab==='idea'?`<div class="tabs">${[[3,'🔥 حيل'],[2,'✨ شوي'],[1,'📎 عادي'],[0,'الكل']].map(([l,n])=>`<button data-l="${l}" class="${lvf===l?'on':''}">${n} ${l?'('+A(LC(l))+')':''}</button>`).join('')}</div><p class="note">💭 سبب التوقع تحت كل سؤال (مقترح: محسوب من كم مرة يات نفس الجزء بالامتحانات، وهل نفس الفكرة يات قبل).</p>`:''}
    <div class="row" style="margin-bottom:10px"><button class="gold" id="rnd">🎲 سؤال عشوائي من هالقائمة</button><span class="note">${A(L.length)} سؤال</span></div>
-   <div class="list">${L.map(x=>`<button class="it ${u.has(x.id)?'used':''}" data-q="${esc(x.id)}">${qHTML(x)}<div>${tags(x)}${u.has(x.id)?'<span class="tag">انسأل</span>':''}</div></button>`).join('')}</div></div>
+   <div class="list">${L.map(x=>`<button class="it ${u.has(x.id)?'used':''}" data-q="${esc(x.id)}">${qHTML(x)}<div>${tags(x)}${u.has(x.id)?'<span class="tag">انسأل</span>':''}</div>${x.why?`<div class="note" style="margin-top:6px">💭 ${esc(x.why)}</div>`:''}</button>`).join('')}</div></div>
    <div class="row"><button class="link" id="reset">${sure?'متأكدة؟ اضغطي مرة ثانية للتصفير':'🔄 ابدأ التحدي من جديد'}</button></div>`;
 }
 
@@ -158,8 +161,9 @@ function endScreen(){const tot=S.hist.reduce((a,x)=>a+x.s,0),ok=S.hist.filter(x=
 
 function bind(){
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lvf=+b.dataset.l;render();});
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>ask(b.dataset.q));
-  const r=document.getElementById('rnd');if(r)r.onclick=()=>{const u=used();let L=Q.filter(x=>x.d===S.stage&&(tab==='all'?!x.idea:tab==='rep'?x.r>=2:x.idea));const f=L.filter(x=>!u.has(x.id));const p=(f.length?f:L);if(p.length)ask(p[Math.floor(Math.random()*p.length)].id);};
+  const r=document.getElementById('rnd');if(r)r.onclick=()=>{const u=used();let L=Q.filter(x=>x.d===S.stage&&(tab==='all'?!x.idea:tab==='rep'?x.r>=2:x.idea&&(!lvf||x.lv===lvf)));const f=L.filter(x=>!u.has(x.id));const p=(f.length?f:L);if(p.length)ask(p[Math.floor(Math.random()*p.length)].id);};
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pick=+b.dataset.o;const ta=document.getElementById('ta');if(ta)draft=ta.value;render();});
   const ta=document.getElementById('ta');if(ta)ta.oninput=()=>{draft=ta.value;};
   const sd=document.getElementById('send');if(sd)sd.onclick=()=>{const q=QM[S.qid];if(!q)return;let a=draft.trim();if(q.o&&pick!=null)a=q.o[pick]+(a?' — '+a:'');
