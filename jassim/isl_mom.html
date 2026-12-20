@@ -213,6 +213,7 @@ function apply(d){if(!d||(d.ts||0)<(S.ts||0)||(d.ts===S.ts&&S.ts&&mode==='net'))
 async function boot(){
   try{const r=await fetch('isl_mom_q.json');Q=await r.json();}catch(e){app.innerHTML='<h1>تحدي ماما</h1><p class="sub">ما قدرت أحمّل الأسئلة. سكّر الصفحة وافتحها مرة ثانية.</p>';return;}
   Q.forEach(q=>QM[q.id]=q);
+  if(X&&X.ids){X.busy=false;aiRender();return;}
   if(room&&role){joinRoom(room);return;}
   lobby();
 }
@@ -221,9 +222,13 @@ function lobby(){
   <div class="card"><div class="qtxt">👩 ماما</div><p class="note">سوّي غرفة، وعطي الرقم لجاسم.</p><button class="gold" id="mk" style="width:100%">سوّي غرفة جديدة</button></div>
   <div class="card"><div class="qtxt">🧑‍🎓 جاسم</div><p class="note">اكتب رقم الغرفة اللي عند ماما.</p>
    <div class="row"><input id="rc" inputmode="numeric" maxlength="6" placeholder="رقم الغرفة" style="flex:1;font:22px Tajawal;padding:10px;border-radius:14px;border:1px solid var(--line);background:#082e28;color:var(--ink);text-align:center;min-height:50px"><button class="gold" id="jn">ادخل</button></div></div>
+  <div class="card"><div class="qtxt">🤖 الذكاء يختبرني</div><p class="note">الذكاء يسألك ويصحح: صح، ناقص، أو غلط، ويقول لك ليش.</p>
+   <div class="row"><button class="gold" data-ax="e1">الاختبار المتوقع ١</button><button class="gold" data-ax="e2">الاختبار المتوقع ٢</button></div>
+   <div class="row" style="margin-top:10px"><button data-ax="n30">🎲 اختبار جديد كامل (٣٠)</button><button data-ax="n10">⚡ سريع (١٠)</button></div></div>
   <div class="row" style="justify-content:center"><button class="link" id="one">📱 نلعب على جهاز واحد</button></div>`;
   document.getElementById('mk').onclick=()=>{role='mom';LS('mom_role',role);joinRoom(String(100000+Math.floor(Math.random()*900000)),true);};
   document.getElementById('jn').onclick=()=>{const c=document.getElementById('rc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(c.length!==6){toast('الرقم ٦ أرقام');return;}role='kid';LS('mom_role',role);joinRoom(c);};
+  app.querySelectorAll('[data-ax]').forEach(x=>x.onclick=()=>{const v=x.dataset.ax;if(v==='e1')startAI(EXP.e1,'المتوقع ١');else if(v==='e2')startAI(EXP.e2,'المتوقع ٢');else startAI(pickExam(v==='n30'?30:10),v==='n30'?'اختبار كامل':'اختبار سريع');});
   document.getElementById('one').onclick=()=>{role='mom';LS('mom_role',role);goLocal();};
 }
 async function joinRoom(c,fresh){
@@ -237,6 +242,84 @@ async function joinRoom(c,fresh){
   else{setTimeout(()=>{if(mode==='wait'){mode='net';S=blank();render();toast(netOk()?'الغرفة جديدة أو الرقم غلط: تأكد من الرقم':'ما قدرت أتصل، تأكد من النت');}},6000);}
 }
 function goLocal(){mode='local';room='';LS('mom_room','');try{const d=JSON.parse(LS('mom_local')||'null');if(d)S={...blank(),...d};}catch(e){}if(!role){role='mom';}render();}
+/* ===== 🤖 الذكاء يختبرني ===== */
+const EXP={e1:["x5_3", "x5_5", "x5_11", "x5_4", "x0_2", "x1_0", "x0_6", "x1_4", "t_sh", "t_im", "x4_4", "x7_4", "x6_3", "t_mw1", "x8_0", "x8_1", "x10_4", "x10_1", "x11_2", "x11_16", "x11_3", "x11_23", "t_wf2", "x12_0", "x12_15"],e2:["x5_6", "x5_7", "x5_8", "x5_3", "x0_7", "x3_7", "x2_0", "x2_5", "x3_0", "x3_3", "x4_5", "x4_21", "x4_24", "t_am", "x6_19", "x6_23", "x6_18", "t_hz", "x8_9", "x10_6", "x10_5", "x9_10", "x11_22", "x11_5", "x11_17", "t_us", "x12_4", "x12_24", "x12_16"]};
+const AIK=()=>{try{return JSON.parse(localStorage.getItem('jai')||'{}')}catch(e){return {}}};
+let X=null;try{X=JSON.parse(LS('isl_ai')||'null')}catch(e){}
+const xs=()=>LS('isl_ai',JSON.stringify(X));
+function pickExam(n){const per=n>=30?[5,6,6,6,7]:[2,2,2,2,2];let seen=[];try{seen=JSON.parse(LS('isl_ai_seen')||'[]')}catch(e){}const sn=new Set(seen);const out=[];
+  per.forEach((c,d)=>{let pool=Q.filter(q=>q.d===d&&!(q.idea&&q.lv===1));const w=q=>(1+(q.r||0)*2+(q.lv===3?3:q.lv===2?1:0)+(q.k==='tb'?3:0))*(sn.has(q.id)?.25:1);
+    for(let i=0;i<c&&pool.length;i++){const tot=pool.reduce((a,q)=>a+w(q),0);let r=Math.random()*tot,k=0;for(;k<pool.length-1;k++){r-=w(pool[k]);if(r<=0)break;}out.push(pool[k].id);pool.splice(k,1);}});
+  LS('isl_ai_seen',JSON.stringify([...seen,...out].slice(-200)));return out;}
+function startAI(ids,name){X={ids,i:0,res:[],name,busy:false};xs();aiRender();}
+async function callAI(prompt){const k=AIK();if(!k.key)throw {code:'nokey'};
+  if(k.prov==='claude'){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:k.model||'claude-sonnet-5-5',max_tokens:600,messages:[{role:'user',content:prompt}]})});if(!r.ok)throw {code:r.status};const j=await r.json();return j.content.map(c=>c.text||'').join('');}
+  for(const m of [k.model,'gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest'].filter(Boolean)){try{const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k.key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json'}})});if(!r.ok)continue;const j=await r.json();const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('');if(t)return t;}catch(e){}}
+  throw {code:'fail'};}
+const VS={ok:['✅ صح','g2'],half:['🟡 ناقص','g1'],bad:['❌ غلط','g0']};
+async function gradeAI(q,ans,tb){
+  if(q.k==='mc'||q.k==='tf'){const right=q.k==='mc'?q.a:(q.a.startsWith('صح')?'صح':'خطأ');const pk=(ans||'').split(' — ')[0];
+    if(pk===right&&(q.k==='mc'||right==='صح'))return {v:'ok',why:'اخترت الصح.'};
+    if(pk!==right)return {v:'bad',why:'الصح: '+q.a};}
+  if(q.k==='tb'&&q.tt==='cls'){const hit=q.items.filter((it,i)=>(tb[q.key[i]]||[]).includes(it)).length;const miss=q.items.filter((it,i)=>!(tb[q.key[i]]||[]).includes(it));
+    return hit===q.items.length?{v:'ok',why:'كل الخانات صح.'}:{v:hit>=q.items.length/2?'half':'bad',why:'حطيت '+A(hit)+' صح من '+A(q.items.length)+'. الغلط: '+miss.map((it)=>it+' ← '+q.cols[q.key[q.items.indexOf(it)]]).join('، ')};}
+  const need=(q.p.match(/المطلوب ([٠-٩\d]+)/)||[])[1];
+  const prompt=`أنت مصحح امتحان تربية إسلامية للصف الحادي عشر في الكويت. صحّح جواب الطالب مقارنة بالجواب النموذجي.
+القواعد: يكفي المعنى (ما يلزم حرفي)، إلا «اكتب المصطلح» لازم المصطلح نفسه. إذا السؤال يطلب عدداً (${need||'غير محدد'}) وجاب أقل = ناقص. إذا جاب نقطة صح ونقطة غلط = ناقص. إذا ما له علاقة أو فاضي = غلط. التعليل اللي ينقصه جزء أساسي = ناقص.
+السؤال: ${q.k==='fx'?q.s+' (صحّح الكلمة: '+q.u+')':q.p}
+الجواب النموذجي: ${q.a}
+جواب الطالب: ${ans||'(فاضي)'}
+رد JSON بس: {"v":"ok|half|bad","why":"جملة أو جملتين باللهجة الكويتية: ليش صح أو شنو الناقص أو شنو الغلط بالضبط، وشنو الصح"}`;
+  const t=await callAI(prompt);const m=t.match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:t);if(!VS[j.v])j.v='half';return j;}
+function aiRender(){
+  if(!X){lobby();return;}
+  const q=QM[X.ids[X.i]],k=AIK(),done=X.i>=X.ids.length;
+  const okN=X.res.filter(r=>r.v==='ok').length,halfN=X.res.filter(r=>r.v==='half').length;
+  let h=`<div class="bar"><h1>الذكاء يختبرني</h1><button class="link" id="axit">طلوع</button></div>
+   <div class="hud"><div><b>${A(okN)}</b><span>صح</span></div><div><b>${A(halfN)}</b><span>ناقص</span></div><div><b>${A(Math.min(X.i+(done?0:1),X.ids.length))}/${A(X.ids.length)}</b><span>${esc(X.name)}</span></div></div>`;
+  if(!k.key)h+=`<div class="how">⚠️ ما لقيت مفتاح الذكاء بهالمتصفح. افتح موقعك الرئيسي من نفس المتصفح وحط المفتاح بالإعدادات، وبعدين ارجع. للحين: بيطلع لك الجواب الصح وإنت تحكم على نفسك.</div>`;
+  if(done){const bad=X.res.filter(r=>r.v!=='ok');
+    h+=`<div class="card big flash"><div class="e">🏁</div><p class="qtxt">${A(okN)} صح · ${A(halfN)} ناقص · ${A(X.res.length-okN-halfN)} غلط</p><p class="note">الدرجة التقريبية: ${A(Math.round((okN+halfN/2)/X.res.length*60))} من ٦٠</p></div>
+      ${bad.length?`<div class="card"><div class="qtxt">راجع هذول</div>${bad.map(r=>{const q=QM[r.id];return `<div class="ans"><b>${VS[r.v][0]}</b> ${qHTML(q)}<br><small>جوابك</small>${esc(r.ans||'—')}<br><small>ليش</small>${esc(r.why)}<br><small>الجواب الصح</small>${q.k==='tb'?tbl(q.cols,q.tab):esc(q.a)}</div>`}).join('')}</div>`:''}
+      <div class="row"><button class="gold" id="anew">اختبار جديد 🔄</button></div>`;
+    app.innerHTML=h;bindAI();return;}
+  const last=X.res[X.i];
+  if(last){h+=`<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
+     <div class="ans his"><small>جوابك</small>${last.tb?tbl(q.cols,last.tb):esc(last.ans||'—')}</div>
+     <div class="ans" style="border-inline-start-color:${last.v==='ok'?'var(--ok)':last.v==='half'?'var(--half)':'var(--bad)'}"><b style="font-size:20px">${VS[last.v][0]}</b><br>${esc(last.why)}</div>
+     <div class="ans"><small>الجواب النموذجي</small>${q.k==='tb'?tbl(q.cols,q.tab):esc(q.a)}</div>
+     <div class="row" style="margin-top:12px"><button class="gold" id="anext" style="flex:1">${X.i+1<X.ids.length?'السؤال الجاي ←':'النتيجة 🏁'}</button></div></div>`;app.innerHTML=h;bindAI();return;}
+  if(X.self){h+=`<div class="card"><div class="qtxt">${qHTML(q)}</div><div class="ans his"><small>جوابك</small>${esc(X.self.ans||'—')}</div><div class="ans"><small>الجواب الصح</small>${q.k==='tb'?tbl(q.cols,q.tab):esc(q.a)}</div><p class="note">قيّم نفسك بصراحة:</p><div class="grade"><button class="g2" data-sg="ok">✅ صح</button><button class="g1" data-sg="half">🟡 ناقص</button><button class="g0" data-sg="bad">❌ غلط</button></div></div>`;app.innerHTML=h;bindAI();return;}
+  // ask
+  if(tbQ!==q.id){tbQ=q.id;tbSel={};tbFill=[];draft='';pick=null;}
+  let body='';
+  if(q.k==='tb')body=q.tt==='cls'?q.items.map((it,i)=>`<div class="ci"><div>${esc(it)}</div><div class="row" style="margin-top:6px">${q.cols.map((c,ci)=>`<button data-ti="${i}" data-tc="${ci}" class="${tbSel[i]===ci?'pick':''}">${esc(c)}</button>`).join('')}</div></div>`).join('')+tbl(q.cols,q.cols.map((_,ci)=>q.items.filter((_,i)=>tbSel[i]===ci)))
+      :q.cols.map((c,ci)=>`<div class="ci"><b style="color:var(--gold)">${esc(c)}</b><textarea id="tf${ci}" style="min-height:90px;margin-top:6px" placeholder="كل نقطة بسطر">${esc(tbFill[ci]||'')}</textarea></div>`).join('');
+  else{if(q.o)body+=`<div class="opts">${q.o.map((o,i)=>`<button data-o="${i}" class="${pick===i?'pick':''}">${esc(o)}</button>`).join('')}</div>`;if(q.k!=='mc')body+=`<textarea id="ta" placeholder="${q.k==='tf'?'إذا خطأ، اكتب التصحيح':'اكتب جوابك'}">${esc(draft)}</textarea>`;}
+  h+=`<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:10px">${qHTML(q)}</div>${howH(q)}${body}
+    <div class="row" style="margin-top:14px"><button class="gold" id="asend" style="flex:1" ${X.busy?'disabled':''}>${X.busy?'يصحح…':'صحّح لي ✋'}</button></div></div>`;
+  app.innerHTML=h;bindAI();}
+function bindAI(){
+  const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f;};
+  on('axit',()=>{X=null;xs();lobby();});on('anew',()=>{X=null;xs();lobby();});
+  on('anext',()=>{X.i++;xs();aiRender();});
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pick=+b.dataset.o;const t=document.getElementById('ta');if(t)draft=t.value;aiRender();});
+  app.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{tbSel[+b.dataset.ti]=+b.dataset.tc;aiRender();});
+  app.querySelectorAll('[id^=tf]').forEach(t=>t.oninput=()=>{tbFill[+t.id.slice(2)]=t.value;});
+  const ta=document.getElementById('ta');if(ta)ta.oninput=()=>{draft=ta.value;};
+  app.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{X.res[X.i]={id:X.ids[X.i],ans:X.self.ans,tb:X.self.tb,v:b.dataset.sg,why:'قيّمت نفسك'};X.self=null;xs();aiRender();});
+  on('asend',async()=>{const q=QM[X.ids[X.i]];let ans=draft.trim(),tb=null;
+    if(q.k==='tb'){if(q.tt==='cls'){if(Object.keys(tbSel).length<q.items.length){toast('حط كل وحدة بعمود');return;}tb=q.cols.map((_,ci)=>q.items.filter((_,i)=>tbSel[i]===ci));}else tb=q.cols.map((_,ci)=>(tbFill[ci]||'').split(/\n|،|,/).map(x=>x.trim()).filter(Boolean));ans=q.cols.map((c,ci)=>c+': '+tb[ci].join('، ')).join(' | ');}
+    else if(q.o){if(pick==null){toast('اختار جواب');return;}ans=q.o[pick]+(ans?' — '+ans:'');}
+    else if(!ans){toast('اكتب جوابك');return;}
+    if(!AIK().key&&!(q.k==='mc'||(q.k==='tb'&&q.tt==='cls'))){X.self={ans,tb};xs();aiRender();return;}
+    X.busy=true;aiRender();
+    try{const g=await gradeAI(q,ans,tb);X.res[X.i]={id:q.id,ans,tb,v:g.v,why:g.why};}
+    catch(e){X.busy=false;X.self={ans,tb};xs();toast('الذكاء ما رد، قيّم نفسك');aiRender();return;}
+    X.busy=false;xs();aiRender();});
+}
+
+window.__ai={get X(){return X},aiRender:()=>aiRender()};
 boot();
 }
 </script>
