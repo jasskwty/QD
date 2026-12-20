@@ -65,6 +65,7 @@ textarea{width:100%;min-height:120px;font:17px/1.6 Tajawal,sans-serif;border-rad
 .bar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .link{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:40px;padding:4px}
 .flash{animation:f .6s}
+.scroll{overflow-x:auto;margin-top:10px}table.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px;vertical-align:top;text-align:start}.tb th{background:#0a3530;color:var(--gold)}.tb td{background:#082e28}.how{background:#f2c14e18;border:1px dashed var(--gold);border-radius:14px;padding:10px;margin-top:10px;font-size:15px}.ci{background:#0a3530;border-radius:14px;padding:10px;margin-top:10px}.ci .row button{min-height:40px;padding:6px 12px;font-size:15px}.ci .row button.pick{background:var(--gold);color:#3a2700;border-color:var(--gold);font-weight:800}
 @keyframes f{from{transform:scale(.9);opacity:.3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -80,8 +81,11 @@ const blank=()=>({stage:0,n:0,phase:'idle',qid:null,ans:'',hist:[],pts:0,streak:
 let pq=null,Q=[],QM={},S=blank(),role=LS('mom_role'),db=null,ref=null,mode='wait',tab='all',lvf=3,draft='',pick=null,sure=false;
 const app=document.getElementById('app');
 
-const qHTML=q=>q.k==='fx'?esc(q.s).split(esc(q.u)).join('<u>'+esc(q.u)+'</u>'):esc(q.p);
-const kind=q=>q.idea?'💡 فكرة متوقعة':q.k==='mc'?'🔘 اختر':q.k==='tf'?'✔✘ صح أو خطأ':q.k==='fx'?'🖍 صحّح':'✍️ اكتب';
+const qHTML=q=>q.k==='tb'?esc(q.p)+(q.tt==='cls'?'<br><span style="font-weight:500;font-size:.85em">( '+q.items.map(esc).join(' / ')+' )</span>':''):q.k==='fx'?esc(q.s).split(esc(q.u)).join('<u>'+esc(q.u)+'</u>'):esc(q.p);
+const tbl=(cols,L)=>{const n=Math.max(1,...L.map(x=>x.length));return `<div class="scroll"><table class="tb"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${Array.from({length:n},(_,r)=>`<tr>${cols.map((_,c)=>`<td>${esc((L[c]||[])[r]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;};
+const howH=q=>q.how?`<div class="how">📋 <b>بالامتحان يي جدول:</b> ${esc(q.how)}</div>`:'';
+let tbQ=null,tbSel={},tbFill=[];
+const kind=q=>q.k==='tb'?'📋 جدول':q.idea?'💡 فكرة متوقعة':q.k==='mc'?'🔘 اختر':q.k==='tf'?'✔✘ صح أو خطأ':q.k==='fx'?'🖍 صحّح':'✍️ اكتب';
 const LV={3:['🔥 متوقع حيل','hot'],2:['✨ متوقع شوي',''],1:['📎 متوقع عادي','']};
 const tags=q=>`<span class="tag">${kind(q)}</span>`+(q.idea&&LV[q.lv]?`<span class="tag ${LV[q.lv][1]}">${LV[q.lv][0]}</span>`:'')+(q.r?`<span class="tag${q.r>=2?' hot':''}">${q.r>=3?'🔥':q.r>=2?'🔁':'📌'} ${esc(q.y)}</span>`:'');
 const stageStars=st=>{const h=S.hist.filter(x=>x.st===st);if(h.length<PER)return'';const sc=h.reduce((a,x)=>a+x.s,0);return sc>=11?'★★★':sc>=8?'★★☆':sc>=5?'★☆☆':'☆☆☆';};
@@ -120,28 +124,38 @@ function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{if(
   const f=document.getElementById('flip');if(f)f.onclick=()=>{role=role==='mom'?'kid':'mom';LS('mom_role',role);render();};}
 
 function lastBox(){const l=S.last;if(!l)return'';const q=QM[l.id];const m=['❌ غلط','🟡 نص الدرجة','✅ صح'][l.s];
-  return `<div class="card flash"><div class="row"><b style="font-size:20px">${m}</b>${l.s===2&&S.streak>=3?`<span class="tag hot">🔥 سلسلة ${A(S.streak)}!</span>`:''}</div>${q?`<div class="ans"><small>الجواب النموذجي</small>${esc(q.a)}</div>`:''}</div>`;}
+  return `<div class="card flash"><div class="row"><b style="font-size:20px">${m}</b>${l.s===2&&S.streak>=3?`<span class="tag hot">🔥 سلسلة ${A(S.streak)}!</span>`:''}</div>${q?`<div class="ans"><small>الجواب النموذجي</small>${q.k==='tb'?tbl(q.cols,q.tab):esc(q.a)}</div>`:''}</div>`;}
 
 function kidView(){
   const q=QM[S.qid];
+  if(S.phase==='ask'&&q&&q.k==='tb'){if(tbQ!==S.qid){tbQ=S.qid;tbSel={};tbFill=[];}
+    const body=q.tt==='cls'?q.items.map((it,i)=>`<div class="ci"><div>${esc(it)}</div><div class="row" style="margin-top:6px">${q.cols.map((c,ci)=>`<button data-ti="${i}" data-tc="${ci}" class="${tbSel[i]===ci?'pick':''}">${esc(c)}</button>`).join('')}</div></div>`).join('')+tbl(q.cols,q.cols.map((_,ci)=>q.items.filter((_,i)=>tbSel[i]===ci)))
+      :q.cols.map((c,ci)=>`<div class="ci"><b style="color:var(--gold)">${esc(c)}</b><textarea id="tf${ci}" style="min-height:90px;margin-top:6px" placeholder="كل نقطة بسطر">${esc(tbFill[ci]||'')}</textarea></div>`).join('');
+    return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:10px">${qHTML(q)}</div>${howH(q)}${body}
+      <div class="row" style="margin-top:14px"><button class="gold" id="send" style="flex:1">سلّمت ✋</button></div></div>`;}
   if(S.phase==='ask'&&q){
     const opts=q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-o="${i}" class="${pick===i?'pick':''}">${esc(o)}</button>`).join('')}</div>`:'';
     const ta=q.k!=='mc'?`<textarea id="ta" placeholder="${q.k==='tf'?'إذا خطأ، اكتب التصحيح (اختياري)':'اكتب جوابك هني، أو حل على الورقة'}">${esc(draft)}</textarea>`:'';
     return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:10px">${qHTML(q)}</div>${opts}${ta}
       <div class="row" style="margin-top:14px"><button class="gold" id="send" style="flex:1">سلّمت ✋</button></div></div>`;}
-  if(S.phase==='answered')return `<div class="card"><div class="wait">ماما قاعدة تصحح<span class="dot"></span></div><div class="ans his"><small>جوابك</small>${esc(S.ans)||'(حليت على الورقة)'}</div></div>`;
+  if(S.phase==='answered')return `<div class="card"><div class="wait">ماما قاعدة تصحح<span class="dot"></span></div>${q&&q.k==='tb'&&S.tbA?`<div class="ans his"><small>جدولك</small>${tbl(q.cols,S.tbA)}</div>`:`<div class="ans his"><small>جوابك</small>${esc(S.ans)||'(حليت على الورقة)'}</div>`}</div>`;
   return lastBox()+`<div class="card wait">ماما تختار السؤال الجاي من <b>${esc(DOMS[S.stage].n)}</b><span class="dot"></span></div>`;
 }
 
 function momView(){
   const q=QM[S.qid];
+  if(S.phase==='answered'&&q&&q.k==='tb'){const hit=q.tt==='cls'&&S.tbA?q.items.filter((it,i)=>(S.tbA[q.key[i]]||[]).includes(it)).length:null;
+    return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
+     <div class="ans his"><small>جدول جاسم${hit!=null?` — حط ${A(hit)} صح من ${A(q.items.length)}`:''}</small>${S.tbA?tbl(q.cols,S.tbA):esc(S.ans)}</div>
+     <div class="ans"><small>الجدول الصح${q.tt==='fill'?' (يكفي اللي يطلبه السؤال، عادةً ثنتين بكل عمود)':''}</small>${tbl(q.cols,q.tab)}</div>
+     <div class="grade"><button class="g2" data-g="2">✅ صح</button><button class="g1" data-g="1">🟡 نص</button><button class="g0" data-g="0">❌ غلط</button></div></div>`;}
   if(S.phase==='answered'&&q)return `<div class="card flash"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
      ${q.o&&q.k==='mc'?`<p class="note">${q.o.map(esc).join(' / ')}</p>`:''}
      <div class="ans his"><small>جواب جاسم</small>${esc(S.ans)||'(حل على الورقة: شوفي ورقته)'}</div>
      <div class="ans"><small>الجواب الصح</small>${esc(q.a)}</div>
      <div class="grade"><button class="g2" data-g="2">✅ صح</button><button class="g1" data-g="1">🟡 نص</button><button class="g0" data-g="0">❌ غلط</button></div></div>`;
   if(S.phase==='ask'&&q)return `<div class="card"><div>${tags(q)}</div><div class="qtxt" style="margin-top:8px">${qHTML(q)}</div>
-     ${q.why?`<p class="note">💭 ${esc(q.why)}</p>`:''}<div class="ans"><small>الجواب الصح (لا تقرينه له)</small>${esc(q.a)}</div>
+     ${q.why?`<p class="note">💭 ${esc(q.why)}</p>`:''}${howH(q)}<div class="ans"><small>الجواب الصح (لا تقرينه له)</small>${q.k==='tb'?tbl(q.cols,q.tab):esc(q.a)}</div>
      <div class="wait">جاسم قاعد يحل<span class="dot"></span></div><div class="row"><button id="cancel">↩︎ غيّري السؤال</button></div></div>`;
   const u=used(),d=S.stage;let L=Q.filter(x=>x.d===d);
   L=tab==='all'?L.filter(x=>!x.idea):tab==='rep'?L.filter(x=>x.r>=2).sort((a,b)=>b.r-a.r):L.filter(x=>x.idea&&(!lvf||x.lv===lvf)).sort((a,b)=>(b.sc||0)-(a.sc||0));
@@ -151,7 +165,7 @@ function momView(){
    <div class="tabs"><button data-t="all" class="${tab==='all'?'on':''}">📋 كل اللي يات</button><button data-t="rep" class="${tab==='rep'?'on':''}">🔁 المكرر وايد</button><button data-t="idea" class="${tab==='idea'?'on':''}">💡 الأفكار المتوقعة</button></div>
    ${tab==='idea'?`<div class="tabs">${[[3,'🔥 حيل'],[2,'✨ شوي'],[1,'📎 عادي'],[0,'الكل']].map(([l,n])=>`<button data-l="${l}" class="${lvf===l?'on':''}">${n} ${l?'('+A(LC(l))+')':''}</button>`).join('')}</div><p class="note">💭 سبب التوقع تحت كل سؤال (مقترح: محسوب من كم مرة يات نفس الجزء بالامتحانات، وهل نفس الفكرة يات قبل).</p>`:''}
    <div class="row" style="margin-bottom:10px"><button class="gold" id="rnd">🎲 سؤال عشوائي من هالقائمة</button><span class="note">${A(L.length)} سؤال</span></div>
-   <div class="list">${L.map(x=>`<button class="it ${u.has(x.id)?'used':''}" data-q="${esc(x.id)}">${qHTML(x)}<div>${tags(x)}${u.has(x.id)?'<span class="tag">انسأل</span>':''}</div>${x.why?`<div class="note" style="margin-top:6px">💭 ${esc(x.why)}</div>`:''}</button>`).join('')}</div></div>
+   <div class="list">${L.map(x=>`<button class="it ${u.has(x.id)?'used':''}" data-q="${esc(x.id)}">${qHTML(x)}<div>${tags(x)}${u.has(x.id)?'<span class="tag">انسأل</span>':''}</div>${x.why?`<div class="note" style="margin-top:6px">💭 ${esc(x.why)}</div>`:''}${x.how?`<div class="note" style="margin-top:6px">📋 بالامتحان: ${esc(x.how)}</div>`:''}</button>`).join('')}</div></div>
    <div class="row"><button class="link" id="reset">${sure?'متأكدة؟ اضغطي مرة ثانية للتصفير':'🔄 ابدأ التحدي من جديد'}</button></div>`;
 }
 
@@ -169,14 +183,18 @@ function bind(){
   const r=document.getElementById('rnd');if(r)r.onclick=()=>{const u=used();let L=Q.filter(x=>x.d===S.stage&&(tab==='all'?!x.idea:tab==='rep'?x.r>=2:x.idea&&(!lvf||x.lv===lvf)));const f=L.filter(x=>!u.has(x.id));const p=(f.length?f:L);if(p.length)ask(p[Math.floor(Math.random()*p.length)].id);};
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{pick=+b.dataset.o;const ta=document.getElementById('ta');if(ta)draft=ta.value;render();});
   const ta=document.getElementById('ta');if(ta)ta.oninput=()=>{draft=ta.value;};
-  const sd=document.getElementById('send');if(sd)sd.onclick=()=>{const q=QM[S.qid];if(!q)return;let a=draft.trim();if(q.o&&pick!=null)a=q.o[pick]+(a?' — '+a:'');
+  app.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{tbSel[+b.dataset.ti]=+b.dataset.tc;render();});
+  app.querySelectorAll('[id^=tf]').forEach(t=>t.oninput=()=>{tbFill[+t.id.slice(2)]=t.value;});
+  const sd=document.getElementById('send');if(sd)sd.onclick=()=>{const q=QM[S.qid];if(!q)return;
+    if(q.k==='tb'){let L;if(q.tt==='cls'){if(Object.keys(tbSel).length<q.items.length){toast('حط كل وحدة بعمود');return;}L=q.cols.map((_,ci)=>q.items.filter((_,i)=>tbSel[i]===ci));}else L=q.cols.map((_,ci)=>(tbFill[ci]||'').split(/\n|،|,/).map(x=>x.trim()).filter(Boolean).map(x=>x.slice(0,120)).slice(0,8));
+      const n={...S,phase:'answered',tbA:L,ans:q.cols.map((c,ci)=>c+': '+L[ci].join('، ')).join(' | ').slice(0,500)};tbSel={};tbFill=[];if(mode==='local'){role='mom';LS('mom_role',role);}save(n);return;}let a=draft.trim();if(q.o&&pick!=null)a=q.o[pick]+(a?' — '+a:'');
     if(q.o&&pick==null&&!a){toast('اختار جواب أول');return;}
     const n={...S,phase:'answered',ans:a.slice(0,500)};draft='';pick=null;if(mode==='local'){role='mom';LS('mom_role',role);}save(n);};
   const c=document.getElementById('cancel');if(c)c.onclick=()=>save({...S,phase:'idle',qid:null,ans:''});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   const rs=document.getElementById('reset');if(rs)rs.onclick=()=>{if(!sure){sure=true;render();setTimeout(()=>{sure=false},4000);return;}sure=false;save(blank());};
 }
-function ask(id){draft='';pick=null;const n={...S,phase:'ask',qid:id,ans:''};if(mode==='local'){role='kid';LS('mom_role',role);}save(n);}
+function ask(id){draft='';pick=null;const n={...S,phase:'ask',qid:id,ans:'',tbA:null};if(mode==='local'){role='kid';LS('mom_role',role);}save(n);}
 function grade(s){
   const hist=[...S.hist,{id:S.qid,s,st:S.stage}];let n=S.n+1,stage=S.stage;
   if(n>=PER){n=0;stage++;}
@@ -206,7 +224,7 @@ async function joinRoom(c,fresh){
   const tp=NT+SALT+c;
   if(fresh){S=blank();mode='net';await save(S);}
   else{try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length){const m=JSON.parse(ls[ls.length-1]);S={...blank(),...JSON.parse(m.message)};}else S=blank();}catch(e){toast('ما قدرت أوصل للغرفة');}mode='net';render();}
-  const apply=d=>{if((d.ts||0)<(S.ts||0)||(d.ts===S.ts&&mode==='net'&&S.ts))return false;S={...blank(),...d};const ae=document.activeElement;if(ae&&ae.id==='ta'&&role==='kid'&&S.phase==='ask'&&S.qid===pq)return true;pq=S.qid;render();return true;};
+  const apply=d=>{if((d.ts||0)<(S.ts||0)||(d.ts===S.ts&&mode==='net'&&S.ts))return false;S={...blank(),...d};const ae=document.activeElement;if(ae&&/^(ta|tf)/.test(ae.id)&&role==='kid'&&S.phase==='ask'&&S.qid===pq)return true;pq=S.qid;render();return true;};
   clearInterval(window.__pl);let tick=0;window.__pl=setInterval(async()=>{if(mode!=='net'||document.hidden)return;tick++;if(tick%(sseOk?9:3))return;try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message));}catch(e){}},5000);
   if(es)es.close();es=new EventSource(tp+'/sse');es.onopen=()=>{sseOk=true};es.onerror=()=>{sseOk=false};
   es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event&&m.event!=='message')return;apply(JSON.parse(m.message));}catch(e){}};
