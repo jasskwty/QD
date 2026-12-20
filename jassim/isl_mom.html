@@ -69,6 +69,7 @@ textarea{width:100%;min-height:120px;font:17px/1.6 Tajawal,sans-serif;border-rad
 @keyframes f{from{transform:scale(.9);opacity:.3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <div class="wrap" id="app"><h1>تحدي ماما</h1><p class="sub">يحمّل الأسئلة…</p></div>
 <script>
 {
@@ -93,10 +94,11 @@ const used=()=>new Set(S.hist.map(h=>h.id));
 
 async function save(next){
   next.ts=Date.now();
-  if(mode==='net'){S=next;render();const body=JSON.stringify(next);let why='';
-    for(const w of [0,2500,6000,12000]){if(w)await new Promise(r=>setTimeout(r,w));if(S.ts!==next.ts)return;
-      try{const r=await fetch(NT+SALT+room,{method:'POST',body});if(r.ok){lastPub=Date.now();return;}why=r.status;}catch(e){why='net';}}
-    toast(why===429?'السيرفر زحمة، انتظر دقيقة وجرب':'ما انرسل ('+why+')، تأكد من النت وجرب');return;}
+  if(mode==='net'){S=next;render();const body=JSON.stringify(next);
+    for(const w of [0,1500,4000,8000]){if(w)await new Promise(r=>setTimeout(r,w));if(S.ts!==next.ts)return;
+      const live=cl.filter(c=>c.connected);if(!live.length)continue;
+      const ok=await Promise.any(live.map(c=>new Promise((res,rej)=>c.publish(TOP+room,body,{qos:1,retain:true},e=>e?rej(e):res(1))))).catch(()=>0);if(ok)return;}
+    toast('ما انرسل: النت مقطوع؟ جرّب مرة ثانية');return;}
   else{S=next;LS('mom_local',JSON.stringify(S));render();}
 }
 let tt=null;function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;z-index:9';document.body.append(d);setTimeout(()=>d.remove(),2500);}
@@ -107,7 +109,7 @@ function hud(){
   <div class="hud"><div><b>${A(S.pts)}</b><span>نقاط</span></div><div><b>${S.streak?'🔥'+A(S.streak):'٠'}</b><span>سلسلة صح</span></div><div><b>${A(Math.min(S.hist.length,30))}/٣٠</b><span>سؤال</span></div></div>
   ${S.stage<5?`<div class="pips">${Array.from({length:PER},(_,i)=>`<i class="${h[i]?'s'+h[i].s:''}"></i>`).join('')}</div>`:''}`;
 }
-function top(){return `<div class="bar"><h1>تحدي ماما</h1><button class="link" id="sw">${role==='mom'?'👩 ماما':'🧑‍🎓 جاسم'} · طلوع</button></div>`+(mode==='net'?`<p class="note">🔑 رقم الغرفة: <b style="font-size:22px;color:var(--gold);letter-spacing:3px">${A(room)}</b>${role==='mom'?' — عطه لجاسم':''}</p>`:'');}
+function top(){return `<div class="bar"><h1>تحدي ماما</h1><button class="link" id="sw">${role==='mom'?'👩 ماما':'🧑‍🎓 جاسم'} · طلوع</button></div>`+(mode==='net'?`<p class="note"><span id="nd">${netOk()?'🟢 متصل':'🔴 يحاول يتصل…'}</span> · 🔑 رقم الغرفة: <b style="font-size:22px;color:var(--gold);letter-spacing:3px">${A(room)}</b>${role==='mom'?' — عطه لجاسم':''}</p>`:'');}
 
 function render(){
   if(!role&&false){app.innerHTML=`<h1>تحدي ماما</h1><p class="sub">٥ مراحل بترتيب الامتحان، ٦ أسئلة بكل مرحلة. ماما تختار وتصحح، وجاسم يحل.</p>
@@ -120,7 +122,7 @@ function render(){
   else h+=role==='mom'?momView():kidView();
   app.innerHTML=h;bindTop();bind();
 }
-function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{if(es){es.close();es=null;}role=null;room='';LS('mom_role','');LS('mom_room','');mode='wait';S=blank();lobby();};
+function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{cl.forEach(x=>{try{x.end(true)}catch(e){}});cl=[];role=null;room='';LS('mom_role','');LS('mom_room','');mode='wait';S=blank();lobby();};
   const f=document.getElementById('flip');if(f)f.onclick=()=>{role=role==='mom'?'kid':'mom';LS('mom_role',role);render();};}
 
 function lastBox(){const l=S.last;if(!l)return'';const q=QM[l.id];const m=['❌ غلط','🟡 نص الدرجة','✅ صح'][l.s];
@@ -202,7 +204,12 @@ function grade(s){
   save({...S,hist,n,stage,phase:'idle',qid:null,ans:'',pts:S.pts+PTS[s]+bonus,streak,best:Math.max(S.best,streak),last:{id:S.qid,s}});
 }
 
-let sseOk=false,lastPub=0;const NT='https://ntfy.sh/',SALT='jqisl7r2k-';let room=LS('mom_room')||'',es=null;
+const TOP='jqisl7r2k/room/',BR=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+let room=LS('mom_room')||'',cl=[];
+const netOk=()=>cl.some(c=>c.connected);
+function netDot(){const d=document.getElementById('nd');if(d)d.textContent=netOk()?'🟢 متصل':'🔴 يحاول يتصل…';}
+function apply(d){if(!d||(d.ts||0)<(S.ts||0)||(d.ts===S.ts&&S.ts&&mode==='net'))return;S={...blank(),...d};if(mode!=='net'){mode='net';}
+  const ae=document.activeElement;if(ae&&/^(ta|tf)/.test(ae.id)&&role==='kid'&&S.phase==='ask'&&S.qid===pq){netDot();return;}pq=S.qid;render();}
 async function boot(){
   try{const r=await fetch('isl_mom_q.json');Q=await r.json();}catch(e){app.innerHTML='<h1>تحدي ماما</h1><p class="sub">ما قدرت أحمّل الأسئلة. سكّر الصفحة وافتحها مرة ثانية.</p>';return;}
   Q.forEach(q=>QM[q.id]=q);
@@ -221,13 +228,13 @@ function lobby(){
 }
 async function joinRoom(c,fresh){
   room=c;LS('mom_room',c);mode='wait';render();
-  const tp=NT+SALT+c;
-  if(fresh){S=blank();mode='net';await save(S);}
-  else{try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length){const m=JSON.parse(ls[ls.length-1]);S={...blank(),...JSON.parse(m.message)};}else S=blank();}catch(e){toast('ما قدرت أوصل للغرفة');}mode='net';render();}
-  const apply=d=>{if((d.ts||0)<(S.ts||0)||(d.ts===S.ts&&mode==='net'&&S.ts))return false;S={...blank(),...d};const ae=document.activeElement;if(ae&&/^(ta|tf)/.test(ae.id)&&role==='kid'&&S.phase==='ask'&&S.qid===pq)return true;pq=S.qid;render();return true;};
-  clearInterval(window.__pl);let tick=0;window.__pl=setInterval(async()=>{if(mode!=='net'||document.hidden)return;tick++;if(tick%(sseOk?9:3))return;try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message));}catch(e){}},5000);
-  if(es)es.close();es=new EventSource(tp+'/sse');es.onopen=()=>{sseOk=true};es.onerror=()=>{sseOk=false};
-  es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event&&m.event!=='message')return;apply(JSON.parse(m.message));}catch(e){}};
+  if(typeof mqtt==='undefined'){app.innerHTML+='<p class="note">ما قدرت أحمّل أداة الاتصال. سكّر الصفحة وافتحها مرة ثانية، أو العبوا على جهاز واحد.</p>';return;}
+  cl.forEach(x=>{try{x.end(true)}catch(e){}});cl=[];
+  BR.forEach(u=>{const x=mqtt.connect(u,{reconnectPeriod:4000,connectTimeout:8000,clean:true,clientId:'jq'+Math.random().toString(16).slice(2,10)});
+    x.on('connect',()=>{x.subscribe(TOP+c,{qos:1});netDot();});x.on('close',netDot);x.on('offline',netDot);x.on('error',()=>{});
+    x.on('message',(t,m)=>{try{apply(JSON.parse(m.toString()))}catch(e){}});cl.push(x);});
+  if(fresh){S=blank();mode='net';render();const t0=Date.now();while(!netOk()&&Date.now()-t0<10000)await new Promise(r=>setTimeout(r,300));save(blank());}
+  else{setTimeout(()=>{if(mode==='wait'){mode='net';S=blank();render();toast(netOk()?'الغرفة جديدة أو الرقم غلط: تأكد من الرقم':'ما قدرت أتصل، تأكد من النت');}},6000);}
 }
 function goLocal(){mode='local';room='';LS('mom_room','');try{const d=JSON.parse(LS('mom_local')||'null');if(d)S={...blank(),...d};}catch(e){}if(!role){role='mom';}render();}
 boot();
