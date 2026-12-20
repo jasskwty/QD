@@ -88,7 +88,7 @@ const used=()=>new Set(S.hist.map(h=>h.id));
 
 async function save(next){
   next.ts=Date.now();
-  if(mode==='live'){try{await ref.set(next)}catch(e){toast('ما انحفظ، جرب مرة ثانية');return}}
+  if(mode==='net'){S=next;render();try{const r=await fetch(NT+SALT+room,{method:'POST',body:JSON.stringify(next)});if(!r.ok)throw 0;}catch(e){toast('ما انرسل، تأكد من النت وجرب مرة ثانية');}return;}
   else{S=next;LS('mom_local',JSON.stringify(S));render();}
 }
 let tt=null;function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#000c;padding:10px 16px;border-radius:12px;z-index:9';document.body.append(d);setTimeout(()=>d.remove(),2500);}
@@ -99,10 +99,10 @@ function hud(){
   <div class="hud"><div><b>${A(S.pts)}</b><span>نقاط</span></div><div><b>${S.streak?'🔥'+A(S.streak):'٠'}</b><span>سلسلة صح</span></div><div><b>${A(Math.min(S.hist.length,30))}/٣٠</b><span>سؤال</span></div></div>
   ${S.stage<5?`<div class="pips">${Array.from({length:PER},(_,i)=>`<i class="${h[i]?'s'+h[i].s:''}"></i>`).join('')}</div>`:''}`;
 }
-function top(){return `<div class="bar"><h1>تحدي ماما</h1><button class="link" id="sw">${role==='mom'?'👩 ماما':'🧑‍🎓 جاسم'} · تغيير</button></div>`;}
+function top(){return `<div class="bar"><h1>تحدي ماما</h1><button class="link" id="sw">${role==='mom'?'👩 ماما':'🧑‍🎓 جاسم'} · طلوع</button></div>`+(mode==='net'?`<p class="note">🔑 رقم الغرفة: <b style="font-size:22px;color:var(--gold);letter-spacing:3px">${A(room)}</b>${role==='mom'?' — عطه لجاسم':''}</p>`:'');}
 
 function render(){
-  if(!role){app.innerHTML=`<h1>تحدي ماما</h1><p class="sub">٥ مراحل بترتيب الامتحان، ٦ أسئلة بكل مرحلة. ماما تختار وتصحح، وجاسم يحل.</p>
+  if(!role&&false){app.innerHTML=`<h1>تحدي ماما</h1><p class="sub">٥ مراحل بترتيب الامتحان، ٦ أسئلة بكل مرحلة. ماما تختار وتصحح، وجاسم يحل.</p>
    <div class="who"><button class="gold" data-r="mom"><span>👩</span>أنا ماما</button><button data-r="kid"><span>🧑‍🎓</span>أنا جاسم</button></div>
    <p class="note">افتحوا نفس الرابط على الجوالين: كل واحد يختار نفسه.</p>`;
    app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;LS('mom_role',role);render();});return;}
@@ -112,7 +112,7 @@ function render(){
   else h+=role==='mom'?momView():kidView();
   app.innerHTML=h;bindTop();bind();
 }
-function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{role=null;LS('mom_role','');render();};
+function bindTop(){const b=document.getElementById('sw');if(b)b.onclick=()=>{if(es){es.close();es=null;}role=null;room='';LS('mom_role','');LS('mom_room','');mode='wait';S=blank();lobby();};
   const f=document.getElementById('flip');if(f)f.onclick=()=>{role=role==='mom'?'kid':'mom';LS('mom_role',role);render();};}
 
 function lastBox(){const l=S.last;if(!l)return'';const q=QM[l.id];const m=['❌ غلط','🟡 نص الدرجة','✅ صح'][l.s];
@@ -164,7 +164,7 @@ function bind(){
   const ta=document.getElementById('ta');if(ta)ta.oninput=()=>{draft=ta.value;};
   const sd=document.getElementById('send');if(sd)sd.onclick=()=>{const q=QM[S.qid];if(!q)return;let a=draft.trim();if(q.o&&pick!=null)a=q.o[pick]+(a?' — '+a:'');
     if(q.o&&pick==null&&!a){toast('اختار جواب أول');return;}
-    const n={...S,phase:'answered',ans:a.slice(0,1500)};draft='';pick=null;if(mode==='local'){role='mom';LS('mom_role',role);}save(n);};
+    const n={...S,phase:'answered',ans:a.slice(0,500)};draft='';pick=null;if(mode==='local'){role='mom';LS('mom_role',role);}save(n);};
   const c=document.getElementById('cancel');if(c)c.onclick=()=>save({...S,phase:'idle',qid:null,ans:''});
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>grade(+b.dataset.g));
   const rs=document.getElementById('reset');if(rs)rs.onclick=()=>{if(!sure){sure=true;render();setTimeout(()=>{sure=false},4000);return;}sure=false;save(blank());};
@@ -177,18 +177,34 @@ function grade(s){
   save({...S,hist,n,stage,phase:'idle',qid:null,ans:'',pts:S.pts+PTS[s]+bonus,streak,best:Math.max(S.best,streak),last:{id:S.qid,s}});
 }
 
+const NT='https://ntfy.sh/',SALT='jqisl7r2k-';let room=LS('mom_room')||'',es=null;
 async function boot(){
   try{const r=await fetch('isl_mom_q.json');Q=await r.json();}catch(e){app.innerHTML='<h1>تحدي ماما</h1><p class="sub">ما قدرت أحمّل الأسئلة. سكّر الصفحة وافتحها مرة ثانية.</p>';return;}
-  Q.forEach(q=>QM[q.id]=q);render();
-  const fall=setTimeout(()=>{if(mode==='wait')goLocal();},10000);
-  try{db=await window.claude?.use?.('db');}catch(e){db=null;}
-  if(!db){clearTimeout(fall);goLocal();return;}
-  ref=db.doc('game/live');
-  ref.onSnapshot(snap=>{clearTimeout(fall);if(mode==='local')return;mode='live';const d=snap.exists?snap.data():null;S=d?{...blank(),...JSON.parse(JSON.stringify(d))}:blank();
-     const ae=document.activeElement;if(ae&&ae.id==='ta'&&role==='kid'&&S.phase==='ask'&&S.qid===pq){return;}pq=S.qid;render();},
-   err=>{clearTimeout(fall);if(mode==='wait')goLocal();});
+  Q.forEach(q=>QM[q.id]=q);
+  if(room&&role){joinRoom(room);return;}
+  lobby();
 }
-function goLocal(){mode='local';try{const d=JSON.parse(LS('mom_local')||'null');if(d)S={...blank(),...d};}catch(e){}if(!role){role='mom';}render();}
+function lobby(){
+  app.innerHTML=`<h1>تحدي ماما</h1><p class="sub">٥ مراحل بترتيب الامتحان، ٦ أسئلة بكل مرحلة. ماما تختار وتصحح، وجاسم يحل.</p>
+  <div class="card"><div class="qtxt">👩 ماما</div><p class="note">سوّي غرفة، وعطي الرقم لجاسم.</p><button class="gold" id="mk" style="width:100%">سوّي غرفة جديدة</button></div>
+  <div class="card"><div class="qtxt">🧑‍🎓 جاسم</div><p class="note">اكتب رقم الغرفة اللي عند ماما.</p>
+   <div class="row"><input id="rc" inputmode="numeric" maxlength="6" placeholder="رقم الغرفة" style="flex:1;font:22px Tajawal;padding:10px;border-radius:14px;border:1px solid var(--line);background:#082e28;color:var(--ink);text-align:center;min-height:50px"><button class="gold" id="jn">ادخل</button></div></div>
+  <div class="row" style="justify-content:center"><button class="link" id="one">📱 نلعب على جهاز واحد</button></div>`;
+  document.getElementById('mk').onclick=()=>{role='mom';LS('mom_role',role);joinRoom(String(100000+Math.floor(Math.random()*900000)),true);};
+  document.getElementById('jn').onclick=()=>{const c=document.getElementById('rc').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(c.length!==6){toast('الرقم ٦ أرقام');return;}role='kid';LS('mom_role',role);joinRoom(c);};
+  document.getElementById('one').onclick=()=>{role='mom';LS('mom_role',role);goLocal();};
+}
+async function joinRoom(c,fresh){
+  room=c;LS('mom_room',c);mode='wait';render();
+  const tp=NT+SALT+c;
+  if(fresh){S=blank();mode='net';await save(S);}
+  else{try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length){const m=JSON.parse(ls[ls.length-1]);S={...blank(),...JSON.parse(m.message)};}else S=blank();}catch(e){toast('ما قدرت أوصل للغرفة');}mode='net';render();}
+  const apply=d=>{if((d.ts||0)<(S.ts||0)||(d.ts===S.ts&&mode==='net'&&S.ts))return false;S={...blank(),...d};const ae=document.activeElement;if(ae&&ae.id==='ta'&&role==='kid'&&S.phase==='ask'&&S.qid===pq)return true;pq=S.qid;render();return true;};
+  clearInterval(window.__pl);window.__pl=setInterval(async()=>{if(mode!=='net'||document.hidden)return;try{const t=await (await fetch(tp+'/json?poll=1&since=latest')).text();const ls=t.trim().split('\n').filter(Boolean);if(ls.length)apply(JSON.parse(JSON.parse(ls[ls.length-1]).message));}catch(e){}},5000);
+  if(es)es.close();es=new EventSource(tp+'/sse');
+  es.onmessage=ev=>{try{const m=JSON.parse(ev.data);if(m.event&&m.event!=='message')return;apply(JSON.parse(m.message));}catch(e){}};
+}
+function goLocal(){mode='local';room='';LS('mom_room','');try{const d=JSON.parse(LS('mom_local')||'null');if(d)S={...blank(),...d};}catch(e){}if(!role){role='mom';}render();}
 boot();
 }
 </script>
