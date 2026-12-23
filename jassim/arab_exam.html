@@ -56,144 +56,25 @@ b,th{font-weight:700}.ex b,.ctx b{color:var(--gold)}.ls b{font-weight:700}p{marg
  table.rs td:first-child{background:rgba(124,156,255,.14);font-weight:700;color:#dbe4ff}
  table.rs td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:2px}
  tr:nth-child(even) td{background:transparent}}
+.rules{display:grid;gap:6px;margin:4px 0}.rl{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 12px;border-radius:12px;background:rgba(124,156,255,.08);border:1px solid rgba(124,156,255,.18)}
+.rl span{color:#c7d2fe;font-size:15px}.rl b{color:var(--gold);text-align:left;font-size:15.5px}.rl b::before{content:"← ";color:var(--mut)}
+details.card summary{cursor:pointer;font-weight:700;color:var(--gold);list-style:none}details.card summary::-webkit-details-marker{display:none}details.card summary::after{content:" ▾";color:var(--mut)}
+@media (max-width:600px){.rl{flex-direction:column;align-items:flex-start;gap:2px}.rl b{text-align:right}}
 </style></head><body><div class="w">
 <h1>زبدة العربي</h1>
 <div class="who">جاسم القناعي · FAN3OON_Q8</div>
-<div class="sub">كل درس: شرح بسيط، وبعده تدريبات من امتحانات الوزارة (٢٠٢٦ و٢٠٢٣) بأجوبتها الرسمية.</div>
+<div class="sub">حل أسئلة امتحانات الوزارة (٢٠٢٦ و٢٠٢٣)، ومع كل سؤال: لو شفت كذا ← اكتب كذا.</div>
 <div class="tabs" id="tabs"></div>
 <div id="app"></div><canvas id="cf"></canvas>
-<div class="note" style="margin-top:18px">الأسئلة والأجوبة من نماذج إجابة الوزارة. الشرح والأمثلة اللي مكتوب جنبها «مقترح» من عندنا. الكتاب والمعلم أهم من أي ملخص.</div>
+<div class="note" style="margin-top:18px">الأسئلة والأجوبة من نماذج إجابة الوزارة. قواعد «شلون تحل» والأسئلة المكتوب عليها «مقترح» من عندنا. الكتاب والمعلم أهم من أي ملخص.</div>
 </div>
 <script>
 /* ===== الدروس: شرح + تدريبات ===== */
-const LS=[
-{id:'irab',t:'علامات الإعراب',s:'أساس كل شي',h:`
-<p>كل كلمة لها حالة: <b>مرفوعة</b> أو <b>منصوبة</b> أو <b>مجرورة</b>. والعلامة تتغير حسب نوع الكلمة:</p>
-<table><tr><th>النوع</th><th>رفع</th><th>نصب</th><th>جر</th></tr>
-<tr><td>مفرد وجمع تكسير</td><td>الضمة</td><td>الفتحة</td><td>الكسرة</td></tr>
-<tr><td>مثنى</td><td>الألف</td><td>الياء</td><td>الياء</td></tr>
-<tr><td>جمع مذكر سالم</td><td>الواو</td><td>الياء</td><td>الياء</td></tr>
-<tr><td>جمع مؤنث سالم</td><td>الضمة</td><td><b>الكسرة</b></td><td>الكسرة</td></tr></table>
-<h3>قالب الإعراب (احفظه)</h3>
-<div class="tip"><b>الكلمة:</b> [وظيفتها] [مرفوع/منصوب/مجرور] وعلامة [رفعه/نصبه/جره] [العلامة] الظاهرة على آخره.</div>
-<div class="ex">سعداءَ: حال منصوبة وعلامة نصبها الفتحة الظاهرة على آخرها. <span class="yr">٢٠٢٦</span></div>
-<div class="ex">مطمئنين: حال منصوبة وعلامة نصبها <b>الياء</b> لأنه جمع مذكر سالم. (مقترح)</div>
-<h3>المرفوعات والمنصوبات</h3>
-<table><tr><th>مرفوع</th><th>منصوب</th><th>مجرور</th></tr>
-<tr><td>الفاعل، نائب الفاعل، المبتدأ، الخبر، اسم كان، خبر إن</td><td>المفعول به، الحال، التمييز، الظرف، المستثنى بإلا (تام مثبت)، خبر كان، اسم إن</td><td>بعد حرف جر، المضاف إليه</td></tr></table>`},
-
-{id:'hal',t:'الحال',s:'تجاوب على: كيف؟',h:`
-<p><b>الحال:</b> اسم <b>منصوب</b> (غالبًا نكرة) يبين <b>هيئة</b> صاحبه وقت الفعل. اسأل: <b>كيف؟</b></p>
-<table><tr><th>نوعها</th><th>مثال</th><th>إعرابها</th></tr>
-<tr><td>مفردة</td><td>يعيشون <b>سعداءَ</b> <span class="yr">٢٠٢٦</span></td><td>حال منصوبة بالفتحة</td></tr>
-<tr><td>جملة اسمية</td><td>يقبل المسلمون على الصلاة <b>وهم خاشعون</b> <span class="yr">٢٠٢٦</span></td><td>في محل نصب حال</td></tr>
-<tr><td>جملة فعلية</td><td>جلس المجتهد <b>يجيب</b> بهدوء <span class="yr">٢٠٢٣</span></td><td>في محل نصب حال</td></tr>
-<tr><td>شبه جملة</td><td>خرج اللاعب من الملعب <b>بسرعة</b> <span class="yr">٢٠٢٣</span></td><td>في محل نصب حال</td></tr></table>
-<div class="tip"><b>الحال جملة اسمية:</b> «و» + ضمير يرجع لصاحب الحال + خبر. مثال: «وهو هادئ»، «وهم خاشعون».</div>
-<div class="tip"><b>حوّل الحال المفردة لجملة:</b> جلس المجتهد <b>هادئًا</b> ← جلس المجتهد <b>وهو هادئ</b>.</div>`},
-
-{id:'tamyiz',t:'التمييز',s:'يزيل الغموض',h:`
-<p><b>التمييز:</b> اسم نكرة <b>منصوب</b> يوضح شي غامض قبله. اسأل: <b>من أي شي؟ في أي شي؟</b></p>
-<table><tr><th>نوعه</th><th>مثال</th></tr>
-<tr><td>بعد عدد</td><td>حفظت ثلاثين <b>آيةً</b> <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td>بعد «أكثر/أفضل» (نسبة)</td><td>أكثر الناس <b>التزامًا</b> <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td>بعد «كم» الاستفهامية</td><td>كم <b>كتابًا</b> قرأت؟ <span class="yr">٢٠٢٣</span></td></tr></table>
-<div class="tip"><b>حوّل إلى تمييز:</b> فهمُ أحمد للغة أكثر من فهم خالد ← أحمد أكثر <b>فهمًا</b> للغة من خالد. <span class="yr">٢٠٢٣</span><br>الطريقة: الكلمة اللي قبل «أكثر» تصير بعدها منصوبة.</div>
-<div class="tip"><b>الفرق بين الحال والتمييز:</b> الحال تجاوب «كيف؟» (هيئة). التمييز يجاوب «شنو بالضبط؟» (نوع الشي).</div>`},
-
-{id:'zarf',t:'الظرف',s:'زمان أو مكان (فيه معنى «في»)',h:`
-<p><b>الظرف:</b> اسم <b>منصوب</b> يبين <b>وقت</b> أو <b>مكان</b> الفعل. لازم يكون فيه معنى «في».</p>
-<table><tr><th>معرب (يتغير آخره)</th><th>مبني (آخره ثابت)</th></tr>
-<tr><td>حولَ: يطوف المعتمرون <b>حولَ</b> الكعبة <span class="yr">٢٠٢٦</span><br>أمامَ، خلفَ، فوقَ، تحتَ، صباحًا، ليلًا، يومَ</td><td><b>حيثُ</b> (مبني على الضم): الحكمة ضالة المؤمن حيثُ وجدها جذبها <span class="yr">٢٠٢٣</span><br><b>قطُّ</b> (مبني على الضم): ما أكلت طعامًا ضارًّا قطُّ <span class="yr">٢٠٢٦</span><br><b>إذا</b> (مبني على السكون، ظرف زمان): فإذا قالوا صدقوا <span class="yr">٢٠٢٣</span><br><b>الآنَ</b> (مبني على الفتح)</td></tr></table>
-<div class="tip"><b>إعراب المبني:</b> ظرف زمان مبني على الضم في محل نصب.</div>
-<div class="tip"><b>قطُّ:</b> تيي بعد نفي للماضي: «ما فعلته قطُّ».</div>`},
-
-{id:'adad',t:'العدد',s:'أكثر شي يخرّب',h:`
-<p>أول شي شوف <b>مفرد</b> المعدود: مذكر ولا مؤنث؟</p>
-<table><tr><th>العدد</th><th>القاعدة</th><th>مذكر (طالب)</th><th>مؤنث (دولة)</th></tr>
-<tr><td>١ و٢</td><td>يوافق</td><td>طالب واحد</td><td>دولة واحدة</td></tr>
-<tr><td>٣ إلى ١٠</td><td><b>يخالف</b>، والمعدود جمع مجرور</td><td>ثلاثةُ طلابٍ</td><td><b>سبعِ</b> دولٍ <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td>١١</td><td>يوافق بجزأيه</td><td><b>أحدَ عشرَ</b> طالبًا <span class="yr">٢٠٢٦</span></td><td>إحدى عشرةَ دولةً</td></tr>
-<tr><td>١٢</td><td>يوافق بجزأيه</td><td>اثنا عشرَ طالبًا</td><td>اثنتا عشرةَ دولةً</td></tr>
-<tr><td>١٣ إلى ١٩</td><td>الأول <b>يخالف</b>، الثاني يوافق</td><td>ثلاثةَ عشرَ طالبًا</td><td><b>ثلاثَ عشرةَ</b> كلمةً <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td>٢٠، ٣٠ ... ٩٠</td><td>لفظ واحد، والمعدود مفرد منصوب</td><td>ثلاثون طالبًا</td><td>ثلاثون <b>آيةً</b> <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td>بضع (٣–٩)</td><td>مثل ٣–١٠: <b>يخالف</b></td><td><b>بضعةُ</b> مساجدَ <span class="yr">٢٠٢٦</span></td><td><b>بضعُ</b> باحثاتٍ <span class="yr">٢٠٢٣</span></td></tr></table>
-<div class="tip"><b>المركب بأل:</b> «أل» على الجزء الأول بس: قرأت <b>الخمسَ عشرةَ</b> قصةً. <span class="yr">٢٠٢٣</span></div>
-<div class="tip"><b>مساجد:</b> مفردها مسجد (مذكر) ← بضعة. <b>كلمة:</b> مؤنث ← ثلاث عشرة. <b>دول:</b> مفردها دولة ← سبع.</div>`},
-
-{id:'istithna',t:'الاستثناء',s:'إلا، غير، ما عدا',h:`
-<p>أول سؤال: <b>هل الجملة فيها نفي؟</b> وثاني سؤال: <b>هل المستثنى منه مذكور؟</b> (الكلمة اللي قبل إلا ونستثني منها)</p>
-<table><tr><th>الحالة</th><th>الحكم</th><th>مثال</th></tr>
-<tr><td>تام مثبت (ما فيه نفي، والمستثنى منه موجود)</td><td><b>منصوب دايمًا</b></td><td>كل الناس تقتدي بهم إلا <b>السفهاءَ</b> <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td>تام منفي</td><td>منصوب أو مثل اللي قبله</td><td>ما حضر الطلاب إلا خالدًا / خالدٌ (مقترح)</td></tr>
-<tr><td>ناقص منفي (المستثنى منه مو مذكور)</td><td><b>حسب مكانه بالجملة</b> (كأن إلا مو موجودة)</td><td>ما صادقت في حياتي إلا <b>صادقًا</b> (مفعول به) <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td>غير / سوى</td><td>تاخذ حكم الاسم اللي بعد إلا، واللي بعدها مضاف إليه مجرور</td><td>لم يتأخر عن الامتحان <b>غيرُ</b> طالبٍ (فاعل) <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td>ما عدا / ما خلا</td><td>اللي بعدها <b>منصوب دايمًا</b></td><td>حضر الشعراء ما عدا <b>شاعرًا</b> <span class="yr">٢٠٢٦</span></td></tr></table>
-<div class="tip"><b>الطريقة السريعة للناقص المنفي:</b> احذف «ما» و«إلا» واقرا الجملة: «لم يتأخر غيرُ طالب» = «تأخر طالبٌ» ← فاعل مرفوع.</div>`},
-
-{id:'fa3il',t:'اسم الفاعل والمفعول',s:'متسامح، محمود، مكرِم',h:`
-<table><tr><th></th><th>من فعل ثلاثي</th><th>من فعل غير ثلاثي</th></tr>
-<tr><td><b>اسم الفاعل</b> (اللي سوا الفعل)</td><td>على وزن <b>فاعِل</b>: كتب ← كاتب</td><td>مضارعه + ميم مضمومة بدل حرف المضارعة + <b>كسر</b> ما قبل الآخر: يتسامح ← <b>متسامِح</b> <span class="yr">٢٠٢٦</span>، يُكرم ← <b>مُكرِم</b></td></tr>
-<tr><td><b>اسم المفعول</b> (اللي وقع عليه الفعل)</td><td>على وزن <b>مفعول</b>: حمد ← <b>محمود</b> <span class="yr">٢٠٢٦</span></td><td>نفس الطريقة + <b>فتح</b> ما قبل الآخر: يُكرم ← مُكرَم</td></tr></table>
-<h3>يعمل عمل فعله</h3>
-<div class="ex">محمودةٌ <b>سيرتُهم</b>: «سيرتهم» <b>نائب فاعل</b> مرفوع، معمول لاسم المفعول. <span class="yr">٢٠٢٣</span></div>
-<div class="ex">العالم مرموقةٌ <b>مكانتُه</b>: «مكانته» نائب فاعل مرفوع (بالضمة). <span class="yr">٢٠٢٦</span></div>
-<div class="ex">المُكرِمُ <b>ضيفَه</b> مقدَّرٌ بين الناس: «ضيفه» <b>مفعول به</b> منصوب لاسم الفاعل. <span class="yr">٢٠٢٣</span></div>
-<div class="tip">اسم الفاعل يعمل مثل الفعل المبني للمعلوم (ياخذ فاعل ومفعول به). اسم المفعول يعمل مثل المبني للمجهول (ياخذ <b>نائب فاعل</b>).</div>`},
-
-{id:'musnad',t:'المسند والمسند إليه',s:'بلاغة',h:`
-<table><tr><th>الجملة</th><th>المسند إليه (المتحدَّث عنه)</th><th>المسند (الكلام عنه)</th></tr>
-<tr><td>فعلية</td><td>الفاعل أو نائب الفاعل</td><td>الفعل</td></tr>
-<tr><td>اسمية</td><td>المبتدأ</td><td>الخبر</td></tr></table>
-<div class="ex">سمعْنا القرآن غضًّا طريًّا كأول ما نزل به الوحي: <b>المسند:</b> سمع / نزل. <b>المسند إليه:</b> الضمير «نا» / الوحي. <span class="yr">٢٠٢٦</span></div>
-<div class="tip">الفخ: «القرآن» هنا مفعول به، مو مسند ولا مسند إليه.</div>`},
-
-{id:'khabar',t:'الخبر والإنشاء',s:'بلاغة',h:`
-<table><tr><th>النوع</th><th>شلون تعرفه</th><th>أمثلة</th></tr>
-<tr><td><b>خبري</b></td><td>تقدر تقول عنه صح أو خطأ</td><td>العلم نافع والجهل ضار <span class="yr">٢٠٢٦</span>، الاعتكاف يطهر النفس <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td><b>إنشائي طلبي</b></td><td>يطلب شي: أمر، نهي، استفهام، نداء، تمني</td><td>لا تهمل، هل؟، يا، ليت</td></tr>
-<tr><td><b>إنشائي غير طلبي</b></td><td>ما يطلب شي: تعجب، مدح وذم (نعم/بئس)، رجاء (عسى/لعل)، قسم</td><td>نعم قائدًا خالد <span class="yr">٢٠٢٦</span>، عسى الشباب يحرصون على الاعتكاف <span class="yr">٢٠٢٣</span></td></tr></table>
-<div class="tip"><b>نعم/بئس، عسى/لعل، ما أجمل!</b> ← كلها إنشائي <b>غير</b> طلبي.</div>`},
-
-{id:'aghrad',t:'الأغراض البلاغية',s:'أمر، نهي، استفهام، نداء، تمني',h:`
-<p>الأسلوب يطلع عن معناه الأصلي لغرض ثاني. شوف <b>منو يكلم منو</b> و<b>شنو القصد</b>.</p>
-<table><tr><th>الغرض</th><th>شلون تعرفه</th><th>مثال من الامتحان</th></tr>
-<tr><td><b>التخيير</b> (أمر)</td><td>أمر بين شيئين بـ«أو»، تختار واحد بس</td><td>اصبر على الفقر أو ارحل لكسب الرزق <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td><b>النصح</b> (أمر/نهي)</td><td>من واحد يبي لك الخير</td><td>لا تهمل قراءة القرآن فتخسر بركته <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td><b>التيئيس</b> (نهي)</td><td>نهي بعد ما فات الأوان، ما في فايدة</td><td>لا تعتذروا قد كفرتم بعد إيمانكم <span class="yr">٢٠٢٦</span></td></tr>
-<tr><td><b>النفي</b> (استفهام)</td><td>الجواب المقصود «لا»</td><td>كيف الرجاء من الخطوب تخلُّصًا من بعد ما أنشبن فيّ مخالبا؟ <span class="yr">٢٠٢٦</span>، هل يتجافى عني الموت ساعةً؟ <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td><b>التحسر</b> (نداء)</td><td>نداء على شي راح أو ميت أو ما يرد</td><td>دعوتك يا بني فلم تجبني <span class="yr">٢٠٢٦</span>، فيا قبر معنٍ كيف واريت جوده <span class="yr">٢٠٢٣</span></td></tr>
-<tr><td>الدعاء (أمر/نهي)</td><td>من الصغير للكبير أو لله</td><td>ربِّ اغفر لي (مقترح)</td></tr>
-<tr><td>التعجيز (أمر)</td><td>يطلب شي مستحيل</td><td>فأتوا بسورة من مثله (مقترح)</td></tr>
-<tr><td>الإباحة (أمر)</td><td>يسمح بشي</td><td>كلوا واشربوا (مقترح)</td></tr></table>
-<h3>صُغ أسلوب</h3>
-<div class="ex">أمر غرضه التخيير: تزوّج هندًا أو أختها / ادرس الطب أو الهندسة. <span class="yr">٢٠٢٦</span></div>
-<div class="ex">تمنٍّ بـ«لو»: لو ترجع أيام الشباب. <span class="yr">٢٠٢٣</span></div>`},
-
-{id:'athar',t:'الأثر الفني',s:'الصورة والطباق',h:`
-<div class="tip"><b>القالب:</b> الصورة/الطباق + <b>توضح وتبرز</b> + المعنى الخاص بالجملة.</div>
-<table><tr><th>الأسلوب</th><th>المثال</th><th>الأثر الفني (الرسمي)</th></tr>
-<tr><td>صورة</td><td>انطلقت نفيسة لتزفّ البشرى إلى خديجة <span class="yr">٢٠٢٦</span></td><td>تبرز جمال الخبر السار والفرح والسعادة به وأهميته</td></tr>
-<tr><td>طباق (العسر/اليسر)</td><td>غنينا زمانًا بالتصعلك والغنى، كما الدهر في أيامه العسر واليسر <span class="yr">٢٠٢٦</span></td><td>توضح طبيعة الزمن وتقلب أحواله</td></tr>
-<tr><td>صورة</td><td>إن الأوهام والظنون هي التي تمرح في جنبات الأرض <span class="yr">٢٠٢٣</span></td><td>بيان انتشار الظنون والأوهام بحرية وخفة في أفهام كثير من الناس</td></tr>
-<tr><td>صورة</td><td>كان القلب وهو يتلقى الآيات كقلب الشجرة يتناول الماء ويكسوها منه <span class="yr">٢٠٢٣</span></td><td>بيان أهمية القرآن في إحياء القلوب، وامتداد أثره على باقي الجسد</td></tr></table>`},
-
-{id:'fahm',t:'الفهم: كرم ومروءة',s:'حاتم الطائي',h:`
-<div class="ctx v"><div class="bt"><span>١- ولا أظلم ابنَ العمِّ إنْ كان إخوتي</span><span>شُهودًا، وقد أودى بإخوته الدهرُ</span></div><div class="bt"><span>٢- غَنِينا زمانًا بالتصعلك والغنى</span><span>كما الدهرُ في أيامه العسرُ واليسرُ</span></div><div class="bt"><span>٣- كَسَتْنا صروفُ الدهر لينًا وغلظةً</span><span>وكُلًّا سقاناه بكأسيهما الدهرُ</span></div><div class="bt"><span>٤- فما زادنا بغيًا على ذي قرابةٍ</span><span>غِنانا، ولا أزرى بأحسابنا الفقرُ</span></div><div class="bt"><span>٥- فقِدْمًا عصيتُ العاذلاتِ وسُلِّطت</span><span>على مُصطفى مالي أناملي العشرُ</span></div><div class="bt"><span>٦- وما ضرّ جارًا يا ابنةَ القوم فاعلمي</span><span>يُجاورني ألّا يكون له سِتْرُ</span></div></div>
-<p class="pg">النص من امتحان ٢٠٢٦. التدريبات تحت هي أسئلته الرسمية.</p>`},
-
-{id:'fahm2',t:'الفهم: خديجة بنت خويلد',s:'وتطبيقي الكهف والرافعي',h:`
-<p>هذي أسئلة الفهم من امتحان ٢٠٢٦: نص <b>خديجة بنت خويلد</b>، وتطبيقي من <b>سورة الكهف</b> (صاحب الجنتين)، وتطبيقي من <b>الرافعي</b> (وحي القلم).</p>
-<div class="tip"><b>شلون تحل الفهم:</b> الجواب دايمًا من النص. ارجع للسطر، وانسخ الفكرة بكلامك، وحط دليل من النص إذا طلب «استدل».</div>`},
-
-{id:'hifz',t:'الحفظ',s:'كرم ومروءة',h:`
-<p>امتحان ٢٠٢٦ عطاك البيت هذا وطلب البيتين اللي بعده:</p>
-<div class="ctx v"><div class="bt"><span>أماويَّ ما يُغني الثراءُ عن الفتى</span><span>إذا حشرجتْ نفسٌ وضاق بها الصدرُ</span></div></div>
-<p>اكتبهم من حفظك بالتدريبات تحت، والموقع يبين لك الكلمات الناقصة.</p>`}
-];
+const LS=[{id:'irab',t:'أعرب',h:`<div class="rules"><div class="rl"><span>لو شفت الكلمة تجاوب «كيف؟»</span><b>حال منصوبة</b></div><div class="rl"><span>لو شفت بعد «أكثر/أفضل» أو بعد عدد</span><b>تمييز منصوب</b></div><div class="rl"><span>لو شفت فيها معنى «في» (وقت/مكان)</span><b>ظرف منصوب</b></div><div class="rl"><span>لو شفت آخرها «ين» أو «ان» (مثنى)</span><b>نصبه وجره بالياء، رفعه بالألف</b></div><div class="rl"><span>لو شفت آخرها «ون/ين» (جمع مذكر)</span><b>رفعه بالواو، نصبه وجره بالياء</b></div><div class="rl"><span>لو شفت آخرها «ات» (جمع مؤنث)</span><b>نصبه بالكسرة</b></div><div class="rl"><span>الشكل</span><b>[الوظيفة] منصوب وعلامة نصبه الفتحة الظاهرة على آخره</b></div></div>`},{id:'hal',t:'الحال',h:`<div class="rules"><div class="rl"><span>لو شفت «حال جملة اسمية»</span><b>و + هو/هم/هي + كلمة: «وهم خاشعون»</b></div><div class="rl"><span>لو شفت «حال جملة فعلية»</span><b>فعل مضارع: «يبتسم»</b></div><div class="rl"><span>لو شفت «حال شبه جملة»</span><b>بـ + كلمة: «بسرعة»</b></div><div class="rl"><span>لو شفت «اجعل الحال المفردة جملة»</span><b>«هادئًا» تصير «وهو هادئ»</b></div><div class="rl"><span>لو شفت «أخرج حالًا»</span><b>الكلمة المنصوبة اللي تجاوب «كيف؟»</b></div></div>`},{id:'tamyiz',t:'التمييز',h:`<div class="rules"><div class="rl"><span>لو شفت «تمييز» بعد عدد ١١–٩٩</span><b>مفرد منصوب: «آيةً»، «طالبًا»</b></div><div class="rl"><span>لو شفت «حوّل إلى تمييز»</span><b>حط الكلمة بعد «أكثر» منصوبة: «أكثر فهمًا»</b></div><div class="rl"><span>لو شفت بعد «كم»</span><b>مفرد منصوب: «كم كتابًا»</b></div></div>`},{id:'zarf',t:'الظرف',h:`<div class="rules"><div class="rl"><span>لو شفت «ظرف معرب»</span><b>حولَ / أمامَ / فوقَ / صباحًا</b></div><div class="rl"><span>لو شفت «ظرف مبني على الضم»</span><b>حيثُ / قطُّ</b></div><div class="rl"><span>لو شفت «ظرف مبني على الفتح»</span><b>الآنَ</b></div><div class="rl"><span>لو شفت «ظرف مبني على السكون»</span><b>إذا</b></div><div class="rl"><span>لو شفت «أخرج ظرف زمان»</span><b>دور: إذا، حين، يوم، صباحًا</b></div><div class="rl"><span>لو شفت «علامة بناء قطُّ أو حيثُ»</span><b>الضمة</b></div></div>`},{id:'adad',t:'العدد',h:`<div class="rules"><div class="rl"><span>أول خطوة</span><b>شوف مفرد الكلمة: مذكر ولا مؤنث</b></div><div class="rl"><span>لو شفت ٣ إلى ١٠، و«بضع»</span><b>عكسه: المذكر بالتاء (ثلاثة، بضعة)، والمؤنث بدون تاء (سبع، بضع)</b></div><div class="rl"><span>لو شفت ١١</span><b>للمذكر أحدَ عشرَ، وللمؤنث إحدى عشرةَ</b></div><div class="rl"><span>لو شفت ١٣ إلى ١٩</span><b>الأول عكس والثاني مثله: ثلاثَ عشرةَ كلمةً</b></div><div class="rl"><span>لو شفت «معرّف بأل»</span><b>«أل» على الأول بس: الخمسَ عشرةَ</b></div><div class="rl"><span>لو شفت ٢٠، ٣٠ ... ٩٠</span><b>بعدها مفرد منصوب: ثلاثون آيةً</b></div></div>`},{id:'istithna',t:'الاستثناء',h:`<div class="rules"><div class="rl"><span>لو شفت ما فيه نفي</span><b>اللي بعد «إلا» منصوب</b></div><div class="rl"><span>لو شفت فيه نفي، وما فيه شي قبل «إلا»</span><b>احذف «ما» و«إلا» وأعرب عادي</b></div><div class="rl"><span>لو شفت «غير»</span><b>حركتها نفس حركة الكلمة لو حطيتها بعد «إلا»</b></div><div class="rl"><span>لو شفت «ما عدا / ما خلا»</span><b>اللي بعدها منصوب دايمًا</b></div><div class="rl"><span>لو شفت «استبدل غير بإلا»</span><b>حط حركة «غير» على الكلمة بعد «إلا»</b></div></div>`},{id:'fa3il',t:'اسم الفاعل والمفعول',h:`<div class="rules"><div class="rl"><span>لو شفت «اسم فاعل لفعل غير ثلاثي»</span><b>يبدأ بـ«مُ» وقبل آخره كسرة: متسامِح، مكرِم</b></div><div class="rl"><span>لو شفت «اسم مفعول لفعل ثلاثي»</span><b>وزن «مفعول»: محمود</b></div><div class="rl"><span>لو شفت «اذكر فعله»</span><b>شيل «مـ»: متسامح تصير تسامح</b></div><div class="rl"><span>لو شفت «معمول لاسم مفعول»</span><b>الكلمة المرفوعة بعده: «سيرتُهم» في «محمودةٌ سيرتُهم»</b></div><div class="rl"><span>لو شفت «اضبط» بعد اسم مفعول</span><b>ضمة (نائب فاعل)</b></div><div class="rl"><span>لو شفت «اضبط» بعد اسم فاعل</span><b>فتحة (مفعول به)</b></div></div>`},{id:'musnad',t:'المسند والمسند إليه',h:`<div class="rules"><div class="rl"><span>لو شفت الجملة تبدأ بفعل</span><b>المسند = الفعل. المسند إليه = الفاعل (حتى لو ضمير: نا، ت، وا)</b></div><div class="rl"><span>لو شفت الجملة تبدأ باسم</span><b>المسند إليه = المبتدأ. المسند = الخبر</b></div><div class="rl"><span>المفعول به</span><b>لا مسند ولا مسند إليه</b></div></div>`},{id:'khabar',t:'خبري أو إنشائي',h:`<div class="rules"><div class="rl"><span>لو شفت تقدر تقول عنه صح أو غلط</span><b>خبري</b></div><div class="rl"><span>لو شفت أمر، «لا تفعل»، «هل/كيف؟»، «يا»، «ليت»</span><b>إنشائي طلبي</b></div><div class="rl"><span>لو شفت «نعم/بئس»، «عسى/لعل»، «ما أجمل!»</span><b>إنشائي غير طلبي</b></div></div>`},{id:'aghrad',t:'الأغراض البلاغية',h:`<div class="rules"><div class="rl"><span>لو شفت أمر فيه «أو»</span><b>التخيير</b></div><div class="rl"><span>لو شفت «لا تفعل» كنصيحة</span><b>النصح</b></div><div class="rl"><span>لو شفت «لا تعتذروا» بعد ما صار الشي</span><b>التيئيس</b></div><div class="rl"><span>لو شفت سؤال جوابه «لا» (ما في أمل)</span><b>النفي</b></div><div class="rl"><span>لو شفت «يا» + ميت أو قبر أو شي راح</span><b>التحسر</b></div><div class="rl"><span>لو شفت أمر أو نهي لله</span><b>الدعاء</b></div><div class="rl"><span>لو شفت يطلب شي مستحيل</span><b>التعجيز</b></div><div class="rl"><span>لو شفت «صغ تخيير»</span><b>افعل كذا أو كذا</b></div><div class="rl"><span>لو شفت «صغ تمنٍّ بلو»</span><b>لو + شي ما يصير</b></div></div>`},{id:'athar',t:'الأثر الفني',h:`<div class="rules"><div class="rl"><span>الشكل</span><b>توضح/تبرز + المعنى + الإحساس</b></div><div class="rl"><span>لو شفت صورة</span><b>تبرز جمال الشي وأهميته</b></div><div class="rl"><span>لو شفت طباق</span><b>توضح المعنى بالتضاد + الفكرة (مثلًا: تقلب أحوال الزمن)</b></div></div>`},{id:'fahm',t:'الفهم: كرم ومروءة',h:`<div class="rules"><div class="rl"><span>لو شفت «وضّح / بيّن»</span><b>دور في النص وانسخ الفكرة بكلامك</b></div><div class="rl"><span>لو شفت «المقصود بـ»</span><b>اشرحها بجملة وحدة</b></div><div class="rl"><span>لو شفت «قد» + فعل ماضي</span><b>التحقيق والتوكيد</b></div><div class="rl"><span>لو شفت «وظّف كلمة»</span><b>جملة بسيطة فيها الكلمة بنفس معناها</b></div></div>`},{id:'fahm2',t:'الفهم: خديجة والتطبيقي',h:`<div class="rules"><div class="rl"><span>لو شفت «استدل»</span><b>انسخ جملة من النص بين «»</b></div><div class="rl"><span>لو شفت «لذلك / لهذا»</span><b>نتيجة</b></div><div class="rl"><span>لو شفت «لأن»</span><b>تعليل</b></div><div class="rl"><span>لو شفت «الأسلوب القصصي»</span><b>للعظة والعبرة</b></div><div class="rl"><span>لو شفت «اجمع»</span><b>اكتب الجمعين إذا تعرفهم</b></div></div>`},{id:'hifz',t:'الحفظ',h:`<div class="rules"><div class="rl"><span>المطلوب</span><b>اكتب البيتين بعد البيت المعطى. الأحمر = نسيته</b></div></div>`}];
 
 /* ===== أسئلة الامتحانات الرسمية =====
 k: mc (o,c) | w (a: أجوبة مقبولة) | open (a: نموذج الإجابة، تصحيح ذاتي) | v (حفظ) */
+const POEM=`<div class="ctx v"><div class="bt"><span>١- ولا أظلم ابنَ العمِّ إنْ كان إخوتي</span><span>شُهودًا، وقد أودى بإخوته الدهرُ</span></div><div class="bt"><span>٢- غَنِينا زمانًا بالتصعلك والغنى</span><span>كما الدهرُ في أيامه العسرُ واليسرُ</span></div><div class="bt"><span>٣- كَسَتْنا صروفُ الدهر لينًا وغلظةً</span><span>وكُلًّا سقاناه بكأسيهما الدهرُ</span></div><div class="bt"><span>٤- فما زادنا بغيًا على ذي قرابةٍ</span><span>غِنانا، ولا أزرى بأحسابنا الفقرُ</span></div><div class="bt"><span>٥- فقِدْمًا عصيتُ العاذلاتِ وسُلِّطت</span><span>على مُصطفى مالي أناملي العشرُ</span></div><div class="bt"><span>٦- وما ضرّ جارًا يا ابنةَ القوم فاعلمي</span><span>يُجاورني ألّا يكون له سِتْرُ</span></div>`;
 const T26n='الصالحون من العباد محترمون يعيشون <b>سعداءَ</b> بين الناس، وهم أكثر الناس <b>التزامًا</b> بأوامر الله تعالى، سيرتهم محمودة، متسامحون مع أنفسهم وغيرهم.';
 const T23n='إنّ المتقين الله في أقوالهم وأفعالهم محمودةٌ سيرتُهم، يعيشون مطمئنين بين الناس، فإذا قالوا صدقوا، وإذا عملوا أخلصوا العمل حيث حلّوا وأينما وُجدوا، وكلّ الناس تقتدي بهم إلا السفهاء.';
 const Q=[
@@ -257,7 +138,7 @@ const Q=[
 {l:'athar',y:'٢٠٢٣',q:'بيّن أثر التصوير الفني: «إنّ الأوهام والظنون هي التي تمرح في جنبات الأرض»',k:'open',a:'بيان انتشار الظنون والأوهام بحرية وخفة في أفهام كثير من الناس.'},
 {l:'athar',y:'٢٠٢٣',q:'بيّن أثر التصوير الفني: «كان القلب وهو يتلقى الآيات كقلب الشجرة يتناول الماء ويكسوها منه»',k:'open',a:'بيان أهمية القرآن في إحياء القلوب، وامتداد أثره على باقي الجسد.'},
 /* الفهم: كرم ومروءة */
-{l:'fahm',y:'٢٠٢٦',q:'عكست الأبيات طبيعة الحياة الاجتماعية للشاعر. وضّح ذلك.',k:'open',a:'يتضح من خلال الفخر بمكارم الأخلاق، والمروءة والنجدة، ومراعاة الأقارب، وحفظ حرمة الجوار. (يكتفى بواحدة)'},
+{l:'fahm',y:'٢٠٢٦',x:POEM,q:'عكست الأبيات طبيعة الحياة الاجتماعية للشاعر. وضّح ذلك.',k:'open',a:'يتضح من خلال الفخر بمكارم الأخلاق، والمروءة والنجدة، ومراعاة الأقارب، وحفظ حرمة الجوار. (يكتفى بواحدة)'},
 {l:'fahm',y:'٢٠٢٦',q:'أجهد الشاعر نفسه في أمر أراد تأكيده. بيّن ذلك من خلال فهمك النص.',k:'open',a:'دافع الشاعر عن فلسفته ونزعته إلى الكرم التي انتقدها كثير من قومه، فجاءت القصيدة ردًّا عليهم ببيان الحجج والأدلة على صدق مذهبه.'},
 {l:'fahm',y:'٢٠٢٦',q:'ما المقصود بقول الشاعر: «وسُلِّطت على مُصطفى مالي أناملي العشرُ»؟',k:'open',a:'اتسعت طرق الإنفاق بأكرم وأشرف الأموال.'},
 {l:'fahm',y:'٢٠٢٦',q:'(الحياة لا تسير على وتيرة واحدة). هذا القول يؤكده البيت:',k:'mc',o:['الأول','الثاني','الرابع','الخامس'],c:1,r:'البيت الثاني: «كما الدهر في أيامه العسر واليسر».'},
@@ -292,13 +173,13 @@ Q.forEach((q,i)=>q.i=i);
 const byL=id=>Q.filter(q=>q.l===id);
 const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 let TAB='home';
-function tabs(){const T=[['home','الدروس'],['exam','امتحان'],['wrong','أخطائي'],['plan','الخطة']];
+function tabs(){const T=[['home','الأسئلة'],['exam','امتحان'],['wrong','أخطائي'],['plan','الخطة']];
  $('#tabs').innerHTML=T.map(([k,n])=>`<button class="${TAB===k?'on':''}" onclick="go('${k}')">${n}${k==='wrong'&&Object.keys(st.wrong).length?' ('+Object.keys(st.wrong).length+')':''}</button>`).join('');}
 function go(k,a){TAB=k;tabs();scrollTo(0,0);({home,exam:examM,wrong:wrongM,plan:planM,lesson:()=>lesson(a)})[k]();}
 function prog(id){const a=byL(id);const d=a.filter(q=>st.ok[q.i]).length;return [d,a.length];}
-function home(){app.innerHTML=`<div class="card"><b>شلون تستخدمه:</b> افتح الدرس، اقرا الشرح، وبعدين حل تدريباته. اللي تغلط فيه ينعاد لين تصلحه، وينحفظ في «أخطائي».</div><div class="grid">${LS.map((L,ix)=>{const[d,n]=prog(L.id);return `<button class="ls ${d===n?'done':''}" style="animation-delay:${ix*45}ms" onclick="go('lesson','${L.id}')"><span class="n">${ix+1}</span><b>${L.t}</b><small>${L.s}</small><div class="bar"><i style="width:${100*d/n}%"></i></div><small>${d} من ${n}</small></button>`}).join('')}</div>`;}
+function home(){app.innerHTML=`<div class="card"><b>اختار نوع السؤال وحل على طول.</b> فوق كل سؤال «شلون تحل»: لو شفت كذا ← اكتب كذا. الغلط ينعاد لين تصلحه.</div><div class="grid">${LS.map((L,ix)=>{const[d,n]=prog(L.id);return `<button class="ls ${d===n?'done':''}" style="animation-delay:${ix*45}ms" onclick="drill('${L.id}')"><span class="n">${ix+1}</span><b>${L.t}</b><small>${byL(L.id).length} سؤال</small><div class="bar"><i style="width:${100*d/n}%"></i></div><small>${d} من ${n}</small></button>`}).join('')}</div>`;}
 function lesson(id){const L=LS.find(x=>x.id===id);app.innerHTML=`<div class="card"><h2>${L.t}</h2>${L.h}<button class="pri" onclick="drill('${id}')">تدريبات الدرس (${byL(id).length})</button></div>`;}
-function drill(id){quiz(byL(id),r=>{app.innerHTML=res(r)+`<div class="row"><button onclick="go('lesson','${id}')">ارجع للشرح</button><button class="pri" style="margin:0" onclick="drill('${id}')">عيد التدريبات</button></div><button onclick="go('home')" style="width:100%;margin-top:8px">الدروس</button>`;});}
+function drill(id){quiz(byL(id),r=>{app.innerHTML=res(r)+`<button class="pri" onclick="drill('${id}')">عيدها</button><button onclick="go('home')" style="width:100%;margin-top:8px">الدروس</button>`;});}
 function confetti(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,s:4+Math.random()*5,c:['#f5c451','#7c9cff','#34d399','#a78bfa','#fb7185'][Math.random()*5|0],r:Math.random()*6}));let f=0;
  (function t(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});if(++f<110)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height);})();}
 function res(r){const t=r.ok+r.bad.length;if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&r.ok/t>=.8)setTimeout(confetti,200);return `<div class="card"><div class="big">${r.ok} من ${t}</div><p style="text-align:center">${r.bad.length?'أول محاولة. اللي غلطت فيه انعاد لين صلحته، وانحفظ في «أخطائي».':'كلها صح من أول مرة.'}</p></div>`;}
@@ -311,14 +192,14 @@ function quiz(list,done){let qs=list.slice(),pos=0,ok=0,bad=[],first=new Set();
   else if(q.k==='w')body=`<input type="text" id="in" placeholder="اكتب الجواب" autocomplete="off"><button class="pri" id="sb">تحقق</button>`;
   else if(q.k==='v')body=`<textarea id="in" placeholder="اكتب البيتين من حفظك"></textarea><button class="pri" id="sb">تحقق</button>`;
   else body=`<textarea id="in" placeholder="اكتب جوابك (أو جاوب بقلبك)"></textarea><button class="pri" id="sb">شوف الجواب الرسمي</button>`;
-  app.innerHTML=`<div class="card"><div class="pg">${L.t} · ${pos+1} من ${qs.length} <span class="yr">${q.y==='مقترح'?'مقترح':'امتحان '+q.y}</span>${first.has(q.i)?' <span class="yr" style="background:rgba(251,113,133,.15);color:#fb7185;border-color:rgba(251,113,133,.4)">إعادة</span>':''}</div><div class="qbar"><i style="width:${100*pos/qs.length}%"></i></div>${q.x?`<div class="ctx">${q.x}</div>`:''}<div class="q">${q.q}</div>${body}<div id="fb"></div></div>`;
+  app.innerHTML=`<details class="card" ${pos===0&&!first.size?'open':''} style="padding:12px 16px"><summary>شلون تحل: ${L.t}</summary>${L.h}</details><div class="card qc"><div class="pg">${L.t} · ${pos+1} من ${qs.length} <span class="yr">${q.y==='مقترح'?'مقترح':'امتحان '+q.y}</span>${first.has(q.i)?' <span class="yr" style="background:rgba(251,113,133,.15);color:#fb7185;border-color:rgba(251,113,133,.4)">إعادة</span>':''}</div><div class="qbar"><i style="width:${100*pos/qs.length}%"></i></div>${q.x?`<div class="ctx">${q.x}</div>`:''}<div class="q">${q.q}</div>${body}<div id="fb"></div></div>`;
   const fb=$('#fb');
   const mark=(good,html)=>{const isRe=first.has(q.i);if(!isRe){if(good)ok++;else bad.push(q);}first.add(q.i);
    if(good){st.ok[q.i]=1;delete st.wrong[q.i];}else{st.wrong[q.i]=1;delete st.ok[q.i];qs.push(q);}
-   const cd=app.querySelector('.card');cd.classList.remove('shk','glow');void cd.offsetWidth;cd.classList.add(good?'glow':'shk');if(navigator.vibrate&&!good)navigator.vibrate(60);
-   fb.innerHTML=`<div class="fb ${good?'ok':'no'}">${html}</div><button class="pri" id="nx">${good?'التالي':'فهمت، التالي'}</button>${good?'':`<button style="width:100%;margin-top:8px" onclick="go('lesson','${q.l}')">ارجع لشرح ${L.t}</button>`}`;
+   const cd=app.querySelector('.qc');cd.classList.remove('shk','glow');void cd.offsetWidth;cd.classList.add(good?'glow':'shk');if(navigator.vibrate&&!good)navigator.vibrate(60);
+   fb.innerHTML=`<div class="fb ${good?'ok':'no'}">${html}</div><button class="pri" id="nx">${good?'التالي':'فهمت، التالي'}</button>`;
    $('#nx').onclick=()=>{pos++;show();};$('#nx').scrollIntoView({block:'center',behavior:'smooth'});};
-  const why=q.r?`<div style="margin-top:4px"><b>ليش:</b> ${q.r}</div>`:'';
+  const why=q.r?`<div style="margin-top:4px"><b>القاعدة:</b> ${q.r}</div>`:'';
   if(q.k==='mc'){const C=[].concat(q.c);app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(fb.innerHTML)return;const j=+b.dataset.j,g=C.includes(j);
    app.querySelectorAll('.opt').forEach(x=>{if(C.includes(+x.dataset.j))x.classList.add('ok');});if(!g)b.classList.add('no');
    mark(g,(g?'<b>صح.</b>':'<b>خطأ.</b> الجواب: '+C.map(c=>q.o[c]).join(' / '))+why);});}
@@ -336,7 +217,7 @@ function full(y){const order=['fahm','fahm2','hifz','musnad','athar','aghrad','k
  quiz(L,r=>{app.innerHTML=res(r)+(r.bad.length?`<div class="card"><b>غلطت في:</b>${r.bad.map(q=>`<div class="pg">• ${LS.find(x=>x.id===q.l).t}: ${q.q.replace(/<[^>]+>/g,'')}</div>`).join('')}</div>`:'')+`<button class="pri" onclick="go('wrong')">راجع أخطائي</button>`;});}
 function wrongM(){const L=Q.filter(q=>st.wrong[q.i]);if(!L.length){app.innerHTML='<div class="card big">ما عندك أخطاء الحين.</div>';return;}
  const by={};L.forEach(q=>(by[q.l]=by[q.l]||[]).push(q));
- app.innerHTML=`<div class="card"><h2>أخطائي (${L.length})</h2>${Object.keys(by).map(l=>`<div><b>${LS.find(x=>x.id===l).t}</b>: ${by[l].length} <button onclick="go('lesson','${l}')">الشرح</button></div>`).join('')}<button class="pri" onclick="redo()">حلهم مرة ثانية</button></div>`;}
+ app.innerHTML=`<div class="card"><h2>أخطائي (${L.length})</h2>${Object.keys(by).map(l=>`<div><b>${LS.find(x=>x.id===l).t}</b>: ${by[l].length} <button onclick="drill('${l}')">حلها</button></div>`).join('')}<button class="pri" onclick="redo()">حلهم مرة ثانية</button></div>`;}
 function redo(){quiz(sh(Q.filter(q=>st.wrong[q.i])),r=>{app.innerHTML=res(r);tabs();});}
 function planM(){app.innerHTML=`<div class="card"><h2>خطة الليلة (مقترح)</h2><table><tr><th>الوقت</th><th>شنو تسوي</th></tr>
 <tr><td>الحين لين ٩</td><td>النحو: علامات الإعراب، الحال، التمييز، الظرف، العدد، الاستثناء، اسم الفاعل والمفعول (شرح + تدريبات)</td></tr>
