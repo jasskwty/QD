@@ -63,7 +63,7 @@ details.card summary{cursor:pointer;font-weight:700;color:var(--gold);list-style
 </style></head><body><div class="w">
 <h1>زبدة العربي</h1>
 <div class="who">جاسم القناعي · FAN3OON_Q8</div>
-<div class="sub">حل أسئلة امتحانات الوزارة (٢٠٢٦ و٢٠٢٣)، ومع كل سؤال: لو شفت كذا ← اكتب كذا.</div>
+<div class="sub">نحو وبلاغة بس، من امتحانات الوزارة (٢٠٢٦ و٢٠٢٣). مع كل سؤال: لو شفت كذا ← اكتب كذا.</div>
 <div class="tabs" id="tabs"></div>
 <div id="app"></div><canvas id="cf"></canvas>
 <div class="note" style="margin-top:18px">الأسئلة والأجوبة من نماذج إجابة الوزارة. قواعد «شلون تحل» والأسئلة المكتوب عليها «مقترح» من عندنا. الكتاب والمعلم أهم من أي ملخص.</div>
@@ -169,6 +169,7 @@ const $=s=>document.querySelector(s),app=$('#app');
 const N=s=>String(s).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064Aa-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 const st=JSON.parse(localStorage.getItem('ar_exam')||'{"done":{},"wrong":{},"ok":{}}');
 const save=()=>localStorage.setItem('ar_exam',JSON.stringify(st));
+{const KEEP=['irab','hal','tamyiz','zarf','adad','istithna','fa3il','musnad','khabar','aghrad','athar'];for(let i=LS.length-1;i>=0;i--)if(!KEEP.includes(LS[i].id))LS.splice(i,1);for(let i=Q.length-1;i>=0;i--)if(!KEEP.includes(Q[i].l))Q.splice(i,1);}
 Q.forEach((q,i)=>q.i=i);
 const byL=id=>Q.filter(q=>q.l===id);
 const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -212,7 +213,7 @@ function quiz(list,done){let qs=list.slice(),pos=0,ok=0,bad=[],first=new Set();
   else{$('#sb').onclick=()=>{if(fb.innerHTML)return;$('#sb').remove();fb.innerHTML=`<div class="fb md"><b>نموذج الإجابة:</b> ${q.a}${why}</div><p>جوابك فيه نفس الفكرة؟</p><div class="row"><button id="y" style="background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.5)">إيه، صح</button><button id="n" style="background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.5)">لا، غلط</button></div>`;
    $('#y').onclick=()=>{fb.innerHTML='';mark(true,'<b>صح.</b> '+q.a);};$('#n').onclick=()=>{fb.innerHTML='';mark(false,'<b>نموذج الإجابة:</b> '+q.a+why);};};}
  }show();}
-function examM(){const ys=['٢٠٢٦','٢٠٢٣'];app.innerHTML=`<div class="card"><h2>امتحان كامل</h2><p>كل أسئلة امتحان الوزارة بالترتيب نفسه: الفهم، البلاغة، النحو، الحفظ. (التلخيص والتعبير مو هنا لأنهم يحتاجون تصحيح معلم.)</p>${ys.map(y=>`<button class="pri" onclick="full('${y}')">امتحان ${y} (${Q.filter(q=>q.y===y).length} سؤال)</button>`).join('')}<button class="pri" onclick="full('all')">الاثنين مخلوطين</button></div>`;}
+function examM(){const ys=['٢٠٢٦','٢٠٢٣'];app.innerHTML=`<div class="card"><h2>امتحان كامل</h2><p>أسئلة النحو والبلاغة من امتحان الوزارة، بنفس ترتيب الامتحان.</p>${ys.map(y=>`<button class="pri" onclick="full('${y}')">امتحان ${y} (${Q.filter(q=>q.y===y).length} سؤال)</button>`).join('')}<button class="pri" onclick="full('all')">الاثنين مخلوطين</button></div>`;}
 function full(y){const order=['fahm','fahm2','hifz','musnad','athar','aghrad','khabar','fa3il','irab','hal','tamyiz','zarf','adad','istithna'];let L=Q.filter(q=>q.y!=='مقترح'&&(y==='all'||q.y===y));L.sort((a,b)=>order.indexOf(a.l)-order.indexOf(b.l));if(y==='all')L=sh(L);
  quiz(L,r=>{app.innerHTML=res(r)+(r.bad.length?`<div class="card"><b>غلطت في:</b>${r.bad.map(q=>`<div class="pg">• ${LS.find(x=>x.id===q.l).t}: ${q.q.replace(/<[^>]+>/g,'')}</div>`).join('')}</div>`:'')+`<button class="pri" onclick="go('wrong')">راجع أخطائي</button>`;});}
 function wrongM(){const L=Q.filter(q=>st.wrong[q.i]);if(!L.length){app.innerHTML='<div class="card big">ما عندك أخطاء الحين.</div>';return;}
@@ -221,7 +222,7 @@ function wrongM(){const L=Q.filter(q=>st.wrong[q.i]);if(!L.length){app.innerHTML
 function redo(){quiz(sh(Q.filter(q=>st.wrong[q.i])),r=>{app.innerHTML=res(r);tabs();});}
 function planM(){app.innerHTML=`<div class="card"><h2>خطة الليلة (مقترح)</h2><table><tr><th>الوقت</th><th>شنو تسوي</th></tr>
 <tr><td>الحين لين ٩</td><td>النحو: علامات الإعراب، الحال، التمييز، الظرف، العدد، الاستثناء، اسم الفاعل والمفعول (شرح + تدريبات)</td></tr>
-<tr><td>٩ لين ١٠:٣٠</td><td>البلاغة (المسند، الخبر والإنشاء، الأغراض، الأثر الفني) + الحفظ</td></tr>
+<tr><td>٩ لين ١٠:٣٠</td><td>البلاغة (المسند، الخبر والإنشاء، الأغراض، الأثر الفني)</td></tr>
 <tr><td>١٠:٣٠ لين ١١:٣٠</td><td>«امتحان كامل» ٢٠٢٦، وبعده «أخطائي»</td></tr>
 <tr><td>١٢ بالكثير</td><td>نوم</td></tr><tr><td>الفجر</td><td>«أخطائي» بس، ربع ساعة</td></tr></table></div>`;}
 function rsT(){app.querySelectorAll('table:not(.rs)').forEach(t=>{const rows=t.querySelectorAll('tr');if(rows.length<2)return;const H=[...rows[0].children].map(c=>c.textContent.trim());if(rows[0].querySelector('th')==null)return;t.classList.add('rs');rows.forEach((r,i)=>{if(i)[...r.children].forEach((c,j)=>c.dataset.l=H[j]||'')})});}
