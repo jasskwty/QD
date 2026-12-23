@@ -1,0 +1,43 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0f1f"><title>قنوات الكويت</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Arabic",-apple-system,"SF Arabic",sans-serif;color:#eef2ff;background:radial-gradient(800px 400px at 90% -10%,rgba(124,156,255,.25),transparent 60%),#0a0f1f;min-height:100vh}
+.w{max-width:900px;margin:auto;padding:14px}
+h1{margin:4px 0 10px;font-size:26px;background:linear-gradient(90deg,#f5c451,#7c9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.now{margin:10px 0;font-weight:700;color:#f5c451}.st{font-size:13px;color:#b3bdd8;min-height:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+button,a.b{font:inherit;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#eef2ff;border-radius:14px;padding:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;transition:transform .15s,border-color .2s}
+button:active{transform:scale(.96)}button.on{border-color:#f5c451;background:rgba(245,196,81,.12)}
+button img{height:38px;max-width:90px;object-fit:contain}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1;flex-direction:row;justify-content:center}
+</style></head><body><div class="w">
+<h1>قنوات الكويت</h1>
+<video id="v" controls playsinline autoplay></video>
+<div class="now" id="now"></div><div class="st" id="st"></div>
+<div class="row"><a class="b" id="open" target="_blank">افتح الرابط مباشرة</a><button onclick="v.requestFullscreen?v.requestFullscreen():v.webkitEnterFullscreen&&v.webkitEnterFullscreen()">ملء الشاشة</button></div>
+<div class="grid" id="g"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+const C=[
+['KTV Sport','https://i.imgur.com/R1hGX1d.png','https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8'],
+['KTV Sport Plus','https://i.imgur.com/l4oX0gf.png','https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8'],
+['الكويت الأولى','https://i.imgur.com/kG0d8Ay.png','https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist.m3u8'],
+['الكويت الثانية','https://i.imgur.com/hB57mNh.png','https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist.m3u8'],
+['KTV News','https://i.imgur.com/erZ0Ol1.png','https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8'],
+['القرين','https://i.imgur.com/naVEZtj.png','https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8'],
+['إثراء','https://i.imgur.com/hqEbc49.png','https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8'],
+['KTV Arabe','https://i.imgur.com/jg3VAxO.png','https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8']];
+const v=document.getElementById('v'),st=document.getElementById('st');let hls;
+function play(i){const[n,,u]=C[i];document.querySelectorAll('#g button').forEach((b,j)=>b.classList.toggle('on',i===j));
+ document.getElementById('now').textContent=n;document.getElementById('open').href=u;st.textContent='يحمّل...';localStorage.setItem('tv_last',i);
+ if(hls){hls.destroy();hls=null;}
+ if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=u;v.play().catch(()=>st.textContent='اضغط تشغيل');}
+ else if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(u);hls.attachMedia(v);hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
+  hls.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)st.textContent='القناة ما اشتغلت. جرب «افتح الرابط مباشرة» أو قناة ثانية.';});}
+ else v.src=u;}
+v.addEventListener('playing',()=>st.textContent='');v.addEventListener('error',()=>st.textContent='القناة ما اشتغلت. جرب «افتح الرابط مباشرة» أو قناة ثانية.');
+document.getElementById('g').innerHTML=C.map(([n,l],i)=>`<button onclick="play(${i})"><img src="${l}" alt="" loading="lazy">${n}</button>`).join('');
+play(+localStorage.getItem('tv_last')||0);
+</script></body></html>
