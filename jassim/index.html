@@ -503,7 +503,7 @@ html.lite .breath{animation:none}
 
 <script>
 (()=>{
-const APPS=['geo','bio','isl','chem','arab','phys','eng'];const SUBJ=(()=>{try{const v=localStorage.getItem('jsub');return APPS.includes(v)?v:'bio'}catch(e){return 'bio'}})();const SUBN={geo:'الجيولوجيا',bio:'الأحياء',math:'الرياضيات',isl:'الإسلامية',chem:'الكيمياء',arab:'العربي',phys:'الفيزياء',eng:'الإنجليزي'}[SUBJ];const SUBE={geo:'🌍',bio:'🧬',math:'📐',isl:'🕌',chem:'⚗️',arab:'📖',phys:'🚀',eng:'🇬🇧'};const AP=SUBJ==='geo'?'g/':'a/';const HAS_AUDIO=['geo','bio'].includes(SUBJ);const HAS_POD=['geo','bio'].includes(SUBJ);
+const APPS=['geo','bio','phys','eng'];const SUBJ=(()=>{try{const v=localStorage.getItem('jsub');return APPS.includes(v)?v:'bio'}catch(e){return 'bio'}})();const SUBN={geo:'الجيولوجيا',bio:'الأحياء',math:'الرياضيات',isl:'الإسلامية',chem:'الكيمياء',arab:'العربي',phys:'الفيزياء',eng:'الإنجليزي'}[SUBJ];const SUBE={geo:'🌍',bio:'🧬',math:'📐',isl:'🕌',chem:'⚗️',arab:'📖',phys:'🚀',eng:'🇬🇧'};const AP=SUBJ==='geo'?'g/':'a/';const HAS_AUDIO=['geo','bio'].includes(SUBJ);const HAS_POD=['geo','bio'].includes(SUBJ);
 const LITE=(()=>{try{const v=localStorage.getItem('jlite');if(v)return v==='1'}catch(e){}return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||(navigator.hardwareConcurrency||8)<=4||matchMedia('(prefers-reduced-motion: reduce)').matches;})();document.documentElement.classList.toggle('lite',LITE);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2686,6 +2686,7 @@ const SUBS={
  
  engW:{n:'إنجليزي: تعبير وترجمة',e:'📝',k:'task',units:5,exam:'2026-12-09',c:'#4F46E5',wk:1,write:1,how:'Write a short essay or translate a passage, then let the AI tutor mark it.',link:'writing'}};
 const ENGW_GONE=new Date()>=new Date('2026-12-09T12:00:00');if(ENGW_GONE)delete SUBS.engW;
+['isl','chem','arab','math'].forEach(k=>{delete SUBS[k];});
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const subStore=s=>s===SUBJ?store:rd('j_'+s);
