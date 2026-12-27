@@ -128,6 +128,12 @@ export function sceneSVG(s, floor = true) {
 const ic = (inn) => `<svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${inn}</svg>`;
 const s4 = `stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"`;
 export const ICON = {
+  run: ic(`<circle cx="30" cy="9" r="6.5" fill="#ffb27a" ${s4}/><path d="M27 17L18 28L27 33L23 44M24 21L36 26L42 21M20 21L10 25M19 30L14 38L5 39" fill="none" stroke="#ff6a1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`),
+  bolt: ic(`<path d="M28 3L9 27H22L18 45L39 19H25Z" fill="#ffc62e" ${s4}/>`),
+  gate: ic(`<path d="M7 44V20Q7 5 24 5Q41 5 41 20V44H32V22Q32 14 24 14Q16 14 16 22V44Z" fill="#3d9bff" ${s4}/>`),
+  pause: ic(`<rect x="10" y="8" width="10" height="32" rx="3" fill="${INK}"/><rect x="28" y="8" width="10" height="32" rx="3" fill="${INK}"/>`),
+  magnet: ic(`<path d="M8 8V25Q8 42 24 42Q40 42 40 25V8H29V25Q29 31 24 31Q19 31 19 25V8Z" fill="#ff4b55" ${s4}/><path d="M8 8H19V16H8ZM29 8H40V16H29Z" fill="#fff" ${s4}/>`),
+  jet: ic(`<path d="M6 12L20 10L24 20L41 25Q45 34 38 34H8Z" fill="#ff4b55" ${s4}/><path d="M12 37L15 46M24 37L25 46M34 37L36 45" stroke="#ff9d2e" stroke-width="5" stroke-linecap="round"/>`),
   coin: ic(`<circle cx="24" cy="24" r="19" fill="#ffc62e" ${s4}/><circle cx="24" cy="24" r="12" fill="#ffe27a" stroke="#c07a00" stroke-width="2.5"/><path d="M27 17v9q0 6 -8 6" fill="none" stroke="#a86200" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="38" r="0"/>`),
   boss: ic(`<path d="M9 14L16 20Q24 14 32 20L39 14V32Q38 42 24 43Q10 42 9 32Z" fill="#ff5b5b" ${s4}/><circle cx="18" cy="28" r="3.6" fill="${INK}"/><circle cx="30" cy="28" r="3.6" fill="${INK}"/><path d="M17 36h14" ${s4}/>`),
   bomb: ic(`<circle cx="22" cy="28" r="15" fill="#4a4660" ${s4}/><path d="M31 16l4 -5q4 -5 8 0" fill="none" ${s4}/><path d="M43 5v0M39 13l6 3M37 4l-3 -2" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/><path d="M14 24q2 -7 8 -7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/>`),

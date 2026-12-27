@@ -76,6 +76,19 @@ const FX = {
   win() { const m = [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.36], [784, 0.54], [1047, 0.66]]; m.forEach(([f, t], i) => { tone({ f, at: t, d: i === 5 ? 0.9 : 0.16, v: 0.16, type: 'square', lp: [3800, 1400], rev: 0.4 }); tone({ f: f / 2, at: t, d: i === 5 ? 0.9 : 0.16, v: 0.14, type: 'triangle' }); }); },
   lose() { [392, 370, 349, 277].forEach((f, i) => tone({ f, at: i * 0.24, d: i === 3 ? 0.9 : 0.2, v: 0.2, type: 'sawtooth', lp: [1300, 400], vib: i === 3 ? [5, 9] : null, rev: 0.3 })); },
   static_() { noise({ f: 2400, d: 0.35, v: 0.13, q: 0.6 }); tone({ f: 900, to: 2100, d: 0.3, v: 0.03 }); },
+  step() { noise({ f: rand(260, 420), to: 120, d: 0.05, v: 0.1, type: 'lowpass' }); noise({ f: rand(2600, 3600), d: 0.02, v: 0.025 }); },
+  jump() { tone({ f: 260, to: 720, d: 0.2, v: 0.16, type: 'triangle' }); noise({ f: 500, to: 3200, d: 0.2, v: 0.08, a: 0.03 }); },
+  land() { tone({ f: 120, to: 48, d: 0.12, v: 0.32 }); noise({ f: 900, to: 180, d: 0.1, v: 0.16, type: 'lowpass' }); },
+  slide() { noise({ f: 1500, to: 420, d: 0.55, v: 0.2, a: 0.03, q: 0.8 }); noise({ f: 5200, to: 2600, d: 0.45, v: 0.05 }); },
+  lane() { noise({ f: 700, to: 2400, d: 0.11, v: 0.07, a: 0.03 }); },
+  gold(n = 0) { const k = Math.pow(2, [0, 2, 4, 7, 9, 12, 14, 16][Math.min(7, n)] / 12); tone({ f: 988 * k, d: 0.05, v: 0.07, type: 'square' }); tone({ f: 1319 * k, at: 0.045, d: 0.15, v: 0.07, type: 'square', rev: 0.15 }); },
+  magnet() { tone({ f: 180, to: 520, d: 0.7, v: 0.14, type: 'sawtooth', lp: [600, 3200], vib: [14, 60] }); [659, 988, 1319].forEach((f, i) => tone({ f, at: 0.1 + i * 0.08, d: 0.3, v: 0.09, type: 'triangle', rev: 0.5 })); },
+  jet() { noise({ f: 200, to: 2400, d: 1.3, v: 0.4, a: 0.15, type: 'lowpass', rev: 0.3 }); tone({ f: 70, to: 260, d: 1.1, v: 0.26, type: 'sawtooth', lp: [300, 1600] }); },
+  boost() { tone({ f: 160, to: 1900, d: 0.7, v: 0.16, type: 'sawtooth', lp: [500, 7000], rev: 0.4 }); noise({ f: 400, to: 8000, d: 0.8, v: 0.2, a: 0.1 }); tone({ f: 90, to: 40, d: 0.5, v: 0.5 }); },
+  gateOk() { [659, 831, 988, 1319, 1661].forEach((f, i) => { tone({ f, at: i * 0.055, d: 0.35, v: 0.13, type: 'square', lp: [4200, 1200], rev: 0.5 }); tone({ f: f * 2, at: i * 0.055, d: 0.2, v: 0.04, rev: 0.6 }); }); },
+  gateNo() { tone({ f: 170, to: 38, d: 0.55, v: 0.6, type: 'sawtooth', lp: [1600, 120] }); for (let i = 0; i < 9; i++) tone({ f: rand(1800, 5200), at: rand(0, 0.3), d: rand(0.05, 0.22), v: 0.05, type: 'triangle', rev: 0.5 }); noise({ f: 4200, to: 300, d: 0.5, v: 0.4 }); },
+  crash() { tone({ f: 150, to: 36, d: 0.35, v: 0.65 }); noise({ f: 2600, to: 160, d: 0.38, v: 0.5, type: 'lowpass' }); [410, 623, 1130].forEach((f) => tone({ f, d: 0.32, v: 0.06, type: 'square', lp: [3500, 400], rev: 0.4 })); },
+  smash() { noise({ f: 3400, to: 300, d: 0.25, v: 0.3 }); tone({ f: 240, to: 60, d: 0.2, v: 0.4 }); },
   star(i = 0) { tone({ f: [659, 831, 988][i] || 988, d: 0.4, v: 0.18, type: 'triangle', rev: 0.6 }); tone({ f: ([659, 831, 988][i] || 988) * 2, d: 0.3, v: 0.07, rev: 0.6 }); },
 };
 export const sfx = new Proxy(FX, { get: (t, k) => (...a) => { if (!ready()) return; try { t[k].apply(t, a); } catch { /* الصوت مو سبب نوقف اللعبة */ } } });
@@ -95,6 +108,7 @@ export function playMusic(kind) {
       const at = m.next - ac.currentTime, i = m.step++;
       if (m.kind === 'hub') { const n = HUB[i % HUB.length]; if (n >= 0) pluck(HJ[n], at, 0.16, 0.7); if (i % 8 === 0) tone({ f: 73.4, at, d: 0.5, v: 0.1, type: 'triangle' }); if (i % 8 === 4 || i % 8 === 6) noise({ f: 900, d: 0.03, v: 0.035, at, q: 2 }); m.next += 0.24; }
       else if (m.kind === 'battle') { const b = [0, 0, 3, 0, 4, 0, 3, 1][i % 8]; tone({ f: HJ[b] / 2, at, d: 0.11, v: 0.13, type: 'square', lp: [900, 260] }); if (i % 4 === 0) tone({ f: 120, to: 42, at, d: 0.12, v: 0.3 }); if (i % 4 === 2) noise({ f: 2200, d: 0.05, v: 0.08, at }); if (i % 16 === 14) pluck(HJ[7], at, 0.12); if (i % 16 === 15) pluck(HJ[8], at, 0.12); m.next += 0.17 - m.tension * 0.035; }
+      else if (m.kind === 'run') { /* دربكة سريعة + عود + باص، ويزيد الإيقاع مع السرعة */ const k = i % 16, bar = (i >> 4) % 4, root = [0, 0, 3, 1][bar]; if ([0, 6, 10].includes(k)) tone({ f: 128, to: 46, at, d: 0.13, v: 0.34 }); if ([4, 12].includes(k)) noise({ f: 1900, d: 0.07, v: 0.13, at, q: 0.8, rev: 0.15 }); if (k % 2) noise({ f: 7200, d: 0.018, v: 0.03, at }); if (k % 4 === 2 || k % 8 === 7) tone({ f: HJ[root] / 2, at, d: 0.12, v: 0.14, type: 'square', lp: [700, 220] }); if (k === 0) tone({ f: HJ[root] / 2, at, d: 0.2, v: 0.16, type: 'square', lp: [900, 200] }); const r = [4, -1, 5, 4, -1, 3, 2, -1, 3, -1, 4, 2, -1, 1, 0, -1, 7, -1, 8, 7, -1, 5, 4, -1, 5, 6, -1, 5, 4, 3, 2, -1][i % 32]; if (r >= 0 && ((i >> 6) & 1 || bar > 1)) pluck(HJ[r], at, 0.12, 0.4); m.next += 0.118 - m.tension * 0.022; }
       else if (m.kind === 'bomb') { tone({ f: i % 2 ? 55 : 58.3, at, d: 0.16, v: 0.16 + m.tension * 0.1, type: 'sawtooth', lp: [300 + m.tension * 900, 120] }); if (m.tension > 0.5 && i % 2 === 0) tone({ f: 311 + m.tension * 160, at, d: 0.05, v: 0.05 }); m.next += 0.42 - m.tension * 0.27; }
       else if (m.kind === 'court') { const n = [0, 2, 4, 2, 5, 4, 2, 1][i % 8]; tone({ f: HJ[n], at, d: 0.2, v: 0.06, type: 'triangle', rev: 0.4 }); if (i % 8 === 0) tone({ f: 73.4, at, d: 0.7, v: 0.12, type: 'sawtooth', lp: [400, 150] }); if (i % 2) noise({ f: 6000, d: 0.02, v: 0.03, at }); m.next += 0.25; }
       else { const n = [0, 4, 2, 5][(i >> 2) % 4]; if (i % 4 === 0) pluck(HJ[n], at, 0.07, 0.9); m.next += 0.5; }
