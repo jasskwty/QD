@@ -1,5 +1,7 @@
 import re
 h=open('/home/user/jassim/gh.html',encoding='utf-8').read()
+# صالة الألعاب حق جاسم بس: تنشال من هالنسخة
+h=re.sub(r'<!--ARC>-->.*?<!--<ARC-->|/\*ARC>\*/.*?/\*<ARC\*/','',h,flags=re.S)
 def rep(a,b,cnt=1):
     global h
     n=h.count(a)
