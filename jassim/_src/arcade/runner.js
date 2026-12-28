@@ -10,9 +10,9 @@ import { finish } from './card.js';
 
 const LANES = ['اليسار', 'الوسط', 'اليمين'], CLR = ['#c56bff', '#ffc62e', '#3d9bff'], ARW = ['M30 8L12 24L30 40', 'M10 30L24 12L38 30', 'M18 8L36 24L18 40'];
 const arrow = (l) => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ARW[l]}" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-/* أسئلة فيها «كلاهما» أو «جميع ما سبق» ما تنفع مع ثلاث بوابات، نخليها لباقي الألعاب */
+/* أسئلة فيها «كلاهما» أو «جميع ما سبق» ما تنفع مع ثلاث بوابات، نخليها لباقي الألعاب، ومثلها أسئلة الرسمات لأنها تغطي الطريق */
 export const ALL = /ما سبق|جميع ما|كلاهما|\bboth\b|of the above/i;
-export const fits = (q) => q.k !== 'mc' || !q.o.some((o) => ALL.test(o));
+export const fits = (q) => !/<img/.test(q.q) && (q.k !== 'mc' || !q.o.some((o) => ALL.test(o)));
 /* نوزع الأجوبة على الحارات: الصح + غلطين من نفس خيارات السؤال */
 export function lanesOf(c) {
   if (c.q.k === 'tf') return [c.opts.find((o) => o.tf === 0), null, c.opts.find((o) => o.tf === 1)];
