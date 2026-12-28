@@ -37,7 +37,7 @@ export class Stage {
   explain(c, your, extra = '') { return new Promise((res) => { const n = el(`<div class="fix"><h3>الجواب الصح</h3><p class="fx-q">${c.html}</p><p class="fx-r">${c.right}</p>${c.why ? `<p class="fx-w">${c.why}</p>` : ''}${your ? `<p class="fx-y">جوابك: <s>${your}</s></p>` : ''}${extra}</div>`); n.append(btn('big go', 'فهمتها، كمّل', () => res())); this.panel.replaceChildren(n); this.panel.scrollTop = 0; $('.btn', n).focus({ preventScroll: true }); this.kick = res; }); }
 }
 
-const SRC = (q) => (q.src === 'past' ? `<i class="src past">امتحان سابق${q.yr ? ' ' + ar(q.yr) : ''}</i>` : q.src === 'bank' ? '<i class="src">بنك الأسئلة</i>' : q.src === 'note' ? '<i class="src">دفتر الطالب</i>' : '');
+const SRC = (q) => (q.src === 'past' ? `<i class="src past">امتحان سابق${q.yr ? ' ' + ar(q.yr) : ''}</i>` : q.src === 'bank' ? '<i class="src">بنك الأسئلة</i>' : q.src === 'note' ? '<i class="src">المذكرة</i>' : '');
 export const WIRE = ['#ff4b55', '#3d9bff', '#ffc62e', '#35c96b'];
 class Ask {
   constructor(st, c, o) {
