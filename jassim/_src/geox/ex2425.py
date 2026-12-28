@@ -1,0 +1,41 @@
+# 2024-25 final (official stamped key, kwedufiles id=18079) -> concept ids. New to the model: added after all earlier backtests.
+E='2024-2025'
+MAP25='''1-أ-1 L2.fracture_types
+1-أ-2 L3.bowen_first_olivine
+1-أ-3 L4.coquina
+1-أ-4 L6.liquefaction
+1-ب-1 L0.density_center
+1-ب-2 B.L2.graphite_greasy
+1-ب-3 L2.nonsilicate_classes
+1-ب-4 B.L5.slate_rock
+2-أ-1 L0.physical_geo
+2-أ-2 L1.luster_def
+2-أ-3 L4.ripple
+2-أ-4 L6.mm_def
+2-ب-1 L2.goniometer
+2-ب-2 L3.felsic_mafic
+2-ب-3 L3.pegmatite_size
+2-ب-4 L4.grain_size
+2-ب-5 B.L5.aureole_factors
+3-أ-1 L2.quartz_no_cleavage
+3-أ-2 L4.travertine
+3-أ-3 L5.heat
+3-ب-1 L1.calcite_red
+3-ب-2 L2.pyrite_smell
+3-ب-3 B.L3.pyroclastic_texture
+3-ب-4 B.L4.overlap
+4-أ-1 L2s.rotation_axes
+4-أ-2 L5.foliated_vs_non
+4-ب-1 L0.atm_origin
+4-ب-2 L3.pumice
+4-ب-3 L6.mm_def
+5-أ-1 L2.hardness_factors
+5-أ-2 L2.internal_structure
+5-أ-3 L6.flow_types
+5-ب-1 L2.crystal_external
+5-ب-2 L4.ripple
+6-أ-1 L4.graded
+6-أ-2 L4.env_carbonate
+6-أ-3 L4.uses
+6-ب B.L3.intrusive_forms'''
+ITEMS=[l.split()[1] for l in MAP25.splitlines()]
