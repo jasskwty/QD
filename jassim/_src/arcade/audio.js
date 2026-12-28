@@ -89,6 +89,17 @@ const FX = {
   gateNo() { tone({ f: 170, to: 38, d: 0.55, v: 0.6, type: 'sawtooth', lp: [1600, 120] }); for (let i = 0; i < 9; i++) tone({ f: rand(1800, 5200), at: rand(0, 0.3), d: rand(0.05, 0.22), v: 0.05, type: 'triangle', rev: 0.5 }); noise({ f: 4200, to: 300, d: 0.5, v: 0.4 }); },
   crash() { tone({ f: 150, to: 36, d: 0.35, v: 0.65 }); noise({ f: 2600, to: 160, d: 0.38, v: 0.5, type: 'lowpass' }); [410, 623, 1130].forEach((f) => tone({ f, d: 0.32, v: 0.06, type: 'square', lp: [3500, 400], rev: 0.4 })); },
   smash() { noise({ f: 3400, to: 300, d: 0.25, v: 0.3 }); tone({ f: 240, to: 60, d: 0.2, v: 0.4 }); },
+  meteor() { tone({ f: 95, to: 26, d: 0.7, v: 0.5 }); noise({ f: 1400, to: 90, d: 0.7, v: 0.34, type: 'lowpass', rev: 0.5 }); },
+  storm() { noise({ f: 260, to: 900, d: 2.2, v: 0.22, a: 0.7, q: 0.7, rev: 0.6 }); noise({ f: 700, to: 240, d: 2, v: 0.12, a: 0.9, at: 0.5, q: 1.2 }); },
+  golden() { [523, 659, 784, 1047, 1319, 1568].forEach((f, i) => tone({ f, at: i * 0.09, d: 0.6, v: 0.1, type: 'triangle', rev: 0.9 })); },
+  shield() { [392, 587, 784].forEach((f, i) => tone({ f, to: f * 1.5, at: i * 0.05, d: 0.45, v: 0.12, type: 'triangle', rev: 0.7 })); noise({ f: 3000, to: 6500, d: 0.4, v: 0.05 }); },
+  block() { tone({ f: 880, to: 220, d: 0.35, v: 0.24, type: 'triangle', rev: 0.6 }); for (let i = 0; i < 8; i++) tone({ f: rand(2200, 6000), at: rand(0, 0.25), d: rand(0.05, 0.2), v: 0.05, type: 'triangle', rev: 0.6 }); },
+  dice() { for (let i = 0; i < 7; i++) { const at = i * 0.075 + rand(0, 0.03); noise({ f: rand(1500, 2800), d: 0.03, v: 0.3, at, q: 3 }); tone({ f: rand(300, 460), to: 180, at, d: 0.04, v: 0.12, type: 'triangle' }); } },
+  hop() { tone({ f: 420, to: 640, d: 0.07, v: 0.12, type: 'triangle' }); },
+  climb(i = 0) { tone({ f: 440 * Math.pow(2, i / 6), d: 0.12, v: 0.13, type: 'square', lp: [3000, 900] }); },
+  hiss() { noise({ f: 6500, to: 3800, d: 0.7, v: 0.2, a: 0.05, q: 0.8 }); tone({ f: 520, to: 90, at: 0.15, d: 0.7, v: 0.16, type: 'sawtooth', lp: [1500, 300], vib: [9, 40] }); },
+  flip() { tone({ f: 500, to: 900, d: 0.06, v: 0.12, type: 'triangle' }); noise({ f: 3200, d: 0.03, v: 0.12, q: 2 }); },
+  bank() { for (let i = 0; i < 6; i++) this.coin(i * 0.9); [784, 1047, 1319].forEach((f, i) => tone({ f, at: 0.1 + i * 0.08, d: 0.4, v: 0.1, type: 'triangle', rev: 0.5 })); },
   star(i = 0) { tone({ f: [659, 831, 988][i] || 988, d: 0.4, v: 0.18, type: 'triangle', rev: 0.6 }); tone({ f: ([659, 831, 988][i] || 988) * 2, d: 0.3, v: 0.07, rev: 0.6 }); },
 };
 export const sfx = new Proxy(FX, { get: (t, k) => (...a) => { if (!ready()) return; try { t[k].apply(t, a); } catch { /* الصوت مو سبب نوقف اللعبة */ } } });

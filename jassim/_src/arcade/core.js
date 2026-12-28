@@ -10,6 +10,8 @@ export const rand = (a, b) => a + Math.random() * (b - a);
 export const pick = (a) => a[(Math.random() * a.length) | 0];
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* عشوائي ثابت: نفس البذرة تعطي نفس الترتيب عند الكل */
+export const seeded = (seed) => { let a = parseInt(hash(seed), 36) | 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 export const hash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 export const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const DATA = window.ARC_DATA;
@@ -28,7 +30,7 @@ export const pickNew = (key, arr) => { if (arr.length < 2) return arr[0]; let v;
 const KEY = 'j_arc';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* التخزين مقفل: نكمل بدون حفظ */ } };
-const fresh = { v: 1, coins: 60, inv: { half: 1, freeze: 1, skip: 1 }, nem: {}, seen: {}, best: {}, stat: { ok: 0, no: 0, ko: 0, win: 0 }, opt: { mute: false, confirm: true, voice: true }, met: {}, sub: null };
+const fresh = { v: 1, coins: 60, inv: { half: 1, freeze: 1, skip: 1, shield: 1 }, nem: {}, seen: {}, best: {}, stat: { ok: 0, no: 0, ko: 0, win: 0 }, opt: { mute: false, confirm: true, voice: true }, met: {}, sub: null, name: '', daily: {} };
 export const S = Object.assign(structuredClone(fresh), read(KEY, {}));
 for (const k of ['inv', 'stat', 'opt']) S[k] = Object.assign({}, fresh[k], S[k]);
 export const save = () => write(KEY, S);

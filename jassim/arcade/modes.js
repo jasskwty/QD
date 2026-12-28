@@ -7,16 +7,16 @@ import { Round, record, timeFor, courtCases, slideScript, nemTitle, pool } from 
 import { Stage, btn, ambush, shields, WIRE } from './ui.js';
 import { finish } from './card.js';
 
-const lessonTitle = (s, li) => (li < 0 ? 'كل دروس ' + DATA[s].n : DATA[s].L[li].t);
-const starsOf = (acc, win) => (!win ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1);
+export const lessonTitle = (s, li) => (li < 0 ? 'كل دروس ' + DATA[s].n : DATA[s].L[li].t);
+export const starsOf = (acc, win) => (!win ? 0 : acc >= 95 ? 3 : acc >= 75 ? 2 : 1);
 
 /* رد فعل مشترك بعد كل جواب */
-async function react(st, r, c, a) {
+export async function react(st, r, c, a) {
   const ok = a.ok, res = r.answer(c, ok, plain(a.your || ''));
   if (ok) { if (res.nem === 0) { sfx.clap(); fx.confetti(60); st.gang.say('nemDead'); } else if (res.nem != null) st.gang.say('nemHit', { n: ar(res.nem) }); else if (r.combo >= 3 && r.combo % 3 === 0) { st.gang.say('combo', { n: ar(r.combo) }); sfx.clap(); } else st.gang.say('ok'); }
   return res;
 }
-const nemNote = (r, c) => (r.born ? `<p class="fx-n">${ICON.wanted} انضم لقائمة أعدائك: <b>${nemTitle(c.id)}</b>. اهزمه ٣ مرات ورا بعض عشان يختفي.</p>` : `<p class="fx-n">${ICON.shield} العدو <b>${nemTitle(c.id)}</b> رجع درعه كامل.</p>`);
+export const nemNote = (r, c) => (r.born ? `<p class="fx-n">${ICON.wanted} انضم لقائمة أعدائك: <b>${nemTitle(c.id)}</b>. اهزمه ٣ مرات ورا بعض عشان يختفي.</p>` : `<p class="fx-n">${ICON.shield} العدو <b>${nemTitle(c.id)}</b> رجع درعه كامل.</p>`);
 
 /* ================= معركة الوحش ================= */
 export async function bossFight(app, s, li, exit, only = null) {
@@ -42,7 +42,7 @@ export async function bossFight(app, s, li, exit, only = null) {
       if (c.why) $('.qcard', st.panel)?.append(el(`<p class="why-line">${c.why}</p>`)); await wait(c.why ? 1500 : 850); setMood(svg, 'idle');
     } else {
       setMood(svg, 'atk'); sfx.evil(); const down = st.root.clientHeight * 0.16; sp.set({ y: down, sx: 1.28, sy: 1.28 }); await wait(330); if (st.dead) return;
-      sfx.hurt(); fx.stop(80); fx.shake(0.95); st.hurt(); fx.flash('#ff2438', 200); st.setHearts(st.hearts - 1); sp.set({ y: 0, sx: 1, sy: 1 }); r.answer(c, false, plain(a.your || '')); st.gang.say('no'); setTimeout(() => sfx.crickets(), 900); await wait(800); if (st.dead) return; setMood(svg, 'idle');
+      sfx.hurt(); fx.stop(80); fx.shake(0.95); st.hurt(); fx.flash('#ff2438', 200); st.loseHeart(); sp.set({ y: 0, sx: 1, sy: 1 }); r.answer(c, false, plain(a.your || '')); st.gang.say('no'); setTimeout(() => sfx.crickets(), 900); await wait(800); if (st.dead) return; setMood(svg, 'idle');
       await st.explain(c, a.your, nemNote(r, c));
     }
   }
@@ -66,7 +66,7 @@ export async function bombMode(app, s, li, exit) {
     if (a.node) { a.node.classList.add('cut'); sfx.snip(); const [x, y] = center(a.node); fx.sparks(x, y, [WIRE[a.j % 4], '#fff', '#ffc62e'], 30, 520); await wait(a.ok ? 280 : 420); if (st.dead) return; }
     if (a.ok) { done++; paintN(); sfx.defuse(); dev.classList.add('safe'); const [x, y] = center(dev); fx.ring(x, y, '#7dff8a', 230); fx.sparks(x, y, ['#7dff8a', '#fff'], 24); fx.num(x, y - 60, 'انفكّت!', '#7dff8a', 56); sp.kick({ y: -420, sx: 3, sy: -3 }); await react(st, r, c, a); if (r.combo % 3 !== 0 && r.combo < 2) st.gang.say('defused'); if (c.why) $('.qcard', st.panel)?.append(el(`<p class="why-line">${c.why}</p>`)); await wait(c.why ? 1700 : 1000); dev.classList.remove('safe'); }
     else {
-      const [x, y] = center(dev); fx.stop(150); fx.flash('#fff', 900); sfx.boom(); fx.shake(1); fx.sparks(x, y, ['#fff6c2', '#ffc62e', '#ff7a3d', '#ff2438'], 60, 1100); fx.chunks(x, y, ['#b91f3a', '#38343f', '#f0bd3a'], 24, 950); fx.smoke(x, y, 34, ['#2b2533', '#443c4f', '#5e5469', '#ff7a3d'], 130); fx.ring(x, y, '#ffc62e', 420, 30); dev.style.opacity = 0; st.root.classList.add('burnt'); st.setHearts(st.hearts - 1); st.hurt(); fx.ash(70); r.answer(c, false, a.timeout ? 'خلص الوقت' : plain(a.your)); await wait(900); if (st.dead) return; st.gang.say('bang'); await st.explain(c, a.timeout ? 'خلص الوقت' : a.your, nemNote(r, c));
+      const [x, y] = center(dev); fx.stop(150); fx.flash('#fff', 900); sfx.boom(); fx.shake(1); fx.sparks(x, y, ['#fff6c2', '#ffc62e', '#ff7a3d', '#ff2438'], 60, 1100); fx.chunks(x, y, ['#b91f3a', '#38343f', '#f0bd3a'], 24, 950); fx.smoke(x, y, 34, ['#2b2533', '#443c4f', '#5e5469', '#ff7a3d'], 130); fx.ring(x, y, '#ffc62e', 420, 30); dev.style.opacity = 0; st.root.classList.add('burnt'); st.loseHeart(); st.hurt(); fx.ash(70); r.answer(c, false, a.timeout ? 'خلص الوقت' : plain(a.your)); await wait(900); if (st.dead) return; st.gang.say('bang'); await st.explain(c, a.timeout ? 'خلص الوقت' : a.your, nemNote(r, c));
     }
   }
   if (st.dead) return; const win = done >= TOTAL || st.hearts > 0, stars = starsOf(r.acc, win); if (win) { record(s, li, 'bomb', stars); S.stat.win++; } save(); st.end(); finish(app, { mode: 'bomb', win, stars, r, s, li, title: lessonTitle(s, li), again: () => bombMode(app, s, li, exit), exit });

@@ -6,14 +6,14 @@ import { fx, center, setCamera } from './fx.js';
 import { Gang } from './gang.js';
 import { nemTitle, timeFor } from './questions.js';
 
-export const POWERS = { half: { n: 'حذف إجابتين', d: 'يشيل لك خيارين غلط', p: 30 }, freeze: { n: 'تجميد الوقت', d: 'يوقف العداد لين تجاوب', p: 25 }, skip: { n: 'تخطي سؤال', d: 'يعدّي السؤال بدون خسارة', p: 40 } };
+export const POWERS = { half: { n: 'حذف إجابتين', d: 'يشيل لك خيارين غلط', p: 30 }, freeze: { n: 'تجميد الوقت', d: 'يوقف العداد لين تجاوب', p: 25 }, skip: { n: 'تخطي سؤال', d: 'يعدّي السؤال بدون خسارة', p: 40 }, shield: { n: 'درع حماية', d: 'يصد عنك أول ضربة أو غلطة', p: 50 } };
 export const btn = (cls, html, on, label) => { const b = el(`<button class="btn ${cls}"${label ? ` aria-label="${label}"` : ''}>${html}</button>`); b.onclick = (e) => { sfx.tap(); on(e); }; return b; };
 export const coinPill = () => { const p = el(`<div class="pill coins" aria-label="العملات">${ICON.coin}<b>${ar(S.coins)}</b></div>`); const f = () => { if (!p.isConnected && p.was) return removeEventListener('coins', f); p.was = 1; $('b', p).textContent = ar(S.coins); p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }; addEventListener('coins', f); return p; };
 export const muteBtn = () => { const b = el(`<button class="btn sq" aria-label="كتم الصوت">${S.opt.mute ? ICON.mute : ICON.sound}</button>`); b.onclick = () => { b.innerHTML = toggleMute() ? ICON.mute : ICON.sound; sfx.tap(); }; return b; };
 
 /* شاشة لعب كاملة: HUD + مسرح + لوحة + عصابة */
 export class Stage {
-  constructor(app, { s, cls, title, onExit, powers = ['half', 'freeze', 'skip'], hearts = 0 }) {
+  constructor(app, { s, cls, title, onExit, powers = ['half', 'freeze', 'skip', 'shield'], hearts = 0 }) {
     this.app = app; this.dead = false; this.onExit = onExit;
     this.root = el(`<main class="play ${cls}"><div class="bg">${sceneSVG(s)}</div><div class="cam"><header class="hud"><span class="hud-r"></span><h1>${title}</h1><span class="hud-l"></span></header><section class="stage"></section><section class="panel"></section></div><div class="vig"></div><footer class="dock"></footer></main>`);
     app.replaceChildren(this.root); this.stage = $('.stage', this.root); this.panel = $('.panel', this.root); this.cam = $('.cam', this.root); setCamera(this.cam);
@@ -24,10 +24,20 @@ export class Stage {
   setHearts(n, max = this.max) { this.max = max; this.hearts = n; let h = $('.hearts', this.root); if (!h) { h = el('<div class="hearts"></div>'); $('.hud', this.root).after(h); } h.setAttribute('aria-label', `باقي ${n} قلوب`); h.innerHTML = Array.from({ length: max }, (_, i) => `<i class="${i < n ? '' : 'off'}">${ICON.heart}</i>`).join(''); }
   drawPowers() { this.bar.replaceChildren(...this.powers.map((k) => { const n = S.inv[k], b = el(`<button class="pw" data-k="${k}" aria-label="${POWERS[k].n}">${ICON[k]}<em>${n ? '×' + ar(n) : ar(POWERS[k].p) + ICON.coin}</em></button>`); b.onclick = () => this.usePower(k, b); return b; })); }
   usePower(k, b) {
+    if (k === 'shield') return this.buyShield(b);
     const a = this.ask; if (!a || !a.open || a.used[k] || (k === 'half' && a.c.opts.length < 3) || (k === 'freeze' && !a.time)) { b.classList.add('nope'); setTimeout(() => b.classList.remove('nope'), 350); sfx.back(); return; }
     if (!S.inv[k]) { if (S.coins < POWERS[k].p) { this.gang.say('broke'); sfx.crickets(); return; } addCoins(-POWERS[k].p); } else S.inv[k]--;
     save(); a.used[k] = 1; this.drawPowers(); const [x, y] = center(b); fx.ring(x, y, '#ffc62e', 70, 8); this.gang.say(k); a.power(k);
   }
+  /* درع الحماية: يصد ضربة وحدة، بأي لعبة */
+  buyShield(b) {
+    if (this.shielded || this.noShield?.()) { b.classList.add('nope'); setTimeout(() => b.classList.remove('nope'), 350); sfx.back(); return; }
+    if (!S.inv.shield) { if (S.coins < POWERS.shield.p) { this.gang.say('broke'); sfx.crickets(); return; } addCoins(-POWERS.shield.p); } else S.inv.shield--;
+    save(); this.setShield(true); this.drawPowers(); const [x, y] = center(b); fx.ring(x, y, '#8fe8ff', 90, 10); this.gang.say('shield'); this.onShield?.();
+  }
+  setShield(v) { this.shielded = v; this.root.classList.toggle('shielded', v); if (v) sfx.shield(); }
+  block() { if (!this.shielded) return false; this.setShield(false); sfx.block(); fx.flash('#bff1ff', 260); fx.ring(innerWidth / 2, innerHeight * 0.55, '#8fe8ff', 340, 22); fx.sparks(innerWidth / 2, innerHeight * 0.55, ['#8fe8ff', '#fff'], 40, 700); this.gang.say('blocked'); return true; }
+  loseHeart() { if (!this.block()) this.setHearts(this.hearts - 1); }
   hurt() { const v = $('.vig', this.root); v.classList.remove('on'); void v.offsetWidth; v.classList.add('on'); }
   quit() { this.dead = true; this.ask?.kill(); this.end(); this.onExit(); }
   end() { this.gang.destroy(); stopMusic(); setCamera(null); }
